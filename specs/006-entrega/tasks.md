@@ -95,9 +95,9 @@ Os arquivos de cada parte estão em `plan.md`, seção "Project Structure". Os t
 
 - [X] T015 [US1] Corrigir os links e âncoras quebrados que T014 achar, sem alterar o teste, e fechar o README: as quatro seções com esses nomes e nessa ordem, o aviso de que o Docker é opcional no começo e a lista de pré-requisitos (`openssl`, `curl`, `python3`, SDK, PostgreSQL, RabbitMQ) num lugar só (cobre FR-001, FR-002, FR-004, FR-005)
 - [X] T016 [US1] Perguntar à pessoa, por diálogo, se pode instalar na máquina o PostgreSQL 17 e o RabbitMQ 4 (por exemplo `brew install postgresql@17 rabbitmq`) para verificar o caminho sem Docker; sem a autorização, seguir para T018 e registrar o motivo (cobre FR-003)
-- [ ] T017 [US1] Com a autorização de T016, seguir o caminho "sem Docker" do README num clone novo sob `/Users` (sem os `user-secrets` da máquina), com os serviços nativos: criar o banco, subir a API e o Worker, enviar, consultar, ver o resumo e rodar `dotnet test` com as variáveis `FISCAL_TESTS_*`; guardar a saída em `evidencias/readme-sem-docker.txt` e parar e desinstalar o que foi instalado se a pessoa quiser (cobre FR-003, SC-001)
-- [ ] T018 [US1] Seguir o caminho "com Docker" do README num clone novo sob `/Users`, com o Compose de desenvolvimento parado, até a carga reduzida, e guardar a saída em `evidencias/readme-com-docker.txt`; se T017 não pôde ser feito, escrever em `evidencias/readme-sem-docker.txt` o que foi conferido (a suíte contra instâncias fora do Compose) e o que ficou sem verificação, sem dar o caminho por conferido (cobre FR-003, SC-001)
-- [ ] T019 [US1] Rodar T013 até passar e a suíte inteira, e guardar o verde em `evidencias/us1-verde.txt`, mais três rodadas seguidas
+- [X] T017 [US1] Com a autorização de T016, seguir o caminho "sem Docker" do README num clone novo sob `/Users` (sem os `user-secrets` da máquina), com os serviços nativos: criar o banco, subir a API e o Worker, enviar, consultar, ver o resumo e rodar `dotnet test` com as variáveis `FISCAL_TESTS_*`; guardar a saída em `evidencias/readme-sem-docker.txt` e parar e desinstalar o que foi instalado se a pessoa quiser (cobre FR-003, SC-001)
+- [X] T018 [US1] Seguir o caminho "com Docker" do README num clone novo sob `/Users`, com o Compose de desenvolvimento parado, até a carga reduzida, e guardar a saída em `evidencias/readme-com-docker.txt`; se T017 não pôde ser feito, escrever em `evidencias/readme-sem-docker.txt` o que foi conferido (a suíte contra instâncias fora do Compose) e o que ficou sem verificação, sem dar o caminho por conferido (cobre FR-003, SC-001)
+- [X] T019 [US1] Rodar T013 até passar e a suíte inteira, e guardar o verde em `evidencias/us1-verde.txt`, mais três rodadas seguidas
 
 ---
 
@@ -145,8 +145,8 @@ Os arquivos de cada parte estão em `plan.md`, seção "Project Structure". Os t
 
 - [X] T030 [P] Atualizar o `ROADMAP.md` e a tabela e o texto da seção Situação do `README.md` para as etapas 001 a 006 como feitas, sem aviso de defeito corrigido, e acrescentar o link da leitura do estudo de caso e da medição (cobre FR-006)
 - [X] T031 [P] Criar `specs/006-entrega/verificacoes.txt` com as linhas dos requisitos que não cabem num teste: FR-001 (as quatro seções do README na ordem), FR-002 (o aviso de Docker opcional no começo), FR-003 (as evidências do README com e sem Docker existem), FR-004 (os pré-requisitos no README), FR-006 (as seis etapas como feitas no ROADMAP e no README), FR-010 (as definições na medição), FR-013 e FR-015 (as opções do script no contrato), FR-020 (as intervenções e os prompts até a 006)
-- [ ] T032 [P] Registrar a 006 no estudo de caso: as intervenções e os prompts da feature, a linha da 006 em `metricas.md` e a atualização da leitura com a 006; como o registro muda as contagens de `intervencoes.md`, rodar T026 de novo e corrigir os números da leitura que mudaram, e repetir isso na validação (cobre FR-020, SC-005)
-- [ ] T033 Executar a validação de `quickstart.md` e guardar as saídas e os tempos em `evidencias/quickstart.txt`
+- [X] T032 [P] Registrar a 006 no estudo de caso: as intervenções e os prompts da feature, a linha da 006 em `metricas.md` e a atualização da leitura com a 006; como o registro muda as contagens de `intervencoes.md`, rodar T026 de novo e corrigir os números da leitura que mudaram, e repetir isso na validação (cobre FR-020, SC-005)
+- [X] T033 Executar a validação de `quickstart.md` e guardar as saídas e os tempos em `evidencias/quickstart.txt`
 
 ---
 
