@@ -1,0 +1,1 @@
+# Nenhum ajuste de desempenho foi necessário (T016): com 100000 documentos o maior p95 foi o da listagem, 110,6 ms, abaixo dos 200 ms do limite. Nenhuma migration nova; os testes de migration da 001 e da 002 não mudam.

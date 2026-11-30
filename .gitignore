@@ -486,3 +486,6 @@ $RECYCLE.BIN/
 
 # Configuração local do Claude Code (pode conter permissões e caminhos da máquina)
 .claude/settings.local.json
+
+# Pasta de trabalho do comando da carga (tests/load/rodar.sh); apagada no fim de cada execução
+tests/load/.execucao/

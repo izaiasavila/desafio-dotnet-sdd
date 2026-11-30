@@ -1,0 +1,31 @@
+# Carga da 005    Data: 2026-11-30
+
+## Máquina
+sistema       Darwin 25.5.0 (arm64)
+processador   Apple M4, 10 núcleos
+memória       16 GB
+.NET          10.0.404
+Docker        29.5.2
+k6            grafana/k6:1.4.2
+
+## Massa inicial
+Documentos semeados: 100000 em 35.9 s
+
+## Cenários (20 usuários virtuais por 30 s, 2 APIs e 2 Workers)
+cenário     p95 (ms)  limite (ms)    erro  pedidos  resultado
+envio           35.6          100   0.00%      600  aprovado
+listagem       112.0          200   0.00%    11961  aprovado
+detalhe          4.5           50   0.00%   230700  aprovado
+resumo           3.7           50   0.00%   273967  aprovado
+download         6.6           50   0.00%   169528  aprovado
+
+envios aceitos (201): 600, soma: 15612.30
+
+## Integridade
+Integridade do resumo: 600 documentos e 15612.30 no resumo, iguais aos envios aceitos (0 s de espera)
+eventos pendentes no outbox: 0
+mensagens em carga.summary.error: 0
+mensagens em carga.summary.rejected: 0
+
+## Resultado
+APROVADO

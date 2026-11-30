@@ -1,6 +1,6 @@
 # Verificações declaradas dos requisitos que não cabem num teste automatizado.
 # Formato: requisito | comando. O comando roda na raiz do repositório e passa se sair com código 0.
 
-003/FR-025 | grep -q "^### Consultar e manter os documentos" README.md && grep -q "api/documents/\$ID/xml" README.md && grep -q "If-Match" README.md && grep -q "ETag" README.md && grep -q -- "-X PATCH" README.md && grep -q -- "-X DELETE" README.md
+003/FR-025 | grep -q "^### 4. Enviar e consultar documentos" README.md && grep -q "api/documents/\$ID/xml" README.md && grep -q "If-Match" README.md && grep -q "ETag" README.md && grep -q -- "-X PATCH" README.md && grep -q -- "-X DELETE" README.md
 # O desempenho é medido na 005 (docs/arquitetura.md, "Limites de desempenho"). Aqui só se confere que o limite da lista existe e que a medição está no ROADMAP da 005.
 003/SC-008 | grep -q "GET /api/documents" docs/arquitetura.md && grep -q "Limites de desempenho" docs/arquitetura.md && sed -n '/^### 005/,/^### 006/p' ROADMAP.md | grep -qi "carga\|desempenho"

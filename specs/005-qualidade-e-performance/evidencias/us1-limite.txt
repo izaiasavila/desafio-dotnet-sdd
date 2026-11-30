@@ -1,0 +1,7 @@
+# Controle negativo do limite (T015)    Data: 2026-11-30
+# LIMITE_DETALHE=1 tests/load/rodar.sh --quantidade 2000, sem editar arquivo versionado:
+detalhe    p95 4.5 ms (limite 1 ms), erro 0.00%, 229850 pedidos: REPROVADO
+time="2026-11-30T14:26:44Z" level=error msg="thresholds on metrics 'http_req_duration{cenario:detalhe}' have been crossed"
+detalhe          4.5            1   0.00%   229850  reprovado
+Um limite da carga foi ultrapassado (código do k6: 99). Veja o cenário reprovado acima.
+código de saída do comando: 1

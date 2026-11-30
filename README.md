@@ -6,7 +6,7 @@ O projeto é construído com Spec-Driven Development, usando o [GitHub Spec Kit]
 
 ## Como rodar a aplicação e os testes
 
-O projeto tem dois processos. A **API** precisa do SDK .NET indicado em [global.json](global.json) e do PostgreSQL 17. O **Worker** precisa também do RabbitMQ 4. A API grava os eventos no PostgreSQL e funciona com o broker e o Worker desligados. O Docker é opcional: cada passo abaixo tem o caminho com e sem ele.
+O projeto tem dois processos. A **API** precisa do SDK .NET indicado em [global.json](global.json) e do PostgreSQL 17. O **Worker** precisa também do RabbitMQ 4. Só o Worker usa o RabbitMQ: a API grava os eventos no PostgreSQL, nunca fala com o broker e funciona com ele e com o Worker desligados. O Docker é opcional: cada passo abaixo tem o caminho com e sem ele.
 
 ```bash
 git clone https://github.com/izaiasavila/desafio-dotnet-sdd.git
@@ -21,7 +21,7 @@ cd desafio-dotnet-sdd
 docker compose up -d --wait
 ```
 
-Se uma porta já estiver em uso, altere `POSTGRES_PORT`, `RABBITMQ_PORT` ou `RABBITMQ_MANAGEMENT_PORT` antes do comando e informe a nova porta às conexões do passo seguinte (`ConnectionStrings__FiscalDocuments` na API e no Worker, `ConnectionStrings__RabbitMq` no Worker).
+O Compose publica o PostgreSQL e o RabbitMQ só em `127.0.0.1`, porque os dois usam a senha padrão da imagem: a máquina de desenvolvimento é o único lugar onde eles devem escutar. Se uma porta já estiver em uso, altere `POSTGRES_PORT`, `RABBITMQ_PORT` ou `RABBITMQ_MANAGEMENT_PORT` antes do comando e informe a nova porta às conexões do passo seguinte (`ConnectionStrings__FiscalDocuments` na API e no Worker, `ConnectionStrings__RabbitMq` no Worker).
 
 **Sem Docker**, instale e inicie o PostgreSQL 17 e, para o Worker, o RabbitMQ 4. A configuração de desenvolvimento usa `localhost:5432` com o usuário `postgres` e a senha `postgres`, e `localhost:5672` com o usuário `guest`. Se a sua instalação usar outra configuração, informe as conexões por variável de ambiente nos terminais da API e do Worker:
 
@@ -30,7 +30,11 @@ export ConnectionStrings__FiscalDocuments="Host=localhost;Database=fiscal_docume
 export ConnectionStrings__RabbitMq="amqp://<usuario>:<senha>@localhost:5672/"   # só o Worker usa
 ```
 
-O usuário do PostgreSQL precisa poder criar bancos: a API cria o banco `fiscal_documents` na primeira subida.
+Crie o banco antes de subir a API: a API não o cria e cai na subida se ele não existir (o Docker Compose já cria o `fiscal_documents`).
+
+```bash
+createdb -h localhost -U <usuario> fiscal_documents
+```
 
 ### 2. Configurar o token e as chaves
 
@@ -65,7 +69,7 @@ curl -i http://localhost:5080/health/live    # 200 enquanto o processo roda
 curl -i http://localhost:5080/health/ready   # 200 com o banco no ar; 503 sem ele
 ```
 
-Em desenvolvimento, a descrição da API fica em `http://localhost:5080/openapi/v1.json` e a tela de navegação em `http://localhost:5080/scalar`. O envio de arquivo ainda não está descrito no OpenAPI (ver [Situação](#situação)): use o `curl` abaixo para enviar.
+Em desenvolvimento, a descrição da API fica em `http://localhost:5080/openapi/v1.json` e a tela de navegação em `http://localhost:5080/scalar`. O `POST /api/documents` aparece na descrição com o corpo `multipart/form-data` e o campo `file`, as respostas do envio e os cabeçalhos `Location` e `Retry-After`.
 
 ### 4. Enviar e consultar documentos
 
@@ -217,6 +221,16 @@ A suíte tem testes de unidade, de integração com banco e broker reais e de ar
 dotnet run tools/rastreabilidade.cs -- --executar-verificacoes
 ```
 
+### 7. Rodar o teste de carga
+
+O teste de carga mede o envio e as consultas com o k6, nos limites de [docs/arquitetura.md](docs/arquitetura.md#limites-de-desempenho): 20 usuários virtuais por 30 segundos em cada cenário, cerca de 100 mil documentos no banco, 2 APIs e 2 Workers compilados em Release. Ele precisa do Docker, do `dotnet`, do `python3` e do `openssl`, e do `k6` instalado ou da imagem `grafana/k6:1.4.2`, que o próprio comando baixa. Com o PostgreSQL e o RabbitMQ do passo 1 no ar:
+
+```bash
+tests/load/rodar.sh
+```
+
+O comando usa um banco (`fiscal_documents_carga`) e um vhost (`carga`) só dele, recriados a cada execução e apagados no fim; o banco e as filas de desenvolvimento não são tocados. As chaves e os tokens são gerados a cada execução e não ficam em arquivo. A massa leva menos de 1 minuto e a execução inteira cerca de 4 minutos na máquina de referência. O resultado, com o p95 e a taxa de erro de cada cenário, a descrição da máquina e a prova de que todo documento enviado entrou no resumo, fica em `specs/005-qualidade-e-performance/evidencias/carga.txt`. O código de saída é 0 se tudo passou, 1 se um limite foi ultrapassado e 3 se a integridade não bateu. `--quantidade N` muda o tamanho da massa, para um teste rápido.
+
 ## Decisões de arquitetura e modelagem
 
 - **PostgreSQL com EF Core.** As consultas filtram campos estruturados por data, UF e CPF/CNPJ. O PostgreSQL permite usar índices para esses filtros e um índice único para impedir duplicatas mesmo com uploads simultâneos. A gravação do documento, do XML cifrado e do evento usa uma única transação. No desenho avaliado com MongoDB, essa transação envolveria coleções distintas e exigiria um replica set também no ambiente local. [ADR da escolha do banco](docs/adr/0004-usar-postgresql.md)
@@ -242,14 +256,9 @@ dotnet run tools/rastreabilidade.cs -- --executar-verificacoes
 
 ## Situação
 
-As etapas 001 a 004 estão na `main`. A API recebe, lista, filtra, detalha, baixa, revisa e exclui documentos e consulta o resumo diário. O Worker publica os eventos, monta o resumo e trata falhas e reprocessamentos. [Validação da ingestão](specs/002-ingestao/evidencias/validacao.txt) · [Validação do gerenciamento](specs/003-gerenciamento/evidencias/validacao.txt) · [Validação do processamento assíncrono](specs/004-processamento-assincrono/evidencias/validacao.txt)
+As etapas 001 a 004 estão na `main`, e a 005 está em revisão. A API recebe, lista, filtra, detalha, baixa, revisa e exclui documentos e consulta o resumo diário. O Worker publica os eventos, monta o resumo e trata falhas e reprocessamentos. [Validação da ingestão](specs/002-ingestao/evidencias/validacao.txt) · [Validação do gerenciamento](specs/003-gerenciamento/evidencias/validacao.txt) · [Validação do processamento assíncrono](specs/004-processamento-assincrono/evidencias/validacao.txt)
 
-A 005 está em andamento, com o teste de carga com k6 nos limites da arquitetura, a prova de integridade com duas APIs e dois Workers, a matriz requisito → teste e a auditoria das dependências. Ela também corrige o que uma revisão externa achou na entrega atual. Até lá:
-
-- um envio em `application/x-www-form-urlencoded` responde 400, e não 415;
-- um parâmetro de consulta com nome errado na lista ou no resumo é ignorado, e a resposta vem sem o filtro;
-- o OpenAPI do envio não descreve o arquivo, então o envio não funciona pela tela de navegação;
-- o `docker-compose.yml` publica as portas em todas as interfaces de rede, com as senhas padrão: use-o só numa máquina de desenvolvimento.
+A 005 mede o desempenho com o k6, prova a integridade do resumo com duas APIs e dois Workers, gera a matriz requisito → teste, audita as dependências e corrige os pontos que uma revisão externa achou na entrega da 004: o envio que não é `multipart/form-data` responde 415, o OpenAPI descreve o envio, a consulta com parâmetro desconhecido responde 400 e o Compose só escuta em `127.0.0.1`. [Resultado da carga](specs/005-qualidade-e-performance/evidencias/carga.txt)
 
 | Etapa | Situação |
 |---|---|
@@ -259,5 +268,5 @@ A 005 está em andamento, com o teste de carga com k6 nos limites da arquitetura
 | 002 Ingestão de documentos | feito |
 | 003 Gerenciamento de documentos | feito |
 | 004 Processamento assíncrono | feito |
-| 005 Qualidade e performance | em andamento |
+| 005 Qualidade e performance | em revisão |
 | 006 Entrega | a fazer |

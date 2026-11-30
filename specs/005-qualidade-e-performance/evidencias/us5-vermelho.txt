@@ -1,0 +1,8 @@
+# US5 (T044)    Data: 2026-11-30
+# Os testes ficaram em tests/FiscalDocuments.UnitTests/Tools/TraceabilityMatrixTests.cs (ao lado dos testes do script) e tests/FiscalDocuments.ArchitectureTests/ExternalToolsListedTests.cs.
+  Com falha A_auditoria_falha_e_diz_o_comando_quando_a_matriz_nao_bate_com_o_codigo [468 ms]
+  Com falha A_matriz_gerada_duas_vezes_e_identica_e_nao_traz_data_nem_maquina [165 ms]
+  Com falha A_matriz_lista_o_teste_o_script_de_carga_e_a_verificacao_de_cada_requisito_em_ordem [146 ms]
+Com falha! – Com falha:     3, Aprovado:     2, Ignorado:     0, Total:     5, Duração: 1 s - FiscalDocuments.UnitTests.dll (net10.0)
+  Com falha Toda_imagem_do_compose_e_da_carga_tem_versao_fixa_e_esta_listada_com_a_licenca [20 ms]
+Com falha! – Com falha:     1, Aprovado:     2, Ignorado:     0, Total:     3, Duração: 34 ms - FiscalDocuments.ArchitectureTests.dll (net10.0)

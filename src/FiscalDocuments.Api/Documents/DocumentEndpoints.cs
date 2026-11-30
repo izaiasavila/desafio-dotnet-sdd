@@ -16,17 +16,22 @@ using FiscalDocuments.Domain.Documents;
 using MediatR;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Net.Http.Headers;
 
 namespace FiscalDocuments.Api.Documents;
 
 public sealed class DocumentEndpoints : IEndpointGroup
 {
+    private static readonly string[] ListParameters =
+        ["page", "pageSize", "type", "issuerUf", "issueDateFrom", "issueDateTo", "issuer", "recipient", "accessKey"];
+
     public void Map(RouteGroupBuilder api)
     {
         var documents = api.MapGroup("/documents");
 
         documents.MapGet("/", ListAsync)
             .RequireScope(Scopes.Read)
+            .AddEndpointFilter(new QueryParameterFilter(ListParameters))
             .WithSummary("Lista os documentos, paginados e com filtros")
             .Produces<DocumentPage>(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status400BadRequest)
@@ -80,7 +85,18 @@ public sealed class DocumentEndpoints : IEndpointGroup
             .DisableAntiforgery()
             .RequireScope(Scopes.Write)
             .RequireRateLimiting(UploadRateLimiting.PolicyName)
-            .WithSummary("Recebe o XML de um documento fiscal");
+            .WithSummary("Recebe o XML de um documento fiscal")
+            .WithMetadata(UploadsMultipartFile.Instance)
+            .Produces<ReceiveDocumentBody>(StatusCodes.Status201Created)
+            .Produces<ReceiveDocumentBody>(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status409Conflict)
+            .ProducesProblem(StatusCodes.Status413PayloadTooLarge)
+            .ProducesProblem(StatusCodes.Status415UnsupportedMediaType)
+            .ProducesProblem(StatusCodes.Status422UnprocessableEntity)
+            .ProducesProblem(StatusCodes.Status429TooManyRequests);
     }
 
     private static async Task<IResult> ListAsync(
@@ -224,7 +240,8 @@ public sealed class DocumentEndpoints : IEndpointGroup
 
     private static async Task<IResult> ReceiveAsync(HttpRequest request, ISender sender, CancellationToken cancellationToken)
     {
-        if (!request.HasFormContentType)
+        // Só multipart/form-data: HasFormContentType também aceita application/x-www-form-urlencoded (ADR 16, 002/FR-018).
+        if (!IsMultipartFormData(request.ContentType))
         {
             return Fail(ErrorType.UnsupportedMediaType, "envio.nao_multipart", "O envio deve ser multipart/form-data.");
         }
@@ -289,12 +306,16 @@ public sealed class DocumentEndpoints : IEndpointGroup
         }
 
         var value = result.Value;
-        var body = new { id = value.Id, type = value.Type, accessKey = value.AccessKey, created = value.Created };
+        var body = new ReceiveDocumentBody(value.Id, value.Type, value.AccessKey, value.Created);
 
         return value.Created
             ? Results.Created($"/api/documents/{value.Id}", body)
             : Results.Ok(body);
     }
+
+    private static bool IsMultipartFormData(string? contentType) =>
+        MediaTypeHeaderValue.TryParse(contentType, out var media)
+        && media.MediaType.Equals("multipart/form-data", StringComparison.OrdinalIgnoreCase);
 
     private static ErrorResult Fail(ErrorType type, string code, string message) => new(new Error(type, code, message));
 }
@@ -306,3 +327,6 @@ public static class DocumentLimits
     /// <summary>O arquivo mais 64 KiB de cabeçalhos e delimitadores do multipart.</summary>
     public const long MaxBodyBytes = MaxFileBytes + 65_536;
 }
+
+/// <summary>O corpo da resposta do envio (201 e 200).</summary>
+public sealed record ReceiveDocumentBody(Guid Id, string Type, string AccessKey, bool Created);

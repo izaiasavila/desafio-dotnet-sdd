@@ -1,0 +1,27 @@
+# Quickstart da 005 (T054)    Data: 2026-11-30
+# Passos 1, 2 e 4 do quickstart.md foram executados no mesmo clone novo (contrato, carga reduzida e Compose); os passos 3 (matriz e auditoria) estão em us5-verde.txt e auditoria.txt, e a carga completa em carga.txt.
+=== contrato (quickstart 1)
+formulário url-encoded: 415
+issuerUF=PE (caixa diferente): 200
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"Bad Request","status":400,"detail":"A consulta traz um parâmetro que o contrato não tem.","code":"consulta.parametro_desconhecido"
+openapi do envio: ['multipart/form-data'] ['200', '201', '400', '401', '403', '409', '413', '415', '422', '429']
+
+=== listar
+envio      p95 29.4 ms (limite 100 ms), erro 0.00%, 600 pedidos: aprovado
+listagem   p95 10.7 ms (limite 200 ms), erro 0.00%, 94671 pedidos: aprovado
+detalhe    p95 4.8 ms (limite 50 ms), erro 0.00%, 223775 pedidos: aprovado
+resumo     p95 3.5 ms (limite 50 ms), erro 0.00%, 282426 pedidos: aprovado
+download   p95 5.5 ms (limite 50 ms), erro 0.00%, 196650 pedidos: aprovado
+envio           29.4          100   0.00%      600  aprovado
+listagem        10.7          200   0.00%    94671  aprovado
+detalhe          4.8           50   0.00%   223775  aprovado
+resumo           3.5           50   0.00%   282426  aprovado
+download         5.5           50   0.00%   196650  aprovado
+## Integridade
+Integridade do resumo: 600 documentos e 15885.00 no resumo, iguais aos envios aceitos (0 s de espera)
+APROVADO
+real	3m21.323s
+
+## Compose (docker compose ps do ambiente de desenvolvimento, portas só em 127.0.0.1)
+desafio-dotnet-sdd-postgres-1 127.0.0.1:5432->5432/tcp
+desafio-dotnet-sdd-rabbitmq-1 127.0.0.1:5672->5672/tcp, 127.0.0.1:15672->15672/tcp

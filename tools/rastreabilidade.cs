@@ -1,12 +1,13 @@
 // Confere se todo requisito funcional (FR) das specs tem evidência.
-// Uso: dotnet run tools/rastreabilidade.cs -- [--raiz <pasta>] [--executar-verificacoes]
-// Contrato: specs/001-fundacao/contracts/rastreabilidade.md
+// Uso: dotnet run tools/rastreabilidade.cs -- [--raiz <pasta>] [--executar-verificacoes] [--matriz]
+// Contrato: specs/001-fundacao/contracts/rastreabilidade.md e specs/005-qualidade-e-performance/contracts/matriz.md
 
 using System.Diagnostics;
 using System.Text.RegularExpressions;
 
 var root = Directory.GetCurrentDirectory();
 var runVerifications = false;
+var writeMatrix = false;
 
 for (var i = 0; i < args.Length; i++)
 {
@@ -18,6 +19,9 @@ for (var i = 0; i < args.Length; i++)
         case "--executar-verificacoes":
             runVerifications = true;
             break;
+        case "--matriz":
+            writeMatrix = true;
+            break;
         default:
             Console.Error.WriteLine($"Argumento desconhecido: {args[i]}");
             return 2;
@@ -27,6 +31,7 @@ for (var i = 0; i < args.Length; i++)
 var problems = new List<string>();
 var requirements = new SortedSet<string>(StringComparer.Ordinal);
 var evidence = new Dictionary<string, List<string>>(StringComparer.Ordinal);
+var proofs = new Dictionary<string, SortedSet<string>>(StringComparer.Ordinal);
 var verifications = new List<(string Id, string Command)>();
 
 var requirementLine = new Regex(@"^\s*-\s*\*\*(FR-\d{3})\*\*:", RegexOptions.Multiline);
@@ -34,6 +39,8 @@ var testMarker = new Regex(@"Property\(\s*""Requisito""\s*,\s*""([^""]+)""\s*\)"
 var loadMarker = new Regex(@"Requisito:\s*([A-Za-z0-9/\-]+)");
 var fullId = new Regex(@"^\d{3}/FR-\d{3}$");
 var successCriterionId = new Regex(@"^\d{3}/SC-\d{3}$");
+var methodDeclaration = new Regex(@"\b(?:public|private|internal|protected)\s+(?:static\s+)?(?:async\s+)?[\w.]+(?:<[^>()]*>)?(?:\[\])?\s+(\w+)\s*\(");
+var typeDeclaration = new Regex(@"\b(?:class|record)\s+(\w+)");
 
 var specsFolder = Path.Combine(root, "specs");
 if (Directory.Exists(specsFolder))
@@ -72,7 +79,7 @@ if (Directory.Exists(specsFolder))
 
                 var id = text[..separator].Trim();
                 verifications.Add((id, text[(separator + 3)..].Trim()));
-                AddEvidence(id, "verificação");
+                AddEvidence(id, "verificação", $"verificação `{Relative(verificationFile)}`");
             }
         }
     }
@@ -88,9 +95,11 @@ if (Directory.Exists(testsFolder))
             continue;
         }
 
-        foreach (Match match in testMarker.Matches(File.ReadAllText(file)))
+        var source = File.ReadAllText(file);
+
+        foreach (Match match in testMarker.Matches(source))
         {
-            AddEvidence(match.Groups[1].Value, "teste");
+            AddEvidence(match.Groups[1].Value, "teste", $"teste `{ProjectOf(file)}: {Path.GetFileNameWithoutExtension(file)}.{TestNameAfter(source, match.Index)}`");
         }
     }
 
@@ -101,7 +110,7 @@ if (Directory.Exists(testsFolder))
         {
             foreach (Match match in loadMarker.Matches(File.ReadAllText(file)))
             {
-                AddEvidence(match.Groups[1].Value, "carga");
+                AddEvidence(match.Groups[1].Value, "carga", $"carga `{Relative(file)}`");
             }
         }
     }
@@ -142,6 +151,20 @@ if (runVerifications)
     }
 }
 
+var matrix = BuildMatrix();
+var matrixPath = Path.Combine(root, "docs", "matriz-requisitos.md");
+
+if (writeMatrix)
+{
+    Directory.CreateDirectory(Path.GetDirectoryName(matrixPath)!);
+    File.WriteAllText(matrixPath, matrix);
+    Console.WriteLine($"Matriz escrita em docs/matriz-requisitos.md: {requirements.Count} requisitos");
+}
+else if (File.Exists(matrixPath) && File.ReadAllText(matrixPath).ReplaceLineEndings("\n") != matrix)
+{
+    problems.Add("docs/matriz-requisitos.md desatualizada: rode \"dotnet run tools/rastreabilidade.cs -- --matriz\"");
+}
+
 foreach (var problem in problems)
 {
     Console.WriteLine(problem);
@@ -150,7 +173,7 @@ foreach (var problem in problems)
 Console.WriteLine($"{requirements.Count} requisitos, {requirements.Count(evidence.ContainsKey)} com evidência");
 return problems.Count == 0 ? 0 : 1;
 
-void AddEvidence(string id, string kind)
+void AddEvidence(string id, string kind, string proof)
 {
     if (!evidence.TryGetValue(id, out var kinds))
     {
@@ -158,6 +181,57 @@ void AddEvidence(string id, string kind)
     }
 
     kinds.Add(kind);
+
+    if (!proofs.TryGetValue(id, out var set))
+    {
+        proofs[id] = set = new SortedSet<string>(StringComparer.Ordinal);
+    }
+
+    set.Add(proof);
+}
+
+string Relative(string file) => Path.GetRelativePath(root, file).Replace('\\', '/');
+
+// "tests/FiscalDocuments.UnitTests/Foo/BarTests.cs" -> "UnitTests"
+string ProjectOf(string file)
+{
+    var parts = Relative(file).Split('/');
+    return parts.Length > 2 ? parts[1].Replace("FiscalDocuments.", string.Empty, StringComparison.Ordinal) : parts[0];
+}
+
+// O nome do primeiro método (ou da classe, se o atributo vem antes dela) declarado depois do atributo.
+string TestNameAfter(string source, int position)
+{
+    var method = methodDeclaration.Match(source, position);
+    var type = typeDeclaration.Match(source, position);
+
+    if (type.Success && (!method.Success || type.Index < method.Index))
+    {
+        return type.Groups[1].Value;
+    }
+
+    return method.Success ? method.Groups[1].Value : "?";
+}
+
+string BuildMatrix()
+{
+    var builder = new System.Text.StringBuilder();
+    builder.Append("# Matriz requisito → prova\n\n");
+    builder.Append("Gerada por `dotnet run tools/rastreabilidade.cs -- --matriz`. Não edite à mão.\n\n");
+    builder.Append("| Requisito | Provas |\n|---|---|\n");
+
+    foreach (var requirement in requirements)
+    {
+        var list = proofs.TryGetValue(requirement, out var set) ? string.Join("; ", set) : "sem prova";
+        builder.Append("| ").Append(requirement).Append(" | ").Append(list).Append(" |\n");
+    }
+
+    var covered = requirements.Count(proofs.ContainsKey);
+    builder.Append('\n').Append("Total: ").Append(requirements.Count).Append(" requisitos, ");
+    builder.Append(covered == requirements.Count ? "todos com pelo menos uma prova." : $"{covered} com prova.");
+    builder.Append('\n');
+
+    return builder.ToString();
 }
 
 bool IsBuildOutput(string file)

@@ -1,0 +1,8 @@
+# US4 (T037)    Data: 2026-11-30
+# O teste de reinício da chave de busca já passa: a regra vale no código (FR-018) e o controle negativo mostra o motivo do aviso (FR-019).
+Aprovado!  – Com falha:     0, Aprovado:     2, Ignorado:     0, Total:     2, Duração: 1 s - FiscalDocuments.IntegrationTests.dll (net10.0)
+
+# As verificações declaradas de Compose e README falham antes das tarefas T038 a T040:
+005/FR-019: código 0
+005/FR-020: código 1
+005/FR-021: código 1

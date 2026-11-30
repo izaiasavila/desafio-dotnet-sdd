@@ -1,0 +1,13 @@
+# US3 (T028)    Data: 2026-11-30
+# 10 dos 20 testes novos falham; os outros 10 já passam (envio multipart/mixed, JSON, texto e sem tipo já davam 415; caixa dos parâmetros; 401 e 403).
+  Com falha A_lista_com_parametro_desconhecido_responde_400_sem_repetir_nome_nem_valor("uf=PE","uf","PE") [203 ms]
+  Com falha A_lista_com_parametro_desconhecido_responde_400_sem_repetir_nome_nem_valor("foo=","foo","") [45 ms]
+  Com falha A_lista_com_parametro_desconhecido_responde_400_sem_repetir_nome_nem_valor("12345678909=1","12345678909","1") [12 ms]
+  Com falha A_lista_com_parametro_desconhecido_responde_400_sem_repetir_nome_nem_valor("type=Nfe&page2=3","page2","3") [20 ms]
+  Com falha formulario_url_encoded_com_um_campo_file [79 ms]
+  Com falha O_envio_declara_as_dez_respostas_e_os_cabecalhos_do_contrato [53 ms]
+  Com falha O_envio_declara_o_arquivo_multipart_obrigatorio_e_binario [5 ms]
+  Com falha O_resumo_com_parametro_desconhecido_responde_400_sem_repetir_nome_nem_valor("date=2026-05-10&day=2026-05-10","day","2026-05-10") [13 ms]
+  Com falha O_resumo_com_parametro_desconhecido_responde_400_sem_repetir_nome_nem_valor("day=2026-05-10","day","2026-05-10") [2 ms]
+  Com falha O_resumo_com_parametro_desconhecido_responde_400_sem_repetir_nome_nem_valor("date=2026-05-10&12345678909=x","12345678909","x") [5 ms]
+Com falha! – Com falha:    10, Aprovado:    10, Ignorado:     0, Total:    20, Duração: 1 s - FiscalDocuments.IntegrationTests.dll (net10.0)

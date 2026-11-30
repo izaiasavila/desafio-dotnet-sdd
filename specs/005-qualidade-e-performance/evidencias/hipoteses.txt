@@ -1,0 +1,28 @@
+# Hipóteses da pesquisa confirmadas antes da carga (T003 e T004)    Data: 2026-11-30
+
+## R6. Chave de assinatura só por variável de ambiente, token montado pelo k6
+API compilada em Release, ASPNETCORE_ENVIRONMENT=Development, a chave nas variáveis
+Authentication__Schemes__Bearer__SigningKeys__0__Issuer, __Value e __Length (nada em user-secrets),
+token HS256 montado por tests/load/lib/jwt.js com k6/crypto (imagem grafana/k6:1.4.2):
+
+  com token: 200, sem token: 401, chave errada: 401
+
+Confirmada. O plano B de research.md R6 não é necessário.
+
+## R5. Ambiente Development e log por pedido
+O Log:Default das APIs é Information, e o EF Core registra no console cada comando executado
+("Microsoft.EntityFrameworkCore.Database.Command[20101] Executed DbCommand"), uma linha por consulta.
+Decisão: o comando da carga define Logging__LogLevel__Default=Warning nas APIs e nos Workers, para o
+p95 não incluir o custo de escrever uma linha de log por consulta no console. Os níveis da aplicação
+não mudam (appsettings.json segue com Information).
+
+## Achado fora do escopo da hipótese (README)
+Com o banco inexistente a API cai na subida (Npgsql 3D000 em ApplyMigrationsAsync, no lock consultivo),
+ao contrário do que o README dizia ("a API cria o banco"). O Compose cria o banco fiscal_documents,
+então o roteiro do README com Docker passou. Nenhuma spec promete a criação do banco. O README passa a
+mandar criar o banco no caminho sem Docker; o comando da carga cria o seu próprio banco.
+
+## Ajuste do plano
+Para a API achar o appsettings.Development.json, o processo roda com o diretório de trabalho na pasta
+dos binários (cd bin/Release/net10.0 && dotnet FiscalDocuments.Api.dll). O k6 do contêiner alcança as
+APIs por host.docker.internal (testado no macOS com o Docker Desktop, com --add-host host-gateway).

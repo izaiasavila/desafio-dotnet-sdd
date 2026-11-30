@@ -76,3 +76,11 @@ Rodam como processo separado, não são distribuídas com o sistema e não passa
 | PostgreSQL | PostgreSQL | banco de dados, em contêiner |
 | RabbitMQ | MPL-2.0 | broker de mensagens, em contêiner |
 | k6 | AGPL-3.0 | testes de carga, executado como ferramenta de linha de comando |
+
+### Imagens de contêiner
+
+As imagens abaixo têm tag fixa (ADR 21) e rodam como processos separados: não são ligadas ao código nem distribuídas com ele, e a lista de licenças aprovadas vale só para pacotes. A AGPL-3.0 do k6 não se estende ao projeto, porque o k6 só faz pedidos HTTP à API. A lista não é tabela de propósito: o teste de pacotes lê toda linha de tabela deste arquivo como um pacote.
+
+- `postgres:17.12-alpine`: licença PostgreSQL. Banco de desenvolvimento (`docker-compose.yml`) e dos testes de integração.
+- `rabbitmq:4.4.1-management-alpine`: licença MPL-2.0. Broker de desenvolvimento (`docker-compose.yml`) e dos testes de integração.
+- `grafana/k6:1.4.2`: licença AGPL-3.0. Teste de carga (`tests/load/rodar.sh`), quando o `k6` não está instalado na máquina.

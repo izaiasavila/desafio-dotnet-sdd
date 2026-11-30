@@ -48,6 +48,7 @@ tests/
   FiscalDocuments.UnitTests/
   FiscalDocuments.IntegrationTests/
   FiscalDocuments.ArchitectureTests/
+  FiscalDocuments.LoadSeed/          (massa inicial da carga, nasce na 005)
   load/                              (k6, nasce na 005)
 FiscalDocuments.slnx
 global.json                          (SDK fixado)
@@ -109,6 +110,8 @@ Todos os endpoints de `/api` exigem JWT e declaram o escopo (ADR 13). Erros em P
 | `GET /openapi/v1.json`, `/scalar` | anônimo, só em desenvolvimento | | 001 |
 
 O `Location` do 201 aponta para `GET /api/documents/{id}`, que nasce na 003. A 002 confere o valor do header.
+
+Endpoint com parâmetros de consulta recusa um nome fora do contrato com 400 `consulta.parametro_desconhecido`, sem repetir o nome nem o valor (ADR 22). O envio aceita só `multipart/form-data`; qualquer outro tipo de conteúdo responde 415.
 
 JSON em `camelCase`. Tipos e status no contrato em inglês: `Nfe`, `Cte`, `Nfse`; `Received`, `Reviewed`.
 
@@ -282,7 +285,7 @@ Medidos na 005: API em Release, PostgreSQL e RabbitMQ no Docker na mesma máquin
 
 O k6 falha se um p95 passar do limite ou se a taxa de erro passar de 1%.
 
-Prova de integridade: com 2 APIs e 2 Workers, os documentos enviados pela API durante a carga entram todos no resumo, cada um uma vez. A 005 define como carregar a massa inicial e como o k6 alcança as duas APIs.
+Prova de integridade: com 2 APIs e 2 Workers, os documentos enviados pela API durante a carga entram todos no resumo, cada um uma vez. A massa inicial é carregada pelo caso de uso de envio, e cada usuário virtual do k6 usa sempre a mesma das duas APIs (`specs/005-qualidade-e-performance/plan.md` e `contracts/carga.md`).
 
 ## Testes
 
@@ -291,6 +294,7 @@ Prova de integridade: com 2 APIs e 2 Workers, os documentos enviados pela API du
 | `FiscalDocuments.UnitTests` | domínio, casos de uso, leitura de XML, cifra, HMAC, mascaramento |
 | `FiscalDocuments.IntegrationTests` | API e Worker reais com PostgreSQL e RabbitMQ por Testcontainers, ou locais por variável de ambiente sem Docker |
 | `FiscalDocuments.ArchitectureTests` | regras da seção Camadas |
+| `FiscalDocuments.LoadSeed` | semeia a massa inicial da carga pelo caso de uso de envio; só Application e Infrastructure |
 | `tests/load` | k6 |
 
 A regra de rastreabilidade está na constitution, princípio II. O identificador de um requisito é `NNN/FR-xxx`, com o número da feature.

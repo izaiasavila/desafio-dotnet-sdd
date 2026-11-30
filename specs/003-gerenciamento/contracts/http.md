@@ -116,3 +116,7 @@ O `Location` do 201 passa a apontar para o `GET /api/documents/{id}`, que respon
 - Dois `PATCH` da mesma versão: um recebe 200 e o outro, 412.
 - `PATCH` e `DELETE` simultâneos: o documento termina excluído; o `PATCH` ou foi aplicado antes ou recebe 412 ou 410.
 - O `DELETE` sem `If-Match` nunca sobrescreve um status gravado por um `PATCH` concorrente.
+
+### Alterado pela 005
+
+Um parâmetro de consulta fora do contrato responde 400 com o código `consulta.parametro_desconhecido`, sem repetir o nome nem o valor, depois do 401 e do 403 e antes da validação dos valores (ADR 22; `specs/005-qualidade-e-performance/contracts/http.md`). Antes, o parâmetro era ignorado.

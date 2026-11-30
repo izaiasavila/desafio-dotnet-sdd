@@ -1,0 +1,16 @@
+# Auditoria das dependências (T048)    Data: 2026-11-30
+
+## dotnet list package --vulnerable --include-transitive
+O projeto fornecido `FiscalDocuments.Api` não tem nenhum pacote vulnerável, considerando as fontes atuais.
+O projeto fornecido `FiscalDocuments.Application` não tem nenhum pacote vulnerável, considerando as fontes atuais.
+O projeto fornecido `FiscalDocuments.Domain` não tem nenhum pacote vulnerável, considerando as fontes atuais.
+O projeto fornecido `FiscalDocuments.Infrastructure` não tem nenhum pacote vulnerável, considerando as fontes atuais.
+O projeto fornecido `FiscalDocuments.Worker` não tem nenhum pacote vulnerável, considerando as fontes atuais.
+O projeto fornecido `FiscalDocuments.ArchitectureTests` não tem nenhum pacote vulnerável, considerando as fontes atuais.
+O projeto fornecido `FiscalDocuments.IntegrationTests` não tem nenhum pacote vulnerável, considerando as fontes atuais.
+O projeto fornecido `FiscalDocuments.LoadSeed` não tem nenhum pacote vulnerável, considerando as fontes atuais.
+O projeto fornecido `FiscalDocuments.UnitTests` não tem nenhum pacote vulnerável, considerando as fontes atuais.
+Nenhum pacote vulnerável em nenhum dos 9 projetos.
+
+## Licenças e lista de pacotes (DependencyPolicyTests, ExternalToolsListedTests)
+Aprovado!  – Com falha:     0, Aprovado:    10, Ignorado:     0, Total:    10, Duração: 65 ms - FiscalDocuments.ArchitectureTests.dll (net10.0)
