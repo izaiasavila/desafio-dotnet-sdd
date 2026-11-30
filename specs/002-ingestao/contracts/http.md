@@ -37,6 +37,7 @@ A rota do `Location` nasce na 003. Nesta feature ela responde 404, e os testes c
 | multipart sem o campo `file` | 400 | `envio.arquivo_ausente` |
 | campo `file` vazio | 400 | `envio.arquivo_vazio` |
 | mais de um campo `file` | 400 | `envio.mais_de_um_arquivo` |
+| corpo multipart quebrado | 400 | `envio.multipart_invalido` |
 | mesma chave com conteúdo diferente | 409 | `documento.conteudo_diferente` |
 | arquivo acima de 1 MiB | 413 | `envio.arquivo_grande_demais` |
 | envio que não é `multipart/form-data` | 415 | `envio.nao_multipart` |

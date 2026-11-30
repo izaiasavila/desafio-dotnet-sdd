@@ -4,6 +4,7 @@ using FiscalDocuments.Api.Errors;
 using FiscalDocuments.Application.Documents.ReceiveDocument;
 using FiscalDocuments.Application.Results;
 using MediatR;
+using Microsoft.AspNetCore.Http.Features;
 
 namespace FiscalDocuments.Api.Documents;
 
@@ -25,7 +26,30 @@ public sealed class DocumentEndpoints : IEndpointGroup
             return Fail(ErrorType.UnsupportedMediaType, "envio.nao_multipart", "O envio deve ser multipart/form-data.");
         }
 
-        var form = await request.ReadFormAsync(cancellationToken);
+        if (request.ContentLength > DocumentLimits.MaxBodyBytes)
+        {
+            return Fail(ErrorType.PayloadTooLarge, "envio.arquivo_grande_demais", "O arquivo passa de 1 MiB.");
+        }
+
+        // O corpo sem Content-Length (chunked) também para no limite, em vez de ir inteiro para o disco.
+        var sizeLimit = request.HttpContext.Features.Get<IHttpMaxRequestBodySizeFeature>();
+
+        if (sizeLimit is { IsReadOnly: false })
+        {
+            sizeLimit.MaxRequestBodySize = DocumentLimits.MaxBodyBytes;
+        }
+
+        IFormCollection form;
+
+        try
+        {
+            form = await request.ReadFormAsync(new FormOptions { MultipartBodyLengthLimit = DocumentLimits.MaxBodyBytes }, cancellationToken);
+        }
+        catch (Exception exception) when (exception is InvalidDataException or IOException)
+        {
+            return Fail(ErrorType.Validation, "envio.multipart_invalido", "O corpo multipart está quebrado ou passa do limite.");
+        }
+
         var files = form.Files.Where(file => file.Name == "file").ToList();
 
         if (files.Count == 0)
@@ -75,4 +99,7 @@ public sealed class DocumentEndpoints : IEndpointGroup
 public static class DocumentLimits
 {
     public const long MaxFileBytes = 1_048_576;
+
+    /// <summary>O arquivo mais 64 KiB de cabeçalhos e delimitadores do multipart.</summary>
+    public const long MaxBodyBytes = MaxFileBytes + 65_536;
 }
