@@ -23,6 +23,15 @@
   com subtítulos `### Session YYYY-MM-DD`. Mantenha esses dois nomes em inglês.
 -->
 
+## Clarifications
+
+### Session 2026-11-30
+
+Decididas pelo agente por delegação da pessoa (gates 1 e 2), com a opção recomendada. A pessoa pode vetar.
+
+- Q: O sistema deve conferir o tipo de conteúdo declarado na parte `file` do multipart? → A: Não. Vale o que o arquivo contém: um arquivo que não é XML responde 422 pelo conteúdo, qualquer que seja o tipo declarado. Clientes e ferramentas declaram tipos diferentes para o mesmo XML (por exemplo `application/xml`, `text/xml` ou `application/octet-stream`), e conferir isso só criaria recusas sem ganho de segurança.
+- Q: Quais pedidos contam no limite de envios por cliente? → A: Só os de clientes autenticados com o escopo de escrita, inclusive os que depois são recusados por erro de conteúdo. Pedido sem token (401) ou sem o escopo (403) não conta. O limite protege o banco, e esses pedidos nem chegam a ele.
+
 ## User Scenarios & Testing *(mandatory)*
 
 Cenários de usuário e testes. Seção obrigatória.
@@ -119,6 +128,8 @@ Um sistema com defeito que reenvia o mesmo lote sem parar não pode ocupar o ban
 3. **Dado** a mesma identidade do cliente em outro minuto, **quando** envia, **então** é atendido de novo.
 4. **Dado** o limite alterado na configuração, **quando** a API sobe, **então** o novo valor vale, e um valor zero ou negativo impede a subida nomeando a chave.
 5. **Dado** um cliente que só consulta, **quando** consulta, **então** o limite de envios não se aplica.
+6. **Dado** um pedido sem token ou sem o escopo de escrita, **quando** chega, **então** a resposta é 401 ou 403 e ele não conta no limite de ninguém.
+7. **Dado** um cliente que envia arquivos recusados por erro de conteúdo, **quando** passa do limite, **então** recebe 429 do mesmo jeito: o envio recusado conta.
 
 ---
 
@@ -158,7 +169,9 @@ Casos de borda.
 - Arquivo vazio responde 400. Arquivo que não é XML responde 422.
 - Mais de uma parte `file` no mesmo envio responde 400.
 - Falha de banco no meio do envio responde 500 sem detalhe interno e não deixa dado parcial.
-- Quem tem só o escopo de leitura recebe 403 no envio.
+- Quem tem só o escopo de leitura recebe 403 no envio, e isso não conta no limite.
+- O tipo de conteúdo declarado na parte `file` não é conferido: um XML válido enviado como `application/octet-stream` é aceito, e um arquivo que não é XML responde 422 pelo conteúdo.
+- A codificação do XML é a que o leitor de XML aceitar. O sistema não acrescenta regra própria sobre ela.
 - Falta de uma chave que a feature seguinte usará (como a do evento publicado) não impede nada: nada é publicado aqui.
 
 ## Requirements *(mandatory)*
@@ -194,7 +207,7 @@ Requisitos funcionais.
 - **FR-023**: O CPF e o CNPJ DEVEM ser normalizados na gravação (sem pontuação, letras maiúsculas), de modo que o mesmo número escrito de formas diferentes gere o mesmo valor de busca (origem: ADR 8)
 - **FR-024**: Cada documento gravado DEVE gerar um evento `DocumentReceived` com os cinco campos exatos (identificador do documento, tipo, data local da emissão, UF do emitente e valor), sem nenhum campo que possa trazer dado pessoal (origem: R3, ADR 9, ADR 10)
 - **FR-025**: O envio recusado e o reenvio idêntico NÃO DEVEM gerar evento, e nada DEVE ser publicado nesta feature (origem: R3, ADR 9)
-- **FR-026**: O sistema DEVE limitar os envios por cliente, identificado pela claim `sub`, a 100 por minuto por padrão, ajustável por configuração, e responder 429 em ProblemDetails com `Retry-After` acima do limite. As consultas não têm limite (origem: ADR 17)
+- **FR-026**: O sistema DEVE limitar os envios por cliente, identificado pela claim `sub`, a 100 por minuto por padrão, ajustável por configuração, e responder 429 em ProblemDetails com `Retry-After` acima do limite. Só contam os envios de clientes autenticados com o escopo de escrita, e as consultas não têm limite (origem: ADR 17)
 - **FR-027**: A API DEVE exigir na subida a chave de cifra ativa, a lista de chaves de cifra e a chave de busca, nomear a que faltar ou estiver inválida (tamanho errado, ativa fora da lista) sem mostrar valor, e não subir sem elas (origem: R6, ADR 7, ADR 8, ADR 18)
 - **FR-028**: Chaves e segredos NÃO DEVEM estar no repositório, e o XML, a chave de acesso, o CPF, o CNPJ, os nomes e as chaves NÃO DEVEM aparecer em log nem em mensagem de erro (origem: R6, constitution III)
 - **FR-029**: A migration desta feature DEVE criar o armazenamento do documento, do conteúdo cifrado e do evento a publicar (origem: ADR 4, ADR 9)
@@ -235,7 +248,7 @@ Premissas.
 
 - O cliente é um sistema com token que tem o escopo de escrita. A emissão do token e os escopos vêm da 001.
 - A API envia um arquivo por vez. Mais de um campo `file` no mesmo envio é erro de pedido mal formado.
-- Todo envio conta no limite do cliente, inclusive os recusados, porque todos chegam ao processamento antes da recusa. O limite é por instância da API (ADR 17).
+- Contam no limite os envios de clientes autenticados com o escopo de escrita, inclusive os recusados por erro de conteúdo. O limite é por instância da API (ADR 17).
 - Documento excluído e a regra "reenviar documento excluído responde 409" nascem com a exclusão, na 003. Nesta feature nenhum documento é excluído.
 - Rotacionar chaves e recifrar conteúdos antigos ficam fora do escopo (ADR 7). Só a chave ativa cifra os documentos novos, e cada conteúdo guarda qual chave o cifrou.
 - A listagem, o detalhe, o download, a alteração e a exclusão são da 003. A publicação do evento, o Worker e o resumo diário são da 004. Não há validação por XSD, assinatura nem consulta à SEFAZ.
