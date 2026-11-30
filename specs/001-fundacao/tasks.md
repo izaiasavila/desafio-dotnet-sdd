@@ -41,11 +41,11 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 
 **Objetivo**: solução, build fixado e ambiente local, sem código de comportamento
 
-- [ ] T001 Criar `global.json` com o SDK fixado, `.config/dotnet-tools.json` com `dotnet-ef` na versão do EF Core de research.md R1, `.editorconfig` e `Directory.Build.props` com `net10.0`, `Nullable`, `TreatWarningsAsErrors` e `NuGetAudit` em modo `all`
-- [ ] T002 Criar `Directory.Packages.props` com `CentralPackageTransitivePinningEnabled` e todas as versões de research.md R1
-- [ ] T003 Criar `FiscalDocuments.slnx` e os sete projetos (`src/FiscalDocuments.Domain`, `.Application`, `.Infrastructure`, `.Api` e `tests/FiscalDocuments.UnitTests`, `.IntegrationTests`, `.ArchitectureTests`) com as referências da tabela "Referencia" de docs/arquitetura.md, o Domain sem código
-- [ ] T004 [P] Criar `docker-compose.yml` com `postgres:17.12-alpine` e `rabbitmq:4.4.1-management-alpine`, portas padrão, health check e credencial padrão de contêiner local, sem a API
-- [ ] T005 Rodar `dotnet build` na solução vazia e confirmar zero avisos
+- [X] T001 Criar `global.json` com o SDK fixado, `.config/dotnet-tools.json` com `dotnet-ef` na versão do EF Core de research.md R1, `.editorconfig` e `Directory.Build.props` com `net10.0`, `Nullable`, `TreatWarningsAsErrors` e `NuGetAudit` em modo `all`
+- [X] T002 Criar `Directory.Packages.props` com `CentralPackageTransitivePinningEnabled` e todas as versões de research.md R1
+- [X] T003 Criar `FiscalDocuments.slnx` e os sete projetos (`src/FiscalDocuments.Domain`, `.Application`, `.Infrastructure`, `.Api` e `tests/FiscalDocuments.UnitTests`, `.IntegrationTests`, `.ArchitectureTests`) com as referências da tabela "Referencia" de docs/arquitetura.md, o Domain sem código
+- [X] T004 [P] Criar `docker-compose.yml` com `postgres:17.12-alpine` e `rabbitmq:4.4.1-management-alpine`, portas padrão, health check e credencial padrão de contêiner local, sem a API
+- [X] T005 Rodar `dotnet build` na solução vazia e confirmar zero avisos
 
 ---
 
