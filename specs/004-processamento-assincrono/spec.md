@@ -207,7 +207,7 @@ Entidades principais. Inclua se a feature envolve dados.
 - **Mensagem**: o evento no broker, com identificador único, tipo e o corpo de cinco campos. Pode estar na fila do resumo, numa fila de espera ou na fila de erro.
 - **Resumo do dia**: a linha de um dia (data local da emissão), de um tipo e de uma UF do emitente, com a quantidade de documentos e o valor total. Não tem dado pessoal.
 - **Documento já somado**: o registro, só do identificador do documento, de que ele já entrou no resumo. Nunca é limpo.
-- **Fila de erro**: onde ficam a mensagem que esgotou as tentativas (com os dados originais) e a mensagem rejeitada por contrato (só com identificador, tipo, motivo e momento).
+- **Fila de erro**: onde ficam a mensagem que esgotou as tentativas (com os dados originais) e a mensagem rejeitada por contrato (só com identificador, tipo, motivo e momento). São duas filas, uma para cada caso, para o reprocessamento mexer só na primeira (`plan.md`, Descobertas).
 - **Espera**: cada uma das filas de espera, com um tempo que cresce, de onde a mensagem volta ao fluxo.
 - **Estado do Worker**: vivo e pronto, o que os endereços de saúde informam.
 
