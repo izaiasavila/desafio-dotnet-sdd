@@ -34,7 +34,9 @@ Gerada por `dotnet run tools/metricas.cs -- --atualizar`. Não edite à mão. As
 (token, mensagem humana, turno, tempo do agente, espera humana, ocioso, atribuição de mensagem à branch, limite de 30 minutos)
 
 ## Por feature
-| Feature | Entrada | Saída | Cache criado | Cache lido | Auxiliares | Total | Tempo do agente | Espera humana | Ocioso | Mensagens humanas | Linhas ignoradas |
+| Feature | Entrada | Saída | Cache criado | Cache lido | Auxiliares | Total | Tempo do agente (min) | Espera humana (min) | Ocioso (min) | Mensagens humanas |
+
+Depois da tabela, uma linha com o total de linhas ilegíveis ignoradas (uma linha ilegível não diz a branch, então a contagem não é por feature).
 ```
 
 Uma feature sem mensagem aparece como "sem transcrição" em todas as colunas numéricas.

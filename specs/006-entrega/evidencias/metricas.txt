@@ -1,0 +1,21 @@
+# Medição real das features (T011 e T012)    Data: 2026-11-30
+# dotnet run tools/metricas.cs -- --atualizar --commits (pasta padrão de transcrições do Claude Code; a saída traz só números e nomes de feature)
+| Feature | Entrada | Saída | Cache criado | Cache lido | Auxiliares | Total | Tempo do agente (min) | Espera humana (min) | Ocioso (min) | Mensagens humanas |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 000 | 148 | 153475 | 240238 | 14021236 | 11478317 | 25893414 | 25,3 | 11,5 | 0,0 | 4 |
+| 001 | 496 | 347377 | 484553 | 128166287 | 2052236 | 131050949 | 53,8 | 7,5 | 0,0 | 14 |
+| 002 | 308 | 255731 | 1365527 | 62242017 | 0 | 63863583 | 48,6 | 2,1 | 260,1 | 4 |
+| 003 | 226 | 208396 | 270144 | 47119971 | 0 | 47598737 | 37,2 | 5,5 | 0,0 | 6 |
+| 004 | 314 | 295101 | 1231507 | 99685404 | 0 | 101212326 | 100,8 | 34,7 | 0,0 | 11 |
+| 005 | 392 | 264640 | 646258 | 67405644 | 0 | 68316934 | 90,9 | 27,8 | 0,0 | 6 |
+| 006 | 54 | 79212 | 106558 | 15445208 | 0 | 15631032 | 13,1 | 0,0 | 0,0 | 0 |
+| fora de feature | 74 | 19618 | 361721 | 8345191 | 0 | 8726604 | 4,1 | 3,4 | 0,0 | 7 |
+Medição escrita em docs/estudo-de-caso/metricas-medicao.md
+Commits completados em docs/estudo-de-caso/metricas.md
+
+# Conferência de privacidade dos arquivos gerados (nenhuma ocorrência esperada):
+ocorrências de '/Users/': 0
+ocorrências de '<nome de usuário>': 0
+ocorrências de 'sessionId': 0
+ocorrências de '<nome de usuário>': 0
+ocorrências de '<nome da máquina>': 0

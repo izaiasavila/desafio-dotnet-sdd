@@ -34,8 +34,8 @@ Decisões da Phase 0. Cada uma diz o que foi escolhido, por quê e o que foi des
 
 **Decisão**: só o arquivo principal de cada sessão. Uma **mensagem humana** é uma linha `user` com texto, que não é meta (`isMeta`), nem resultado de ferramenta, nem resumo de compactação. O **turno** vai da mensagem humana até a última linha `user` ou `assistant` antes da próxima mensagem humana.
 
-- **tempo do agente** = fim do turno − horário da mensagem humana, somado à branch dessa mensagem;
-- **espera humana** = horário da mensagem humana seguinte − fim do turno, quando é de até 30 minutos, somado à branch do turno que acabou;
+- **tempo do agente** = a duração do turno, somada por intervalos entre eventos consecutivos, cada um à branch do evento em que termina (um turno pode atravessar branches: o agente mescla um PR e abre a feature seguinte no mesmo turno; a primeira medição real, que somava o turno inteiro à branch onde ele começou, deu 0 minutos à 006);
+- **espera humana** = horário da mensagem humana seguinte − fim do turno, quando é de até 30 minutos, somado à branch em que o turno terminou;
 - **ocioso** = o mesmo intervalo, quando passa de 30 minutos. Não entra em nenhum dos dois.
 
 O último turno de uma sessão não tem espera depois dele.

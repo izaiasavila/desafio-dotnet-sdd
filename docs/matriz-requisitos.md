@@ -138,5 +138,25 @@ Gerada por `dotnet run tools/rastreabilidade.cs -- --matriz`. Não edite à mão
 | 005/FR-023 | teste `UnitTests: TraceabilityMatrixTests.A_auditoria_falha_e_diz_o_comando_quando_a_matriz_nao_bate_com_o_codigo`; teste `UnitTests: TraceabilityMatrixTests.A_auditoria_passa_com_a_matriz_em_dia`; teste `UnitTests: TraceabilityMatrixTests.Sem_matriz_versionada_a_auditoria_segue_como_antes` |
 | 005/FR-024 | teste `ArchitectureTests: ExternalToolsListedTests.A_licenca_do_k6_e_o_processo_separado_estao_escritos`; teste `ArchitectureTests: ExternalToolsListedTests.As_imagens_nao_entram_em_tabela_porque_o_teste_de_pacotes_leria_cada_linha_como_pacote`; teste `ArchitectureTests: ExternalToolsListedTests.Toda_imagem_do_compose_e_da_carga_tem_versao_fixa_e_esta_listada_com_a_licenca`; verificação `specs/005-qualidade-e-performance/verificacoes.txt` |
 | 005/FR-025 | verificação `specs/005-qualidade-e-performance/verificacoes.txt` |
+| 006/FR-001 | sem prova |
+| 006/FR-002 | sem prova |
+| 006/FR-003 | sem prova |
+| 006/FR-004 | sem prova |
+| 006/FR-005 | sem prova |
+| 006/FR-006 | sem prova |
+| 006/FR-007 | sem prova |
+| 006/FR-008 | sem prova |
+| 006/FR-009 | teste `UnitTests: MetricsScriptTests.Soma_por_feature_os_tokens_contando_a_resposta_repetida_uma_vez_e_separando_os_auxiliares` |
+| 006/FR-010 | teste `UnitTests: MetricsScriptTests.O_limite_de_ociosidade_pode_ser_trocado_e_as_definicoes_ficam_junto_do_resultado` |
+| 006/FR-011 | teste `UnitTests: MetricsScriptTests.A_mesma_pasta_de_transcricoes_da_o_mesmo_resultado_byte_a_byte_sem_data_nem_maquina` |
+| 006/FR-012 | teste `UnitTests: MetricsScriptTests.Soma_por_feature_os_tokens_contando_a_resposta_repetida_uma_vez_e_separando_os_auxiliares` |
+| 006/FR-013 | teste `UnitTests: MetricsScriptTests.Soma_por_feature_os_tokens_contando_a_resposta_repetida_uma_vez_e_separando_os_auxiliares` |
+| 006/FR-014 | teste `UnitTests: MetricsScriptTests.Nada_do_que_nao_e_estrutura_aparece_no_arquivo_na_tela_nem_no_erro` |
+| 006/FR-015 | teste `UnitTests: MetricsScriptTests.A_pasta_de_transcricoes_dentro_do_repositorio_e_recusada_sem_ler_nada`; teste `UnitTests: MetricsScriptTests.Sem_transcricao_o_script_sai_com_2_e_nao_altera_arquivo` |
+| 006/FR-016 | teste `UnitTests: MetricsScriptTests.Atualizar_completa_so_as_tres_colunas_e_uma_segunda_execucao_nao_muda_nada`; teste `UnitTests: MetricsScriptTests.Feature_sem_mensagem_sai_como_sem_transcricao_e_nunca_como_zero` |
+| 006/FR-017 | teste `UnitTests: MetricsScriptTests.Commits_conta_os_commits_da_branch_pelo_git_sem_o_merge` |
+| 006/FR-018 | sem prova |
+| 006/FR-019 | sem prova |
+| 006/FR-020 | sem prova |
 
-Total: 134 requisitos, todos com pelo menos uma prova.
+Total: 154 requisitos, 143 com prova.
