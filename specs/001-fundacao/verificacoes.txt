@@ -4,5 +4,3 @@
 001/FR-015 | grep -q "^## Com Docker" README.md && grep -q "^## Sem Docker" README.md && grep -q "docker compose up" README.md && grep -q "FISCAL_TESTS_POSTGRES" README.md && grep -q "FISCAL_TESTS_RABBITMQ" README.md && grep -q "dotnet test" README.md
 001/FR-017 | grep -rq "\[Test" --include=*.cs tests/FiscalDocuments.UnitTests && grep -rq "\[Test" --include=*.cs tests/FiscalDocuments.IntegrationTests
 001/FR-013 | ! git grep -nEi "password=[^;\"' ]+|BEGIN (RSA |EC )?PRIVATE KEY" -- . ":!docker-compose.yml" ":!src/FiscalDocuments.Api/appsettings.Development.json" ":!tests" ":!specs" ":!docs" ":!*.md" ":!.specify" ":!.claude"
-001/FR-019 | grep -q "dotnet build" .github/workflows/ci.yml && grep -q "dotnet test" .github/workflows/ci.yml && grep -q "dotnet format --verify-no-changes" .github/workflows/ci.yml && grep -q "dotnet list package --vulnerable" .github/workflows/ci.yml && grep -q "rastreabilidade.cs" .github/workflows/ci.yml
-001/FR-023 | gh api repos/izaiasavila/desafio-dotnet-sdd/rules/branches/main --jq '[.[] | select(.type=="required_status_checks") | .parameters.required_status_checks[].context] | index("ci")' | grep -qE '^[0-9]+$'

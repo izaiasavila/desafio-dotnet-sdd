@@ -32,17 +32,17 @@ Verificação: `/speckit-analyze` sem CRITICAL antes de implementar; `/speckit-c
     coberto; ou
   - para FR verificado por carga, o comentário `Requisito: 005/FR-003` no script k6 que o
     mede, com o limite que faz o script falhar; ou
-  - para o que não cabe num teste, como a regra da `main` no GitHub, um comando de
-    verificação declarado em `specs/NNN-*/verificacoes.txt`, que o CI executa e que passa
-    com código de saída 0.
+  - para o que não cabe num teste, como as instruções de rodar o projeto, um comando de
+    verificação declarado em `specs/NNN-*/verificacoes.txt`, que o script de rastreabilidade
+    executa com `--executar-verificacoes` e que passa com código de saída 0.
 - Os critérios de sucesso (SC) e os cenários de aceite DEVEM ser cobertos pelos testes que os
   citam na descrição da tarefa. O script de rastreabilidade confere só os FR.
 - Um teste existente NÃO DEVE ser alterado para fazer uma implementação passar. Se o teste
   está errado, a spec muda primeiro, e o PR lista cada teste existente alterado com a mudança
   de spec que o justifica.
 
-Verificação: script no CI que falha se algum FR de `specs/` não tiver evidência e que executa
-os comandos de verificação declarados; revisão do PR pela lista de testes alterados.
+Verificação: o script `tools/rastreabilidade.cs` falha se algum FR de `specs/` não tiver
+evidência e executa os comandos de verificação declarados; revisão do PR pela lista de testes alterados.
 
 Rationale: o estudo de caso mede retrabalho. Teste ajustado para passar esconde retrabalho e
 esconde defeito.
@@ -101,13 +101,12 @@ Verificação: os testes da seção citada, exigidos nas tarefas da feature indi
 ### VII. Evidência real
 
 - Um resultado DEVE ser comprovado pela saída real do comando: `dotnet build`, `dotnet test`,
-  `dotnet format --verify-no-changes`, auditoria de vulnerabilidades e CI.
+  `dotnet format --verify-no-changes` e a auditoria de vulnerabilidades.
 - A análise do agente (`/speckit-analyze`, `/speckit-converge`, revisão de código) NÃO DEVE
   substituir a execução.
-- O PR DEVE trazer a saída desses comandos ou o link do CI verde.
+- O PR DEVE trazer a saída real desses comandos. O projeto não tem CI em GitHub Actions.
 
-Verificação: o PR não sai de rascunho sem as saídas; o ruleset da `main` exige o check do CI a
-partir da 001.
+Verificação: o PR não sai de rascunho sem as saídas.
 
 ## Restrições de tecnologia
 
@@ -147,10 +146,10 @@ Regras do fluxo:
 Uma feature está concluída quando: todo FR tem evidência (princípio II) e ela passa; os
 cenários de aceite passam; `/speckit-analyze` não tem CRITICAL; `/speckit-converge` diz
 "Converged"; o build não tem avisos; o format está limpo; a auditoria não acha vulnerabilidade;
-o CI está verde; as intervenções estão registradas; a linha da feature está em
+as intervenções estão registradas; a linha da feature está em
 `docs/estudo-de-caso/metricas.md`; e os três gates foram cumpridos.
 
-O passo 000 é documental e não tem código, build nem CI. O aceite dele é o merge do PR pela
+O passo 000 é documental e não tem código, build nem testes. O aceite dele é o merge do PR pela
 pessoa, que ratifica esta constitution, `docs/arquitetura.md`, o `ROADMAP.md` e os ADRs
 aceitos.
 

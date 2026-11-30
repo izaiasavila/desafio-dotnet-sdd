@@ -130,7 +130,7 @@ Cada falha cita o nome da chave e nunca o valor. A exceção de `ValidateOnStart
 3. lê os comandos declarados em `specs/*/verificacoes.txt`;
 4. falha, listando os FR sem evidência e as evidências de FR que não existe.
 
-Com `--executar-verificacoes`, também roda os comandos declarados e falha se algum sair com código diferente de zero. Só o CI usa essa opção. O formato está em `contracts/rastreabilidade.md`.
+Com `--executar-verificacoes`, também roda os comandos declarados e falha se algum sair com código diferente de zero. Quem desenvolve a usa na validação final da feature. O formato está em `contracts/rastreabilidade.md`.
 
 **Por quê**: o SDK 10 roda arquivo `.cs` direto, sem projeto, sem solução e sem ferramenta a mais para instalar. Testes de unidade chamam o script contra diretórios de exemplo para provar os casos de falha. Um arquivo de texto de duas colunas evita parser de JSON ou YAML.
 
@@ -138,23 +138,22 @@ Com `--executar-verificacoes`, também roda os comandos declarados e falha se al
 
 **Risco**: arquivos `.cs` soltos podem herdar `Directory.Build.props`. Se isso atrapalhar, o script declara as próprias propriedades. A implementação confere e registra no PR.
 
-## R12. CI
+## R12. Sem CI em GitHub Actions
 
-**Decisão**: um workflow `.github/workflows/ci.yml` com um job chamado `ci`, em `ubuntu-latest` (que já traz Docker para o Testcontainers), com estas etapas em ordem:
-1. `actions/checkout@v7.0.1`;
-2. `actions/setup-dotnet@v6.1.0` com `global-json-file`;
-3. `dotnet restore`;
-4. `dotnet build --no-restore -c Release`, que já falha em aviso;
-5. `dotnet test --no-build -c Release`;
-6. `dotnet format --verify-no-changes --no-restore`;
-7. auditoria: `dotnet list package --vulnerable --include-transitive --format json` e falha se a lista de vulnerabilidades não vier vazia;
-8. `dotnet run tools/rastreabilidade.cs -- --executar-verificacoes`.
+**Decisão**: a feature não traz workflow de CI nem exige um check na `main`. O enunciado não pede CI, e a conta do GitHub não tem Actions. O ruleset "Proteger a main" continua como está (só PR, merge commit, sem force push).
 
-Dispara em `pull_request` e em `push` para a `main`.
+As verificações viram comandos que quem desenvolve roda, e as saídas reais vão para a descrição do PR (constitution, princípio VII):
+1. `dotnet build`, que já falha em aviso (`TreatWarningsAsErrors`);
+2. `dotnet test`, que inclui a política de versões e licenças (FR-021, FR-022);
+3. `dotnet format --verify-no-changes`;
+4. `dotnet list package --vulnerable --include-transitive`, que sai com código 0 mesmo com achados: a pessoa lê o resultado. O `NuGetAudit` com `TreatWarningsAsErrors` já barra o restore (ADR 21);
+5. `dotnet run tools/rastreabilidade.cs -- --executar-verificacoes`.
 
-**Por quê**: `dotnet list package --vulnerable` sai com código 0 mesmo com achados, então a etapa lê o JSON. O `NuGetAudit` com `TreatWarningsAsErrors` já barra o restore, e a etapa 7 é a segunda barreira (ADR 21). As ações estão fixadas em versões exatas.
+**Por quê**: o enunciado e o plano aprovado divergiam. O plano aceitou "CI" como sugestão (tabela de avaliação, linha 22) e como regra ("CI obrigatória", linha 107), sem conferir o enunciado. Aplicando o princípio V (KISS e YAGNI), o que o enunciado não pede e o ambiente não suporta sai.
 
-**Exigência na `main`**: o ruleset passa a exigir o check `ci` depois que o job `ci` rodar uma vez no PR da própria 001 e antes do merge (premissa da spec). A verificação do FR-023 roda no CI e só passa depois disso. A alteração é uma chamada à API de rulesets do GitHub, que muda configuração do repositório. O agente a faz só com a aprovação explícita da pessoa, no fim da feature.
+**Descartado**: CI local que publica um status no commit pela API do GitHub. Seria um CI autodeclarado, sem a independência que justifica um CI.
+
+**Efeito nos documentos**: FR-019, FR-023, SC-009 e SC-010 saíram da spec. Constitution, ADR 21, ROADMAP e arquitetura deixam de citar o CI.
 
 ## R13. Ambiente local
 

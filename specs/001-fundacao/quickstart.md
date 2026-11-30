@@ -56,7 +56,7 @@ dotnet format --verify-no-changes
 dotnet run tools/rastreabilidade.cs
 ```
 
-Esperado: build sem avisos, todos os testes passando, formatação limpa e a rastreabilidade sem FR sem evidência. Para a auditoria de vulnerabilidades e de licenças, o CI roda o mesmo passo a passo (`research.md`, R12) e o teste de licenças roda dentro de `dotnet test`.
+Esperado: build sem avisos, todos os testes passando, formatação limpa e a rastreabilidade sem FR sem evidência. A política de versões e de licenças roda dentro de `dotnet test`.
 
 ## 7. Sem Docker
 
@@ -68,6 +68,16 @@ export FISCAL_TESTS_RABBITMQ="amqp://guest:guest@localhost:5672/fiscal-tests"
 dotnet test
 ```
 
-## 8. CI
+## 8. Validação final
 
-Abra um PR com a branch `001-fundacao` e confira que o job `ci` roda as oito etapas de `research.md`, R12, e passa.
+Rode, na raiz, e cole as saídas reais na descrição do PR (`research.md`, R12):
+
+```bash
+dotnet build
+dotnet test
+dotnet format --verify-no-changes
+dotnet list package --vulnerable --include-transitive
+dotnet run tools/rastreabilidade.cs -- --executar-verificacoes
+```
+
+Esperado: build sem avisos, testes passando, formatação limpa, nenhuma vulnerabilidade listada e a rastreabilidade com todos os requisitos com evidência e todas as verificações declaradas passando.

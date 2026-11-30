@@ -29,7 +29,7 @@ Cada feature abaixo diz o escopo: o que passa a funcionar e onde está o desenho
 
 ### 001-fundacao
 
-A solução sobe, autentica, responde erros no formato certo e tem testes e CI, ainda sem regra de negócio.
+A solução sobe, autentica, responde erros no formato certo e tem testes e verificações do repositório, ainda sem regra de negócio.
 
 - estrutura da solução, sem o Worker (arquitetura: Camadas; ADR 3)
 - versões fixadas, licenças e auditoria, com `docs/dependencias.md` (ADR 21)
@@ -41,7 +41,6 @@ A solução sobe, autentica, responde erros no formato certo e tem testes e CI, 
 - banco com migrations aplicadas na subida, ainda sem tabelas de negócio (ADR 4)
 - ambiente local com Docker e sem Docker
 - harness dos três tipos de teste (arquitetura: Testes) e o script de rastreabilidade (constitution, princípio II)
-- CI exigido no ruleset da `main`
 
 ### 002-ingestao
 

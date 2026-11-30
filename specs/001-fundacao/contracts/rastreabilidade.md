@@ -10,7 +10,7 @@ dotnet run tools/rastreabilidade.cs -- [--raiz <pasta>] [--executar-verificacoes
 |---|---|
 | sem opção | confere a evidência de cada FR e sai com 0 ou 1 |
 | `--raiz` | pasta do repositório, para os testes do script usarem diretórios de exemplo |
-| `--executar-verificacoes` | além da conferência, roda os comandos declarados. Só o CI usa |
+| `--executar-verificacoes` | além da conferência, roda os comandos declarados. Usada na validação final da feature |
 
 ## O que lê
 
@@ -26,7 +26,7 @@ Uma verificação por linha, duas partes separadas por ` | `. Linhas vazias e li
 ```
 # requisito | comando
 001/FR-015 | grep -q "## Com Docker" README.md && grep -q "## Sem Docker" README.md
-001/FR-023 | gh api repos/izaiasavila/desafio-dotnet-sdd/rulesets --jq '...'
+001/FR-017 | grep -rq "\[Test" --include=*.cs tests/FiscalDocuments.UnitTests
 ```
 
 O comando roda na raiz do repositório e passa se sair com código 0.

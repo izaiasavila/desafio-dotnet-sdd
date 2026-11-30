@@ -172,11 +172,11 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 
 ---
 
-## Phase 7: User Story 5 - Integração contínua que protege a main (Priority: P3)
+## Phase 7: User Story 5 - Verificações do repositório: rastreabilidade, versões e licenças (Priority: P3)
 
-**Meta**: todo PR passa por build sem avisos, testes, formato, vulnerabilidades, rastreabilidade, versões e licenças, e a `main` só aceita com o CI verde
+**Meta**: um comando confere que todo requisito tem evidência e que as versões e licenças estão dentro da política
 
-**Teste independente**: abrir um PR com cada defeito plantado e conferir que o CI o recusa
+**Teste independente**: rodar a rastreabilidade com um FR sem evidência e a política de licenças com um pacote não aprovado, e ver cada uma recusada
 
 ### Testes da User Story 5 (obrigatórios, antes do código)
 
@@ -188,13 +188,9 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 
 - [X] T053 [US5] Criar `tools/rastreabilidade.cs` conforme `contracts/rastreabilidade.md`, com `--raiz` e `--executar-verificacoes`
 - [X] T054 [P] [US5] Criar `docs/dependencias.md` com pacotes, versões, licenças, as famílias `Microsoft.*` e `System.*` e as ferramentas externas à parte (PostgreSQL, RabbitMQ, k6), e a declaração de licença do `NetArchTest.Rules`
-- [X] T055 [P] [US5] Criar `.github/workflows/ci.yml` com o job `ci` e as oito etapas de research.md R12, em `pull_request` e em `push` na `main`, com `permissions: contents: read` e as ações em versão exata
-- [X] T056 [US5] Acrescentar ao `specs/001-fundacao/verificacoes.txt` as linhas do FR-013 (varredura do repositório por padrões de senha e de chave, ignorando as credenciais padrão do contêiner local), do FR-019 (confere no workflow as etapas de build, teste, format, auditoria e rastreabilidade) e do FR-023 (consulta a regra da `main` pela API de rulesets e confere o check `ci`) (depende de T048, T055)
-- [X] T057 [US5] Rodar os testes T050 e T051 e confirmar que passam sem alterá-los
-- [ ] T058 [US5] Abrir o PR da feature como rascunho (draft), esperar o job `ci` rodar uma vez e confirmar que todas as etapas passam, exceto a verificação do FR-023, que ainda não tem a regra (esperado)
-- [ ] T059 [US5] **Gate humano**: pedir à pessoa a aprovação explícita para acrescentar o check `ci` ao ruleset "Proteger a main" (id 28366875), aplicar com `gh api` só depois da aprovação, rodar o CI de novo e confirmar a verificação do FR-023 verde. Registrar a aprovação em `docs/estudo-de-caso/intervencoes.md`
-- [ ] T060 [US5] Em branches descartáveis, plantar um defeito por vez (aviso de build, código fora do formato, pacote com vulnerabilidade conhecida, FR sem evidência, pacote com licença não aprovada), abrir um PR de cada um e confirmar que o `ci` fica vermelho na etapa certa; fechar os PRs sem merge; cobre SC-009
-- [ ] T061 [US5] Confirmar que um PR com o `ci` reprovado fica com o merge bloqueado (`gh pr view <n> --json mergeStateStatus` deve dar `BLOCKED`); cobre SC-010
+- [X] T055 [US5] Acrescentar ao `specs/001-fundacao/verificacoes.txt` a linha do FR-013 (varredura do repositório por padrões de senha e de chave, ignorando as credenciais padrão do contêiner local)
+- [X] T056 [US5] Rodar os testes T050 e T051 e confirmar que passam sem alterá-los
+- [X] T057 [US5] Abrir o PR da feature como rascunho (draft), com push da branch
 
 **Checkpoint**: todas as user stories funcionam de forma independente
 
@@ -204,12 +200,12 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 
 **Objetivo**: documentos e registros que acompanham a feature
 
-- [X] T062 [P] Emendar `.specify/memory/constitution.md` para a versão 1.1.0 (MINOR): princípio II aceita o comando de verificação declarado como terceira evidência, a verificação do princípio VII passa a dizer que o PR não sai de rascunho sem as saídas, e a data de última emenda; preparar o relatório de impacto para a descrição do PR
-- [X] T063 [P] Atualizar `docs/arquitetura.md`: estrutura com `tools/`, `.github/workflows/ci.yml`, `docs/dependencias.md` e `docker-compose.yml`, e a convenção do grupo de endpoints, conforme a seção Descobertas do plano
-- [X] T064 [P] Ratificar os ADRs 5, 18 e 20 (parte da API): status "Aceito"; ADR 5 com o erro 429 e sem o behavior de log; ADR 18 com a exceção dos contêineres locais; ADR 20 com o limite de 3 segundos e o corpo em texto simples. Ajustar o ADR 21 para licença com `OR` e licença declarada em `docs/dependencias.md`
-- [ ] T065 [P] Atualizar o `ROADMAP.md` (situação da 001) e o `README.md` (tabela de situação)
-- [ ] T066 [P] Acrescentar a linha da 001 em `docs/estudo-de-caso/metricas.md` e as intervenções e prompts da feature em `docs/estudo-de-caso/`
-- [ ] T067 Executar a validação de `quickstart.md` passo a passo e registrar os tempos medidos de SC-007 (clone até a suíte rodando) e SC-008 (suíte inteira), sem Docker e com Docker
+- [X] T058 [P] Emendar `.specify/memory/constitution.md` para a versão 1.1.0 (MINOR): princípio II aceita o comando de verificação declarado como terceira evidência, a verificação do princípio VII passa a dizer que o PR não sai de rascunho sem as saídas, e a data de última emenda; preparar o relatório de impacto para a descrição do PR
+- [X] T059 [P] Atualizar `docs/arquitetura.md`: estrutura com `tools/`, `docs/dependencias.md` e `docker-compose.yml`, e a convenção do grupo de endpoints, conforme a seção Descobertas do plano
+- [X] T060 [P] Ratificar os ADRs 5, 18 e 20 (parte da API): status "Aceito"; ADR 5 com o erro 429 e sem o behavior de log; ADR 18 com a exceção dos contêineres locais; ADR 20 com o limite de 3 segundos e o corpo em texto simples. Ajustar o ADR 21 para licença com `OR` e licença declarada em `docs/dependencias.md`
+- [ ] T061 [P] Atualizar o `ROADMAP.md` (situação da 001) e o `README.md` (tabela de situação)
+- [ ] T062 [P] Acrescentar a linha da 001 em `docs/estudo-de-caso/metricas.md` e as intervenções e prompts da feature em `docs/estudo-de-caso/`
+- [ ] T063 Executar a validação de `quickstart.md` passo a passo e registrar os tempos medidos de SC-007 (clone até a suíte rodando) e SC-008 (suíte inteira), sem Docker e com Docker
 
 ---
 
@@ -217,13 +213,12 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 
 **Objetivo**: provar com a saída real dos comandos que a feature está pronta para o PR. Se o /speckit-converge acrescentar uma fase de Convergence, rode estas tarefas de novo depois dela.
 
-- [ ] T068 Rodar `dotnet build` e confirmar zero avisos e zero erros
-- [ ] T069 Rodar `dotnet test` e confirmar que todos os testes passam
-- [ ] T070 Rodar `dotnet run tools/rastreabilidade.cs` e confirmar que todo FR da spec tem evidência (constitution, princípio II)
-- [ ] T071 Rodar `dotnet format --verify-no-changes` e confirmar que não há mudança
-- [ ] T072 Rodar `dotnet list package --vulnerable --include-transitive` e confirmar que não há pacote vulnerável
-- [ ] T073 Confirmar que a CI está verde no PR, inclusive a verificação do FR-023
-- [ ] T074 Colar na descrição do PR as saídas reais de T068 a T072 e o link do CI verde, marcar o PR como pronto para revisão e avisar a pessoa, que faz o merge (gate 3)
+- [ ] T064 Rodar `dotnet build` e confirmar zero avisos e zero erros
+- [ ] T065 Rodar `dotnet test` e confirmar que todos os testes passam
+- [ ] T066 Rodar `dotnet run tools/rastreabilidade.cs` e confirmar que todo FR da spec tem evidência (constitution, princípio II)
+- [ ] T067 Rodar `dotnet format --verify-no-changes` e confirmar que não há mudança
+- [ ] T068 Rodar `dotnet list package --vulnerable --include-transitive` e confirmar que não há pacote vulnerável
+- [ ] T069 Colar na descrição do PR as saídas reais de T064 a T068, marcar o PR como pronto para revisão e avisar a pessoa, que faz o merge (gate 3)
 
 ---
 
@@ -246,7 +241,7 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 - **US2 (P2)**: depende do `Program.cs` e da autenticação da US1 (T024)
 - **US3 (P2)**: depende do `Program.cs` da US1 (T024) e dos endpoints de prova (T011)
 - **US4 (P2)**: independente; T049 usa o que US1 e US2 já fizeram
-- **US5 (P3)**: independente na implementação; T058 e T059 só fazem sentido com o código das outras histórias na branch
+- **US5 (P3)**: independente na implementação
 
 ### Dentro de cada user story
 
@@ -261,7 +256,7 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 - US1: os testes T011 a T017 em paralelo; T019, T020, T021 e T023 em paralelo
 - US2: os testes T026 a T030 em paralelo; T032, T033 e T034 em paralelo
 - US4 e US5 em paralelo com US2 e US3, por serem arquivos diferentes
-- Polish: T062 a T066 em paralelo
+- Polish: T058 a T062 em paralelo
 
 ---
 
@@ -295,8 +290,8 @@ Task: "Criar escopos, requisito e handler em src/FiscalDocuments.Api/Authenticat
 2. US1 → testar → MVP
 3. US2 → testar (configuração, saúde e migrations)
 4. US3 → testar (OpenAPI)
-5. US4 e US5 → testar (ambiente, camadas, CI)
-6. O PR abre com a US5 já no lugar, para o CI rodar sobre tudo
+5. US4 e US5 → testar (ambiente, camadas, rastreabilidade, versões e licenças)
+6. O PR abre em rascunho e só sai dele com as saídas reais dos comandos na descrição
 
 ---
 
@@ -307,4 +302,4 @@ Task: "Criar escopos, requisito e handler em src/FiscalDocuments.Api/Authenticat
 - Confirme que os testes falham antes de implementar
 - Não altere um teste existente para fazer a implementação passar; se o teste está errado, mude a spec primeiro
 - Faça commit após cada tarefa ou grupo lógico, em português, com a atribuição de IA
-- O merge do PR é da pessoa. O gate da T059 muda a configuração do repositório e exige aprovação explícita
+- O merge do PR é da pessoa

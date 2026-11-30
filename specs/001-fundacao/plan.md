@@ -8,7 +8,7 @@
 
 ## Resumo
 
-A solução nasce em camadas e sobe uma API sem regra de negócio, mas com tudo o que as features seguintes precisam: autenticação por escopo com política padrão que nega, formato único de erro, saúde, OpenAPI em desenvolvimento, configuração validada na subida, migrations seguras, três suítes de teste e um CI que protege a `main`. A pesquisa ([research.md](research.md)) fixou os pacotes e as licenças pelo nuspec, o desenho dos escopos, do mapeamento de erros e das migrations, e a infraestrutura de testes. O que nenhuma feature seguinte deve redecidir: o ponto de extensão de endpoints, o mapeamento de erros e o script de rastreabilidade.
+A solução nasce em camadas e sobe uma API sem regra de negócio, mas com tudo o que as features seguintes precisam: autenticação por escopo com política padrão que nega, formato único de erro, saúde, OpenAPI em desenvolvimento, configuração validada na subida, migrations seguras, três suítes de teste e as verificações de rastreabilidade, versões e licenças. A pesquisa ([research.md](research.md)) fixou os pacotes e as licenças pelo nuspec, o desenho dos escopos, do mapeamento de erros e das migrations, e a infraestrutura de testes. O que nenhuma feature seguinte deve redecidir: o ponto de extensão de endpoints, o mapeamento de erros e o script de rastreabilidade.
 
 ## Referências lidas
 
@@ -34,7 +34,7 @@ Fonte: `docs/arquitetura.md`, seção "Stack", e [research.md](research.md) para
 
 **Testes**: NUnit 4.6.1, FluentAssertions 7.2.2, NSubstitute 6.2.0, Testcontainers 4.17.0, NetArchTest 1.3.2
 
-**Plataforma alvo**: Linux, macOS e Windows para quem desenvolve; Linux no CI
+**Plataforma alvo**: Linux, macOS e Windows para quem desenvolve
 
 **Tipo de projeto**: web-service (só a API nesta feature)
 
@@ -42,7 +42,7 @@ Fonte: `docs/arquitetura.md`, seção "Stack", e [research.md](research.md) para
 
 **Restrições**: nenhum segredo no repositório; nada de token, senha ou chave em log ou mensagem de erro; só as credenciais padrão dos contêineres locais podem ficar no repositório (`docs/arquitetura.md`, seção Segurança)
 
-**Escala/escopo**: 4 projetos de produção, 3 de teste, 1 workflow de CI, 1 script de rastreabilidade, 1 migration vazia. Sem endpoint de negócio
+**Escala/escopo**: 4 projetos de produção, 3 de teste, 1 script de rastreabilidade, 1 migration vazia. Sem endpoint de negócio
 
 ## Constitution Check
 
@@ -58,7 +58,7 @@ Verificação da constitution.
 | IV. Camadas com inversão de dependência | Testes de arquitetura nascem aqui, com controle negativo. Domain e Application sem dependências proibidas | Passa |
 | V. Simplicidade | Sem pacote de health check, sem cobertura, sem projeto de ferramenta. Duas exceções em Complexity Tracking | Passa com exceções |
 | VI. Concorrência e integridade | Teste de duas instâncias subindo juntas, 20 vezes, sobre o mesmo banco | Passa |
-| VII. Evidência real | O CI roda build, testes, format, auditoria e rastreabilidade. O PR traz as saídas | Passa |
+| VII. Evidência real | Quem desenvolve roda build, testes, format, auditoria e rastreabilidade, e o PR traz as saídas reais. Não há CI em GitHub Actions | Passa |
 
 Reavaliação depois do design da Phase 1: sem mudança. O desenho de `data-model.md` e de `contracts/` não acrescentou projeto, pacote nem processo.
 
@@ -67,10 +67,11 @@ Reavaliação depois do design da Phase 1: sem mudança. O desenho de `data-mode
 | Descoberta | O que docs/arquitetura.md diz | Decisão proposta | ADR proposto |
 |------------|-------------------------------|------------------|--------------|
 | O comando de verificação como terceira evidência de FR (clarify, pergunta 2) | A constitution, princípio II, lista só teste NUnit e marcador no k6 | Emenda MINOR 1.1.0 da constitution e da seção de rastreabilidade, no PR desta feature | nenhum: é emenda da constitution |
-| A pasta `tools/` e a pasta `.github/` não aparecem na estrutura | A seção Camadas lista `src/`, `tests/` e a solução | Acrescentar `tools/rastreabilidade.cs`, `.github/workflows/ci.yml`, `docs/dependencias.md` e `docker-compose.yml` à estrutura | nenhum: a estrutura é descrição, não decisão |
+| A pasta `tools/` não aparece na estrutura | A seção Camadas lista `src/`, `tests/` e a solução | Acrescentar `tools/rastreabilidade.cs`, `docs/dependencias.md` e `docker-compose.yml` à estrutura | nenhum: a estrutura é descrição, não decisão |
 | Endpoints entram por um grupo registrado na injeção de dependência (R8) | Diz só "endpoints por recurso" | Acrescentar a convenção à seção Camadas, porque as features 002 a 004 a seguem | nenhum: detalhe de organização da Api |
 | O ADR 5 não tem o tipo "limite excedido" e prevê um log por caso de uso que nenhum FR pede | A tabela do ADR 5 termina em 428 | Acrescentar `429 limite excedido` à tabela e tirar o behavior de log do ADR 5: ele entra na feature que tiver um FR de log | ajuste do ADR 5 (ratificação) |
 | O ADR 18 diz "sempre segredos fora do repositório" sem a exceção dos contêineres locais | A seção Segurança já abre a exceção | Citar a exceção no ADR 18 ao ratificá-lo | ajuste do ADR 18 (ratificação) |
+| O CI em GitHub Actions saiu do escopo: a conta não tem Actions, e o enunciado não pede CI | A constitution (VII) e o ADR 21 citam o CI e o ruleset que o exige | Tirar o CI e o check exigido da constitution, do ADR 21 e do ROADMAP, e manter as verificações como comandos locais com as saídas no PR | ajuste do ADR 21; emenda 1.1.0 da constitution |
 | O ADR 21 aceita o teste de licenças só por lista, mas pacotes com `OR` e sem licença no nuspec existem | Aceita MIT, Apache-2.0, BSD, PostgreSQL | O teste aceita `OR` com uma alternativa aprovada e aceita a declaração em `docs/dependencias.md` quando o nuspec não traz expressão | ajuste do ADR 21 |
 
 ## Project Structure
@@ -107,7 +108,6 @@ Directory.Packages.props
 .editorconfig
 dotnet-tools.json            # ferramenta local dotnet-ef, em .config/
 docker-compose.yml
-.github/workflows/ci.yml
 tools/rastreabilidade.cs
 docs/dependencias.md
 README.md                    # seção "Como rodar"
@@ -143,5 +143,5 @@ Registro de complexidade.
 
 | Violação | Por que é necessária | Alternativa mais simples rejeitada porque |
 |----------|----------------------|-------------------------------------------|
-| Script `tools/rastreabilidade.cs` fora da estrutura de `docs/arquitetura.md` | A constitution (princípio II) exige um script no CI que ligue FR a evidência | Um teste NUnit dentro da suíte não executa os comandos de verificação, e um script em bash não roda no Windows. O arquivo único evita um projeto novo (`research.md`, R11) |
+| Script `tools/rastreabilidade.cs` fora da estrutura de `docs/arquitetura.md` | A constitution (princípio II) exige um script que ligue FR a evidência | Um teste NUnit dentro da suíte não executa os comandos de verificação, e um script em bash não roda no Windows. O arquivo único evita um projeto novo (`research.md`, R11) |
 | `RabbitMQ.Client` e um contêiner de RabbitMQ nos testes de integração, sem a API usar o broker | A spec (FR-015, FR-016) pede o ambiente local e de testes com o broker, porque as features 002 a 005 dependem dele. Um teste de fumaça prova o caminho com e sem Docker | Adiar para a 004 deixaria o caminho "sem Docker" do broker sem prova até lá, e a 004 abriria com problema de ambiente em vez de problema do produto |

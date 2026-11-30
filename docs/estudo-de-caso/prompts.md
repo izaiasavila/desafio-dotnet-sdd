@@ -169,3 +169,19 @@ Resultado: a US5 foi implementada por um subagente em worktree isolado.
 > e o docker ? apague os dockes antigos do outro
 
 Resultado: intervenção 14.
+
+### P20, 2026-11-30
+
+> CI ?
+
+> voce nao consegue nao agente tem cli do git aqui
+
+> agente nao tem git actions nao
+
+> pode tirar isso
+
+> de onde tirou isso
+
+> vamos apagar isso entao
+
+Resultado: o agente confirmou que o erro do GitHub era de cobrança, localizou a origem do CI no plano aprovado e, sem tê-lo conferido contra o enunciado, o retirou da spec, do plano, das tarefas, da constitution e do ADR 21. Intervenção 15.

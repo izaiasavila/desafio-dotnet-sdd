@@ -55,8 +55,7 @@ Directory.Build.props                (avisos como erro, auditoria de pacotes)
 Directory.Packages.props             (versões centrais, com pinagem transitiva)
 docker-compose.yml                   (PostgreSQL e RabbitMQ locais, sem a API)
 docs/dependencias.md                 (pacotes, versões e licenças aprovadas)
-tools/rastreabilidade.cs             (script do CI: todo FR tem evidência)
-.github/workflows/ci.yml             (o job `ci`)
+tools/rastreabilidade.cs             (todo FR tem evidência)
 ```
 
 | Projeto | Contém | Referencia |

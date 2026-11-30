@@ -6,7 +6,7 @@
 
 **Status**: Rascunho
 
-**Entrada**: descrição do usuário: "001-fundacao. A API sobe, autentica, autoriza por escopo, responde erros num formato único e tem testes e CI, ainda sem regra de negócio de documentos fiscais."
+**Entrada**: descrição do usuário: "001-fundacao. A API sobe, autentica, autoriza por escopo, responde erros num formato único e tem testes e verificações do repositório, ainda sem regra de negócio de documentos fiscais."
 
 <!--
   Idioma: escreva tudo em português do Brasil.
@@ -28,9 +28,10 @@
 ### Session 2026-11-30
 
 - Q: Quais itens de configuração a API deve exigir na subida já na 001? → A: Banco e autenticação (conexão com o banco; emissor e audiência do token e, fora de desenvolvimento, a autoridade). As chaves de cifra e de HMAC passam a ser exigidas na 002, quando forem usadas.
-- Q: Como a rastreabilidade trata os FR que não dá para provar com um teste NUnit, como a regra da `main` e as instruções de rodar com ou sem Docker? → A: Verificação executável por script. O script de rastreabilidade aceita um terceiro tipo de evidência, um comando de verificação declarado, que consulta a regra da `main` pela API do GitHub ou confere que o passo a passo existe e cita os comandos. A constitution ganha esse tipo de evidência por emenda, no PR desta feature.
+- Q: Como a rastreabilidade trata os FR que não dá para provar com um teste NUnit, como as instruções de rodar com ou sem Docker? → A: Verificação executável por script. O script de rastreabilidade aceita um terceiro tipo de evidência, um comando de verificação declarado, que confere que o passo a passo existe e cita os comandos. A constitution ganha esse tipo de evidência por emenda, no PR desta feature.
 - Q: Quais statuses de erro a 001 deve provar em formato único, se vários só passam a ser gerados por features posteriores? → A: O mapeamento inteiro. A 001 prova que cada tipo de erro do mapeamento vira o status certo, com endpoints de prova que existem só nos testes. As features seguintes herdam o mapeamento e só acrescentam quem gera o erro. O limitador de envios nasce na 002; a 001 entrega o formato do 429.
 - Q: A 001 também deve provar os erros 413 (arquivo grande demais) e 415 (tipo de conteúdo não aceito) no formato único? → A: Não. O FR-006 vale para todo erro que passa pelo pipeline, mas a 001 prova só os tipos do mapeamento. A 002, que cria o envio de arquivo, prova o 413 e o 415 com o endpoint real.
+- Revisão de 2026-11-30: o CI em GitHub Actions e a exigência dele na `main` saíram do escopo (a conta não tem Actions, e o enunciado não pede CI). FR-019, FR-023, SC-009 e SC-010 foram retirados, e as respostas acima valem sem eles.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -111,22 +112,20 @@ Quem desenvolve roda a API e a suíte de testes na própria máquina, usando Doc
 
 ---
 
-### User Story 5 - Integração contínua que protege a main (Priority: P3)
+### User Story 5 - Verificações do repositório: rastreabilidade, versões e licenças (Priority: P3)
 
-Quem abre um PR recebe, sem ação manual, a verificação de build sem avisos, testes, formatação, vulnerabilidades, rastreabilidade de requisitos, versões fixadas e licenças. A main só aceita mudança com essa verificação aprovada.
+Quem desenvolve roda, com um comando, a conferência de que todo requisito de toda spec tem evidência e de que as versões e as licenças das dependências estão dentro da política do projeto.
 
-**Por que esta prioridade**: a constitution exige evidência real e o CI verde. Entra por último porque depende de haver código e testes para verificar, mas precisa existir antes da 002.
+**Por que esta prioridade**: a constitution exige evidência real para cada requisito e a política de versões e licenças (ADR 21). Entra por último porque depende de haver código e testes para verificar, mas precisa existir antes da 002.
 
-**Teste independente**: abrir um PR com um aviso de build, outro com um teste falhando, outro com um FR sem teste e outro com um pacote de licença não aprovada, e conferir que cada um é recusado pela verificação.
+**Teste independente**: rodar a conferência de rastreabilidade com um FR sem evidência, e a de licenças com um pacote de licença não aprovada e uma versão não fixada, e ver cada uma recusada.
 
 **Acceptance Scenarios** (cenários de aceite):
 
-1. **Dado** um PR que introduz um aviso de build, **quando** a verificação roda, **então** ela falha.
-2. **Dado** um PR com código fora do padrão de formatação, **quando** a verificação roda, **então** ela falha.
-3. **Dado** um PR que traz uma dependência com vulnerabilidade conhecida, **quando** a verificação roda, **então** ela falha.
-4. **Dado** uma spec com um FR sem teste que o cubra, **quando** a verificação roda, **então** ela falha apontando o FR.
-5. **Dado** um pacote com licença fora da lista aprovada, ou uma versão não fixada, **quando** os testes rodam, **então** um teste falha.
-6. **Dado** a verificação aprovada, **quando** se tenta fazer merge, **então** a main aceita; **dado** a verificação ausente ou reprovada, **então** a main recusa.
+1. **Dado** uma spec com um FR sem teste que o cubra, **quando** a verificação de rastreabilidade roda, **então** ela falha apontando o FR.
+2. **Dado** uma evidência que cita um FR que não existe, **quando** a verificação roda, **então** ela falha apontando a evidência.
+3. **Dado** um pacote com licença fora da lista aprovada, ou uma versão não fixada, **quando** os testes rodam, **então** um teste falha.
+4. **Dado** todos os FR com evidência e as dependências dentro da política, **quando** as verificações rodam, **então** todas passam.
 
 ---
 
@@ -168,11 +167,11 @@ Requisitos funcionais.
 - **FR-016**: Os testes DEVEM gerar suas próprias chaves e tokens e usar um banco e um broker próprios, sem tocar dados de uso real (origem: R5, R6)
 - **FR-017**: A solução DEVE ter testes de unidade e de integração (origem: R5)
 - **FR-018**: A solução DEVE ter testes de arquitetura que verifiquem as referências entre projetos e as bibliotecas proibidas em cada camada, conforme `docs/arquitetura.md` (origem: O2, ADR 3)
-- **FR-019**: A integração contínua DEVE rodar, em todo PR, build sem avisos, testes, verificação de formatação, auditoria de vulnerabilidades e verificação de rastreabilidade (origem: ADR 21)
-- **FR-020**: A verificação de rastreabilidade DEVE falhar quando um FR de qualquer spec não tiver evidência, com identificador `NNN/FR-xxx`. Aceita como evidência um teste automatizado, um marcador no script de carga ou um comando de verificação declarado, para o que não cabe num teste, como a regra da `main` (origem: constitution, princípio II)
+- **FR-020**: A verificação de rastreabilidade DEVE falhar quando um FR de qualquer spec não tiver evidência, com identificador `NNN/FR-xxx`. Aceita como evidência um teste automatizado, um marcador no script de carga ou um comando de verificação declarado, para o que não cabe num teste, como as instruções de rodar com ou sem Docker (origem: constitution, princípio II)
 - **FR-021**: As versões das dependências e do SDK DEVEM ser fixadas, e um teste DEVE falhar quando um pacote tiver licença fora da lista aprovada (origem: ADR 21)
 - **FR-022**: A lista de pacotes, versões e licenças DEVE ficar num documento do repositório, junto das ferramentas externas, e o teste de licenças DEVE compará-la com a solução (origem: ADR 21)
-- **FR-023**: A main DEVE exigir a verificação de integração contínua aprovada para aceitar mudanças (origem: constitution, princípio VII)
+
+*FR-019 e FR-023 foram retirados em 2026-11-30, com o CI. Os números não são reaproveitados, para os testes e os registros que citam os outros requisitos continuarem valendo.*
 
 ### Key Entities *(include if feature involves data)*
 
@@ -200,8 +199,7 @@ Resultados mensuráveis.
 - **SC-006**: Com dois processos subindo juntos contra um banco vazio, em 20 repetições, o esquema fica na versão mais recente todas as vezes e nenhum processo falha.
 - **SC-007**: Quem desenvolve consegue rodar a API e a suíte inteira em até 15 minutos a partir de um clone, seguindo só as instruções, com Docker ou sem ele.
 - **SC-008**: A suíte inteira, incluindo os testes de integração, termina em até 5 minutos numa máquina de desenvolvimento.
-- **SC-009**: Cada um dos cinco defeitos plantados num PR de teste (aviso de build, formatação, vulnerabilidade, FR sem teste e licença não aprovada) é recusado pela integração contínua.
-- **SC-010**: Um PR com a verificação reprovada ou ausente não pode ser mesclado na main.
+*SC-009 e SC-010 foram retirados em 2026-11-30, com o CI.*
 
 ## Assumptions
 
@@ -211,7 +209,7 @@ Premissas.
 - O emissor dos tokens é externo: em desenvolvimento, as ferramentas do próprio SDK; fora dele, um provedor de identidade configurado (ADR 13).
 - O Worker não nasce aqui. A API não fala com o broker (docs/arquitetura.md), mas o ambiente local e os testes de integração já oferecem o broker, porque as features 002 a 005 dependem dele.
 - O banco nasce sem tabelas de negócio. O mecanismo de aplicar o esquema na subida é provado com uma alteração de esquema vazia ou de prova.
-- A exigência da integração contínua na main é ligada depois que o job de CI rodar uma vez no PR da própria 001 e antes do merge, com a aprovação da pessoa. A verificação do FR-023 roda no CI e só passa depois disso, então a primeira execução falha só nela.
+- A feature não traz CI em GitHub Actions nem exige verificação na `main`. O build sem avisos, o formato e a auditoria de vulnerabilidades são comandos que quem desenvolve roda e cujas saídas vão no PR (constitution, princípio VII).
 - Valores concretos de tempo limite, como os 5 e os 10 segundos dos critérios, são o ponto de partida e o plano pode ajustá-los com justificativa.
 - Fora do escopo desta feature: regras de negócio de documentos fiscais, o Worker, o resumo, o teste de carga e o README final.
 - A constitution, princípio II, hoje lista só teste NUnit e script de carga como evidência. A emenda que acrescenta o comando de verificação entra no PR desta feature, com versão MINOR e relatório de impacto.

@@ -11,5 +11,5 @@ Definições:
 - Commits: commits da branch da feature, sem o merge.
 - Testes novos: testes acrescentados pela feature, contados pelo `dotnet test --list-tests`.
 - Tarefas do converge: tarefas que o `/speckit-converge` acrescentou ao `tasks.md`.
-- Falhas pegas na validação: build, teste, format, auditoria ou CI que falhou depois do agente dar a fase por pronta.
+- Falhas pegas na validação: build, teste, format ou auditoria que falhou depois do agente dar a fase por pronta.
 - ADRs novos ou alterados: inclui a ratificação ou o ajuste de um ADR proposto.

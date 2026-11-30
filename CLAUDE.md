@@ -38,7 +38,7 @@ Leia `spec.md` na pasta resolvida. Consulte `plan.md` e `tasks.md` quando existi
 /speckit-plan → /speckit-checklist (se há risco) → /speckit-tasks → /speckit-analyze
                                                 → gate 2: a pessoa libera a implementação
 /speckit-implement (por fase) → /speckit-converge até "Converged"
-build, testes, format, auditoria, CI
+build, testes, format, auditoria
 PR                                              → gate 3: a pessoa revisa e faz o merge
 ```
 
