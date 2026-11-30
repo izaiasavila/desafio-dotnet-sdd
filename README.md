@@ -2,7 +2,7 @@
 
 API em .NET que recebe XMLs de NF-e, CT-e e NFS-e do padrão nacional e permite consultar e gerenciar os documentos armazenados. Um processo Worker publica no RabbitMQ um evento por documento e monta um resumo diário. Este repositório público é a implementação do desafio como estudo de caso de Spec-Driven Development (SDD). **Docker é opcional**: tudo roda com PostgreSQL e RabbitMQ instalados na máquina, e o Docker Compose do projeto é só um atalho. [Repositório no GitHub](https://github.com/izaiasavila/desafio-dotnet-sdd) · [Enunciado](docs/desafio.md)
 
-O projeto é construído com Spec-Driven Development, usando o [GitHub Spec Kit](https://github.com/github/spec-kit) e o Claude Code. As especificações vêm antes do código, e o agente de IA escreve o código, os testes e a documentação. Uma pessoa define os requisitos, aprova as especificações e revisa cada pull request.
+O projeto é construído com Spec-Driven Development, usando o [GitHub Spec Kit](https://github.com/github/spec-kit) e o Claude Code. As especificações vêm antes do código, e o agente de IA escreve o código, os testes e a documentação. Uma pessoa define os requisitos e faz o merge de cada pull request; a partir da 002, ela delegou ao agente a aprovação da especificação e a liberação da implementação, e o estudo de caso registra o que isso custou.
 
 ## Como rodar a aplicação e os testes
 
@@ -275,11 +275,13 @@ Ficaram também, sem ADR por serem de continuidade: a API criar o banco quando e
 
 ## Situação
 
-As etapas 001 a 005 estão na `main`, e a 006, a entrega, fecha o projeto. A API recebe, lista, filtra, detalha, baixa, revisa e exclui documentos e consulta o resumo diário. O Worker publica os eventos, monta o resumo e trata falhas e reprocessamentos. [Validação da ingestão](specs/002-ingestao/evidencias/validacao.txt) · [Validação do gerenciamento](specs/003-gerenciamento/evidencias/validacao.txt) · [Validação do processamento assíncrono](specs/004-processamento-assincrono/evidencias/validacao.txt)
+O projeto está completo: as etapas 001 a 006 estão na `main`. A API recebe, lista, filtra, detalha, baixa, revisa e exclui documentos e consulta o resumo diário. O Worker publica os eventos, monta o resumo e trata falhas e reprocessamentos. O desempenho foi medido com o k6, o resumo foi provado correto com duas APIs e dois Workers, cada requisito das specs tem um teste ou uma verificação, e as dependências foram auditadas. O script de métricas mede, por feature, os tokens, o tempo do agente e a espera humana a partir das transcrições do Claude Code, que ficam só na máquina de quem desenvolveu, e o estudo de caso lê esses números.
 
-A 005 mediu o desempenho com o k6, provou a integridade do resumo com duas APIs e dois Workers, gerou a matriz requisito → teste e auditou as dependências, e corrigiu os pontos que uma revisão externa achou na entrega da 004. [Resultado da carga](specs/005-qualidade-e-performance/evidencias/carga.txt) · [Matriz requisito → teste](docs/matriz-requisitos.md)
+Evidências: [ingestão](specs/002-ingestao/evidencias/validacao.txt) · [gerenciamento](specs/003-gerenciamento/evidencias/validacao.txt) · [processamento assíncrono](specs/004-processamento-assincrono/evidencias/validacao.txt) · [carga e integridade](specs/005-qualidade-e-performance/evidencias/carga.txt) · [matriz requisito → teste](docs/matriz-requisitos.md) · [entrega](specs/006-entrega/evidencias/validacao.txt).
 
-A 006 fecha a entrega: o script de métricas mede, por feature, os tokens, o tempo do agente e a espera humana a partir das transcrições do Claude Code, que ficam só na máquina de quem desenvolveu. [Medição](docs/estudo-de-caso/metricas-medicao.md) · [Métricas por feature](docs/estudo-de-caso/metricas.md) · [Leitura do estudo de caso](docs/estudo-de-caso/leitura.md) · [Intervenções](docs/estudo-de-caso/intervencoes.md)
+Estudo de caso: [medição](docs/estudo-de-caso/metricas-medicao.md) · [métricas por feature](docs/estudo-de-caso/metricas.md) · [leitura](docs/estudo-de-caso/leitura.md) · [intervenções](docs/estudo-de-caso/intervencoes.md) · [prompts](docs/estudo-de-caso/prompts.md).
+
+Limites conhecidos, além dos de "Possíveis melhorias com mais tempo": a API não cria o banco e cai na subida se ele não existe (o README manda criá-lo), e o fluxo de SDD teve exceções, que a [leitura do estudo de caso](docs/estudo-de-caso/leitura.md#onde-o-fluxo-de-sdd-não-foi-seguido-à-risca) lista.
 
 | Etapa | Situação |
 |---|---|
