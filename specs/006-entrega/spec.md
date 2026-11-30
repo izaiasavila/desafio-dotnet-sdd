@@ -121,6 +121,8 @@ Casos de borda.
 - Feature cuja branch já foi apagada ou renomeada: a branch é identificada pelas mensagens, e não pelo git.
 - Número de commits: vem do git (commits da branch da feature, sem o merge), e não das transcrições.
 - Máquina sem Docker e sem PostgreSQL ou RabbitMQ instalados: o README diz o que instalar, e a suíte de testes sobe os serviços em contêineres só quando o Docker existe.
+- Duas sessões ao mesmo tempo: o tempo e a espera são somados por sessão, e não por relógio de parede, então somam os dois; a definição diz isso.
+- A feature em andamento (a própria 006): os números dela valem até a última execução do script e os commits até o último commit antes do PR, e o PR diz isso; depois do PR, a linha não é atualizada.
 - Pasta de transcrições com sessões de outros projetos: o script lê só a pasta indicada, e não procura em outras.
 
 ## Requirements *(mandatory)*
@@ -197,6 +199,7 @@ Premissas.
 - Tempo do agente é o tempo entre uma mensagem da pessoa (ou o resultado de uma ferramenta) e a resposta do agente; espera humana é o tempo entre o fim de um turno do agente e a mensagem seguinte da pessoa. O limite de ociosidade é de 30 minutos, e as definições exatas são fixadas no plano e escritas junto do resultado.
 - As transcrições cobrem só as sessões que existem na máquina; o que não está nelas (trabalho feito antes de a transcrição existir, por exemplo) fica como "sem transcrição", e o estudo diz isso.
 - A medição é de uma pessoa, um agente e uma máquina. A leitura descreve o que aconteceu neste projeto e não promete que se repita.
+- Os números que a leitura cita vão entre crases, para um teste conferir cada um nas fontes; o texto em volta é interpretação e pode citar um número sem crases só se ele estiver na mesma frase.
 - O resultado do script é público; a entrada, não. O repositório só guarda números, nomes de branch e as definições.
 - O caminho sem Docker usa um PostgreSQL e um RabbitMQ que estejam na máquina como processos nativos (instalados por gerenciador de pacotes ou iniciados à mão). Esta máquina de desenvolvimento ainda não os tem, e instalá-los exige a autorização da pessoa.
 - Fora do escopo: reescrever o histórico, publicar transcrições ou trechos delas, medir custo em dinheiro, comparar com outro projeto e CI.
