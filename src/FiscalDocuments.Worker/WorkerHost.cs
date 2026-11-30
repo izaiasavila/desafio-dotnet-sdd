@@ -30,6 +30,7 @@ public static class WorkerHost
         builder.Services.AddHostedService<MigrationsHostedService>();
         builder.Services.AddHostedService<OutboxPublisherService>();
         builder.Services.AddHostedService<OutboxCleanupService>();
+        builder.Services.AddHostedService<SummaryConsumerService>();
 
         return builder.Build();
     }

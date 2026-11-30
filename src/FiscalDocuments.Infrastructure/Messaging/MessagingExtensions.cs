@@ -25,6 +25,8 @@ public static class MessagingExtensions
         services.AddSingleton<RabbitMqConnection>();
         services.AddSingleton<IEventPublisher, RabbitMqEventPublisher>();
         services.AddScoped<IOutboxStore, Persistence.OutboxStore>();
+        services.AddScoped<ISummaryStore, Persistence.SummaryStore>();
+        services.AddSingleton<SummaryConsumer>();
 
         return services;
     }

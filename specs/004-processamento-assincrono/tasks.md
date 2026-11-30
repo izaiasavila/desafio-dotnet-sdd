@@ -119,18 +119,18 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 > Escreva estes testes PRIMEIRO, rode e confirme que FALHAM antes de implementar.
 > Cada teste leva `[Property("Requisito", "004/FR-###")]` para cada requisito que cobre.
 
-- [ ] T025 [P] [US2] Teste de unidade em `tests/FiscalDocuments.UnitTests/Messaging/AddToSummaryHandlerTests.cs` com portas falsas: documento novo soma e confirma, documento já somado não soma e confirma, falha do armazenamento chega ao chamador sem confirmar; cobre FR-006, FR-007, FR-008
-- [ ] T026 [P] [US2] Teste de integração do consumidor em `tests/FiscalDocuments.IntegrationTests/Messaging/SummaryConsumerTests.cs`: eventos de vários dias, tipos e UFs somam a quantidade e o valor exatos conforme `data-model.md` `Resumo do dia.document_count` e `Resumo do dia.total_amount`, o mesmo documento com identificadores de mensagem diferentes soma uma vez só, um valor grande não estoura o total, um documento excluído depois continua contado, e uma falha ao gravar a soma desfaz o registro do documento e o resumo e a mensagem é somada depois que a causa some; cobre FR-006, FR-007, FR-008, FR-010
-- [ ] T027 [P] [US2] Teste de integração de concorrência em `tests/FiscalDocuments.IntegrationTests/Messaging/ConcurrentSummaryTests.cs`: 10 eventos simultâneos do mesmo dia, tipo e UF, 20 repetições, soma final exata, e o mesmo evento entregue várias vezes soma uma vez só; cobre FR-009, SC-003, SC-004
-- [ ] T028 [US2] Rodar os testes T025 a T027 e confirmar que falham, guardando a saída da falha em `specs/004-processamento-assincrono/evidencias/us2-vermelho.txt` (princípio II)
+- [X] T025 [P] [US2] Teste de unidade em `tests/FiscalDocuments.UnitTests/Messaging/AddToSummaryHandlerTests.cs` com portas falsas: documento novo soma e confirma, documento já somado não soma e confirma, falha do armazenamento chega ao chamador sem confirmar; cobre FR-006, FR-007, FR-008
+- [X] T026 [P] [US2] Teste de integração do consumidor em `tests/FiscalDocuments.IntegrationTests/Messaging/SummaryConsumerTests.cs`: eventos de vários dias, tipos e UFs somam a quantidade e o valor exatos conforme `data-model.md` `Resumo do dia.document_count` e `Resumo do dia.total_amount`, o mesmo documento com identificadores de mensagem diferentes soma uma vez só, um valor grande não estoura o total, um documento excluído depois continua contado, e uma falha ao gravar a soma desfaz o registro do documento e o resumo e a mensagem é somada depois que a causa some; cobre FR-006, FR-007, FR-008, FR-010
+- [X] T027 [P] [US2] Teste de integração de concorrência em `tests/FiscalDocuments.IntegrationTests/Messaging/ConcurrentSummaryTests.cs`: 10 eventos simultâneos do mesmo dia, tipo e UF, 20 repetições, soma final exata, e o mesmo evento entregue várias vezes soma uma vez só; cobre FR-009, SC-003, SC-004
+- [X] T028 [US2] Rodar os testes T025 a T027 e confirmar que falham, guardando a saída da falha em `specs/004-processamento-assincrono/evidencias/us2-vermelho.txt` (princípio II)
 
 ### Implementação da User Story 2
 
-- [ ] T029 [P] [US2] Criar o comando `AddToSummary` em `src/FiscalDocuments.Application/Summaries/AddToSummary/` (depende de T010)
-- [ ] T030 [US2] Criar em `src/FiscalDocuments.Infrastructure/Persistence/` o `SummaryStore`: numa transação, registra o documento em `summarized_documents` com `ON CONFLICT DO NOTHING` e, se novo, soma em `daily_summaries` com `ON CONFLICT DO UPDATE` aritmético, conforme `data-model.md` `Documento já somado.document_id` e `Resumo do dia.total_amount` (depende de T011)
-- [ ] T031 [US2] Criar em `src/FiscalDocuments.Infrastructure/Messaging/` o consumidor da fila do resumo, com confirmação manual e `prefetch`, que valida o contrato, envia o comando e só confirma depois do commit; falha por ora devolve a mensagem à fila, e o tratamento chega na User Story 4 (depende de T029, T030, T022)
-- [ ] T032 [US2] Criar `SummaryConsumerService` em `src/FiscalDocuments.Worker/` e ligá-lo no `WorkerHost` (depende de T031)
-- [ ] T033 [US2] Rodar os testes T025 a T027 e confirmar que passam sem alterar nenhum deles
+- [X] T029 [P] [US2] Criar o comando `AddToSummary` em `src/FiscalDocuments.Application/Summaries/AddToSummary/` (depende de T010)
+- [X] T030 [US2] Criar em `src/FiscalDocuments.Infrastructure/Persistence/` o `SummaryStore`: numa transação, registra o documento em `summarized_documents` com `ON CONFLICT DO NOTHING` e, se novo, soma em `daily_summaries` com `ON CONFLICT DO UPDATE` aritmético, conforme `data-model.md` `Documento já somado.document_id` e `Resumo do dia.total_amount` (depende de T011)
+- [X] T031 [US2] Criar em `src/FiscalDocuments.Infrastructure/Messaging/` o consumidor da fila do resumo, com confirmação manual e `prefetch`, que valida o contrato, envia o comando e só confirma depois do commit; falha por ora devolve a mensagem à fila, e o tratamento chega na User Story 4 (depende de T029, T030, T022)
+- [X] T032 [US2] Criar `SummaryConsumerService` em `src/FiscalDocuments.Worker/` e ligá-lo no `WorkerHost` (depende de T031)
+- [X] T033 [US2] Rodar os testes T025 a T027 e confirmar que passam sem alterar nenhum deles
 
 **Checkpoint**: as User Stories até a 2 funcionam, cada uma de forma independente
 
