@@ -191,3 +191,13 @@ Resultado: o agente confirmou que o erro do GitHub era de cobrança, localizou a
 > tem uma pr aberta https://github.com/izaiasavila/desafio-dotnet-sdd/pull/2 analise pra agente fechar ela
 
 Resultado: o agente terminou a validação, rodou o `/speckit-converge` (Converged), atualizou a descrição do PR #2 com as saídas reais, marcou-o como pronto e entregou a análise de merge. O merge ficou com a pessoa.
+
+## 002 Ingestão de documentos
+
+### P22, 2026-11-30
+
+> comece a 002 com o speckit-specify, voce tem autorizacao de ir segindo e rodar os comandos do spec kit, precisamos fazer ate o final recise
+
+Argumento passado ao `/speckit-specify`: o objetivo, os três perfis de usuário, 13 comportamentos esperados e as fontes permitidas, sem decisão de implementação. Os demais comandos (`clarify`, `plan`, `checklist`, `tasks`, `analyze` e `implement`) rodaram sem argumento novo, na ordem do fluxo.
+
+Resultado: spec com 31 FR e 9 SC, 2 decisões do clarify, plano sem pacote novo, checklist de segurança com 29 itens (7 achados), 72 tarefas e 6 correções do analyze. Intervenções 17 e 18.
