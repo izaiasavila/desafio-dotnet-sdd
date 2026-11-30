@@ -103,7 +103,7 @@ Projetos de `docs/arquitetura.md`, seção "Camadas". Só os arquivos novos ou a
 ```text
 src/
 ├── FiscalDocuments.Domain/
-│   └── Documents/                      # DailySummaryKey (dia, tipo, UF) e regras do resumo
+│   └── Documents/                      # sem arquivo novo: o resumo é só leitura e soma, sem regra de domínio própria
 ├── FiscalDocuments.Application/
 │   ├── Events/                         # contrato do DocumentReceived (validação), motivos de rejeição, política de espera
 │   ├── Outbox/PublishPending/          # caso de uso: publicar o lote do outbox
