@@ -23,6 +23,15 @@
   com subtítulos `### Session YYYY-MM-DD`. Mantenha esses dois nomes em inglês.
 -->
 
+## Clarifications
+
+### Session 2026-11-30
+
+Decididas pelo agente por delegação da pessoa (gates 1 e 2), com a opção recomendada. A pessoa pode vetar.
+
+- Q: Os filtros por CPF ou CNPJ são separados por papel (emitente e segundo participante) ou um só que acha o número em qualquer papel? → A: Separados. Um filtro procura só o emitente e outro só o segundo participante, e dois filtros juntos se combinam com "e". Quem busca o que um cliente emitiu não quer o que ele recebeu, e o par HMAC de cada papel já existe separado no banco.
+- Q: O CPF, o CNPJ e a chave de acesso podem ir como parâmetro de URL na lista? → A: Sim. A arquitetura fixa `GET /api/documents` com filtros. A API não registra a consulta em log nem devolve o valor, e o risco de proxies ou navegadores guardarem a URL fica registrado como aceito.
+
 ## User Scenarios & Testing *(mandatory)*
 
 Cenários de usuário e testes. Seção obrigatória.
@@ -146,7 +155,7 @@ Casos de borda.
 - O mesmo CPF ou CNPJ com e sem pontuação acha os mesmos documentos. CNPJ alfanumérico só vale em maiúsculas, como na gravação.
 - Um filtro por CPF ou CNPJ procura só valores completos e exatos. Parte de um número não acha nada.
 - O filtro por chave de acesso usa a chave inteira, sem o prefixo `NFe`, `CTe` ou `NFS`, e acha o documento mesmo quando a chave guardada está mascarada.
-- Um documento pode aparecer no filtro do emitente ou do segundo participante, e o mesmo número em papéis diferentes vale para cada filtro no seu papel.
+- O mesmo número em papéis diferentes vale para cada filtro no seu papel: um documento que tem o CNPJ X como emitente não aparece no filtro de segundo participante pelo CNPJ X.
 - Um documento sem segundo participante (estrangeiro ou ausente) nunca aparece no filtro por segundo participante.
 - Duas alterações com a mesma versão e um reenvio do mesmo arquivo ao mesmo tempo mantêm tudo consistente: o reenvio não altera o documento.
 - Um identificador que não é um identificador válido responde 404, como um que não existe.
@@ -161,7 +170,7 @@ Requisitos. Seção obrigatória.
 Requisitos funcionais.
 
 - **FR-001**: A API DEVE listar os documentos para quem tem o escopo de leitura, paginados, do mais recente para o mais antigo pela emissão (desempate estável pelo identificador), sem os excluídos, e responder 401 sem token e 403 sem o escopo (origem: R4, ADR 13)
-- **FR-002**: A lista DEVE aceitar os filtros tipo, UF do emitente, período de emissão (data inicial e final, inclusivas), CPF ou CNPJ do emitente, CPF ou CNPJ do segundo participante e chave de acesso, combinados com "e" (origem: R4)
+- **FR-002**: A lista DEVE aceitar os filtros tipo, UF do emitente, período de emissão (data inicial e final, inclusivas), CPF ou CNPJ do emitente, CPF ou CNPJ do segundo participante e chave de acesso, cada um separado dos demais e todos combinados com "e"; o filtro do emitente nunca acha o segundo participante, nem o contrário (origem: R4, ADR 8)
 - **FR-003**: O filtro de período DEVE usar a data local da emissão, sem conversão de fuso, e aceitar datas no formato `AAAA-MM-DD` (origem: ADR 15)
 - **FR-004**: Os filtros por CPF, CNPJ e chave DEVEM achar o documento pelo valor completo e exato, normalizado como na gravação, sem que o banco guarde o CPF nem a chave com CPF em claro (origem: ADR 8, R6)
 - **FR-005**: A resposta da lista DEVE trazer a página pedida, o tamanho, o total de itens e o total de páginas; o tamanho da página tem padrão e máximo, e fora do limite responde 400 (origem: R4, ADR 16)
@@ -220,6 +229,7 @@ Premissas.
 - Os escopos e a validação do token vêm da 001. Os quatro escopos já existem, e esta feature só os usa.
 - A ordem da lista é fixa: emissão do mais recente para o mais antigo, com desempate pelo identificador. Ordenação escolhida por quem consulta fica fora do escopo.
 - O tamanho de página padrão é 20 e o máximo é 100. Um valor fora disso responde 400.
+- Os filtros por CPF, CNPJ e chave vão como parâmetros da URL da lista. Proxies e navegadores podem guardar a URL, e esse risco é aceito: a API não registra a consulta nem devolve o valor, e o filtro exige o escopo de leitura.
 - Os filtros por CPF, CNPJ e chave são de igualdade exata. Busca parcial não existe, porque o banco só guarda o valor de busca (ADR 8).
 - Filtrar por status e por valor não faz parte desta feature.
 - A única transição de status é `Received` para `Reviewed`. Repetir o status atual responde 422, e a idempotência da repetição vem da versão (ADR 14).
