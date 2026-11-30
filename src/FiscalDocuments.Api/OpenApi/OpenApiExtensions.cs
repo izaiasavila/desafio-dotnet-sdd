@@ -10,6 +10,7 @@ public static class OpenApiExtensions
         {
             options.AddDocumentTransformer<BearerSecuritySchemeTransformer>();
             options.AddOperationTransformer<ETagHeaderTransformer>();
+            options.AddOperationTransformer<UploadOperationTransformer>();
         });
 
         return services;

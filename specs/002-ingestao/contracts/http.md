@@ -40,7 +40,7 @@ A rota do `Location` nasce na 003. Nesta feature ela responde 404, e os testes c
 | corpo multipart quebrado | 400 | `envio.multipart_invalido` |
 | mesma chave com conteúdo diferente | 409 | `documento.conteudo_diferente` |
 | arquivo acima de 1 MiB | 413 | `envio.arquivo_grande_demais` |
-| envio que não é `multipart/form-data` | 415 | `envio.nao_multipart` |
+| envio que não é `multipart/form-data` (`application/x-www-form-urlencoded`, `multipart/mixed`, JSON, texto ou sem tipo) | 415 | `envio.nao_multipart` |
 | XML mal formado | 422 | `xml.malformado` |
 | XML com DTD ou entidade externa | 422 | `xml.dtd_proibido` |
 | raiz ou namespace desconhecidos, XML de evento, CT-e OS | 422 | `xml.raiz_desconhecida` |
@@ -74,3 +74,7 @@ com o cabeçalho `Retry-After: 37`.
 4. leitura e validação do XML (422);
 5. procura da chave: reenvio (200) ou conflito (409);
 6. gravação.
+
+### Alterado pela 005
+
+O 415 vale para todo tipo de conteúdo que não seja `multipart/form-data`, inclusive `application/x-www-form-urlencoded`, que antes caía no 400 `envio.arquivo_ausente`. O OpenAPI do envio passou a declarar o arquivo multipart e as respostas (`specs/005-qualidade-e-performance/contracts/http.md`).

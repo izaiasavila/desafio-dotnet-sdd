@@ -111,6 +111,8 @@ Todos os endpoints de `/api` exigem JWT e declaram o escopo (ADR 13). Erros em P
 
 O `Location` do 201 aponta para `GET /api/documents/{id}`, que nasce na 003. A 002 confere o valor do header.
 
+Endpoint com parâmetros de consulta recusa um nome fora do contrato com 400 `consulta.parametro_desconhecido`, sem repetir o nome nem o valor (ADR 22). O envio aceita só `multipart/form-data`; qualquer outro tipo de conteúdo responde 415.
+
 JSON em `camelCase`. Tipos e status no contrato em inglês: `Nfe`, `Cte`, `Nfse`; `Received`, `Reviewed`.
 
 ## Evento

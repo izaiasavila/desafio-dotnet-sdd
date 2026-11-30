@@ -43,3 +43,7 @@ Anônimos, na porta do Worker (`Worker:Health:Port`, 5090 por padrão). A respos
 | `/health/ready` | o PostgreSQL (limite de 3 segundos) e a conexão aberta com o RabbitMQ | 200, ou 503 se qualquer um falhar |
 
 Sem o broker na subida, o Worker continua tentando conectar: `/health/live` responde 200 e `/health/ready` responde 503 até a conexão abrir.
+
+### Alterado pela 005
+
+Um parâmetro de consulta fora do contrato responde 400 com o código `consulta.parametro_desconhecido`, sem repetir o nome nem o valor, depois do 401 e do 403 e antes da validação dos valores (ADR 22; `specs/005-qualidade-e-performance/contracts/http.md`). Antes, o parâmetro era ignorado.

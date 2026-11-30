@@ -13,6 +13,7 @@ public sealed class SummaryEndpoints : IEndpointGroup
     {
         api.MapGet("/summaries", GetAsync)
             .RequireScope(Scopes.Read)
+            .AddEndpointFilter(new QueryParameterFilter("date", "issuerUf"))
             .WithSummary("Mostra o resumo de um dia, por tipo e UF do emitente")
             .Produces<DaySummary>(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status400BadRequest)
