@@ -275,7 +275,7 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 - [X] T074 Rodar `dotnet run tools/rastreabilidade.cs -- --executar-verificacoes` e confirmar que todo FR das specs tem evidência (constitution, princípio II)
 - [X] T075 Rodar `dotnet format --verify-no-changes` e confirmar que não há mudança
 - [X] T076 Rodar `dotnet list package --vulnerable --include-transitive` e confirmar que não há pacote vulnerável
-- [ ] T077 Abrir o PR da feature em rascunho, colar na descrição as saídas reais de T072 a T076 e a lista de testes existentes alterados, marcar o PR como pronto para revisão e avisar a pessoa, que faz o merge (gate 3)
+- [X] T077 Abrir o PR da feature em rascunho, colar na descrição as saídas reais de T072 a T076 e a lista de testes existentes alterados, marcar o PR como pronto para revisão e avisar a pessoa, que faz o merge (gate 3)
 
 ---
 
