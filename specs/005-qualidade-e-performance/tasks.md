@@ -239,3 +239,10 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 - Confirme que os testes falham antes de implementar
 - Marque a tarefa como `[X]` ao concluí-la
 - A evidência é sempre a saída real do comando
+
+---
+
+## Phase 10: Convergence
+
+- [ ] T063 Acrescentar em `tests/FiscalDocuments.IntegrationTests/Documents/UploadMediaTypeTests.cs` um teste de um corpo `application/x-www-form-urlencoded` de 2 MiB que responde 415 `envio.nao_multipart` (e não 413), provando que o tipo é conferido antes da leitura do corpo e do limite de tamanho, com `[Property("Requisito", "005/FR-014")]`, per FR-014 (partial)
+- [ ] T064 Atualizar em `specs/005-qualidade-e-performance/plan.md` a seção Project Structure para os arquivos de teste onde ficaram (`tests/FiscalDocuments.UnitTests/Load/MassGeneratorTests.cs`, `tests/FiscalDocuments.UnitTests/Tools/TraceabilityMatrixTests.cs`, `tests/FiscalDocuments.ArchitectureTests/ExternalToolsListedTests.cs`) e para o fato de os testes compilarem `MassGenerator.cs` e `MassSeeder.cs` por `Compile Include`, per plan: Project Structure (partial)
