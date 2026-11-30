@@ -2,17 +2,20 @@ using System.Text.Json;
 using FiscalDocuments.Api.Authentication;
 using FiscalDocuments.Api.Endpoints;
 using FiscalDocuments.Api.Errors;
+using FiscalDocuments.Api.OpenApi;
 using FiscalDocuments.Api.RateLimiting;
 using FiscalDocuments.Application.Documents.DeleteDocument;
 using FiscalDocuments.Application.Documents.GetDocument;
 using FiscalDocuments.Application.Documents.GetDocumentXml;
 using FiscalDocuments.Application.Documents.ListDocuments;
+using FiscalDocuments.Application.Documents.Ports;
 using FiscalDocuments.Application.Documents.ReceiveDocument;
 using FiscalDocuments.Application.Documents.ReviewDocument;
 using FiscalDocuments.Application.Results;
 using FiscalDocuments.Domain.Documents;
 using MediatR;
 using Microsoft.AspNetCore.Http.Features;
+using Microsoft.AspNetCore.Mvc;
 
 namespace FiscalDocuments.Api.Documents;
 
@@ -23,40 +26,78 @@ public sealed class DocumentEndpoints : IEndpointGroup
         var documents = api.MapGroup("/documents");
 
         documents.MapGet("/", ListAsync)
-            .RequireScope(Scopes.Read);
+            .RequireScope(Scopes.Read)
+            .WithSummary("Lista os documentos, paginados e com filtros")
+            .Produces<DocumentPage>(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden);
 
         documents.MapGet("/{id:guid}", GetAsync)
-            .RequireScope(Scopes.Read);
+            .RequireScope(Scopes.Read)
+            .WithSummary("Mostra um documento, com a versão no ETag")
+            .WithMetadata(ReturnsETag.Instance)
+            .Produces<DocumentBody>(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status410Gone);
 
         documents.MapGet("/{id:guid}/xml", GetXmlAsync)
-            .RequireScope(Scopes.Xml);
+            .RequireScope(Scopes.Xml)
+            .WithSummary("Baixa o XML original, decifrado")
+            .Produces(StatusCodes.Status200OK, contentType: "application/xml")
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status410Gone)
+            .ProducesProblem(StatusCodes.Status500InternalServerError);
 
         documents.MapPatch("/{id:guid}", ReviewAsync)
-            .RequireScope(Scopes.Write);
+            .RequireScope(Scopes.Write)
+            .WithSummary("Marca o documento como revisado, com If-Match obrigatório")
+            .WithMetadata(ReturnsETag.Instance)
+            .Produces<DocumentBody>(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status410Gone)
+            .ProducesProblem(StatusCodes.Status412PreconditionFailed)
+            .ProducesProblem(StatusCodes.Status422UnprocessableEntity)
+            .ProducesProblem(StatusCodes.Status428PreconditionRequired);
 
         documents.MapDelete("/{id:guid}", DeleteAsync)
-            .RequireScope(Scopes.Delete);
+            .RequireScope(Scopes.Delete)
+            .WithSummary("Exclui o documento sem apagar o registro, com If-Match opcional")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status412PreconditionFailed);
 
         documents.MapPost("/", ReceiveAsync)
             .DisableAntiforgery()
             .RequireScope(Scopes.Write)
-            .RequireRateLimiting(UploadRateLimiting.PolicyName);
+            .RequireRateLimiting(UploadRateLimiting.PolicyName)
+            .WithSummary("Recebe o XML de um documento fiscal");
     }
 
-    private static async Task<IResult> ListAsync(HttpContext context, ISender sender, CancellationToken cancellationToken)
+    private static async Task<IResult> ListAsync(
+        HttpContext context,
+        ISender sender,
+        CancellationToken cancellationToken,
+        [FromQuery] string? page = null,
+        [FromQuery] string? pageSize = null,
+        [FromQuery] string? type = null,
+        [FromQuery] string? issuerUf = null,
+        [FromQuery] string? issueDateFrom = null,
+        [FromQuery] string? issueDateTo = null,
+        [FromQuery] string? issuer = null,
+        [FromQuery] string? recipient = null,
+        [FromQuery] string? accessKey = null)
     {
-        string? Parameter(string name) => context.Request.Query.TryGetValue(name, out var values) && values.Count > 0 ? values.ToString() : null;
-
-        var query = new ListDocumentsQuery(
-            Parameter("page"),
-            Parameter("pageSize"),
-            Parameter("type"),
-            Parameter("issuerUf"),
-            Parameter("issueDateFrom"),
-            Parameter("issueDateTo"),
-            Parameter("issuer"),
-            Parameter("recipient"),
-            Parameter("accessKey"));
+        var query = new ListDocumentsQuery(page, pageSize, type, issuerUf, issueDateFrom, issueDateTo, issuer, recipient, accessKey);
 
         var result = await sender.Send(query, cancellationToken);
 
@@ -101,14 +142,14 @@ public sealed class DocumentEndpoints : IEndpointGroup
         return Results.File(result.Value, "application/xml", $"{id}.xml");
     }
 
-    private static async Task<IResult> DeleteAsync(Guid id, HttpContext context, ISender sender, CancellationToken cancellationToken)
+    private static async Task<IResult> DeleteAsync(Guid id, HttpContext context, ISender sender, CancellationToken cancellationToken, [FromHeader(Name = "If-Match")] string? ifMatch = null)
     {
-        var result = await sender.Send(new DeleteDocumentCommand(id, IfMatchVersion(context.Request), context.User.FindFirst("sub")?.Value), cancellationToken);
+        var result = await sender.Send(new DeleteDocumentCommand(id, IfMatchVersion(ifMatch), context.User.FindFirst("sub")?.Value), cancellationToken);
 
         return result.IsFailure ? new ErrorResult(result.Error!) : Results.NoContent();
     }
 
-    private static async Task<IResult> ReviewAsync(Guid id, HttpContext context, ISender sender, CancellationToken cancellationToken)
+    private static async Task<IResult> ReviewAsync(Guid id, HttpContext context, ISender sender, CancellationToken cancellationToken, [FromHeader(Name = "If-Match")] string? ifMatch = null)
     {
         var status = await ReadStatusAsync(context.Request, cancellationToken);
 
@@ -117,7 +158,7 @@ public sealed class DocumentEndpoints : IEndpointGroup
             return Fail(ErrorType.Validation, "documento.corpo_invalido", "O corpo deve ser um objeto JSON só com o campo status (Received ou Reviewed).");
         }
 
-        var command = new ReviewDocumentCommand(id, status.Value, IfMatchVersion(context.Request), context.User.FindFirst("sub")?.Value);
+        var command = new ReviewDocumentCommand(id, status.Value, IfMatchVersion(ifMatch), context.User.FindFirst("sub")?.Value);
         var result = await sender.Send(command, cancellationToken);
 
         if (result.IsFailure)
@@ -169,14 +210,12 @@ public sealed class DocumentEndpoints : IEndpointGroup
     /// A versão do <c>If-Match</c>: <c>null</c> se o cabeçalho não veio, os dígitos se veio como o <c>ETag</c>
     /// forte da API, e vazio para qualquer outra forma (<c>*</c>, valor fraco, lista, texto), que nunca é a versão atual.
     /// </summary>
-    internal static string? IfMatchVersion(HttpRequest request)
+    internal static string? IfMatchVersion(string? raw)
     {
-        if (!request.Headers.TryGetValue("If-Match", out var values) || values.Count == 0)
+        if (raw is null)
         {
             return null;
         }
-
-        var raw = values.ToString();
 
         return raw.Length >= 3 && raw[0] == '"' && raw[^1] == '"' && raw[1..^1].All(char.IsAsciiDigit)
             ? raw[1..^1]

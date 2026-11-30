@@ -227,18 +227,18 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 > Escreva estes testes PRIMEIRO, rode e confirme que FALHAM antes de implementar.
 > Cada teste leva `[Property("Requisito", "003/FR-###")]` para cada requisito que cobre.
 
-- [ ] T049 [P] [US6] Teste de integração dos escopos em `tests/FiscalDocuments.IntegrationTests/Documents/ManagementScopesTests.cs`: cada uma das cinco operações responde 401 sem token e 403 com token que só tem outro escopo, sem gravar nem decifrar nada, e responde normalmente com o escopo dela; cobre FR-001, FR-009, FR-015, FR-022, SC-007
-- [ ] T050 [P] [US6] Teste de integração da privacidade em `tests/FiscalDocuments.IntegrationTests/Documents/ManagementLogPrivacyTests.cs`: capturando todos os logs de um fluxo completo (filtro por CPF e por CNPJ, detalhe, download, alteração, exclusão, erros 400, 404, 410, 412, 422 e 500), nenhum CPF inteiro, CNPJ, chave de acesso, nome, chave de cifra ou valor de filtro aparece em log nem em corpo de erro, e o download, a alteração e a exclusão deixam o identificador do documento, o caso de uso e o `sub`; cobre FR-006, FR-020, FR-021, FR-027, SC-002
-- [ ] T051 [P] [US6] Teste de integração das consultas em `tests/FiscalDocuments.IntegrationTests/Documents/QueryRateLimitTests.cs`: com o limite de envios em 3, dez consultas seguidas à lista e ao detalhe respondem 200; cobre FR-024
-- [ ] T052 [P] [US6] Teste de integração da documentação em `tests/FiscalDocuments.IntegrationTests/Documents/ManagementOpenApiTests.cs`: o documento OpenAPI traz as cinco operações com os filtros, os cabeçalhos `ETag` e `If-Match` e os códigos de resposta do contrato; cobre FR-025
-- [ ] T053 [US6] Rodar os testes T049 a T052 e registrar em `specs/003-gerenciamento/evidencias/us6-vermelho.txt` quais falham e quais já passam, porque os escopos e o log nasceram nas histórias anteriores (princípio II)
+- [X] T049 [P] [US6] Teste de integração dos escopos em `tests/FiscalDocuments.IntegrationTests/Documents/ManagementScopesTests.cs`: cada uma das cinco operações responde 401 sem token e 403 com token que só tem outro escopo, sem gravar nem decifrar nada, e responde normalmente com o escopo dela; cobre FR-001, FR-009, FR-015, FR-022, SC-007
+- [X] T050 [P] [US6] Teste de integração da privacidade em `tests/FiscalDocuments.IntegrationTests/Documents/ManagementLogPrivacyTests.cs`: capturando todos os logs de um fluxo completo (filtro por CPF e por CNPJ, detalhe, download, alteração, exclusão, erros 400, 404, 410, 412, 422 e 500), nenhum CPF inteiro, CNPJ, chave de acesso, nome, chave de cifra ou valor de filtro aparece em log nem em corpo de erro, e o download, a alteração e a exclusão deixam o identificador do documento, o caso de uso e o `sub`; cobre FR-006, FR-020, FR-021, FR-027, SC-002
+- [X] T051 [P] [US6] Teste de integração das consultas em `tests/FiscalDocuments.IntegrationTests/Documents/QueryRateLimitTests.cs`: com o limite de envios em 3, dez consultas seguidas à lista e ao detalhe respondem 200; cobre FR-024
+- [X] T052 [P] [US6] Teste de integração da documentação em `tests/FiscalDocuments.IntegrationTests/Documents/ManagementOpenApiTests.cs`: o documento OpenAPI traz as cinco operações com os filtros, os cabeçalhos `ETag` e `If-Match` e os códigos de resposta do contrato; cobre FR-025
+- [X] T053 [US6] Rodar os testes T049 a T052 e registrar em `specs/003-gerenciamento/evidencias/us6-vermelho.txt` quais falham e quais já passam, porque os escopos e o log nasceram nas histórias anteriores (princípio II)
 
 ### Implementação da User Story 6
 
-- [ ] T054 [US6] Registrar em log, com `LoggerMessage`, o identificador do documento, o caso de uso e o `sub` no download do XML, na alteração e na exclusão, passando o `sub` do token dos endpoints para os comandos `GetDocumentXml`, `ReviewDocument` e `DeleteDocument`, sem acrescentar log que a spec não pede, em `src/FiscalDocuments.Application/Documents/` e `src/FiscalDocuments.Api/Documents/DocumentEndpoints.cs` (depende de T028, T035, T044)
-- [ ] T055 [US6] Descrever as cinco operações no OpenAPI (resumo, parâmetros, cabeçalhos e respostas) em `src/FiscalDocuments.Api/Documents/DocumentEndpoints.cs` (depende de T037, T046, T029)
-- [ ] T056 [US6] Corrigir o que os testes T049 a T052 ainda apontarem, sem alterar nenhum deles; se nenhum falhar além do que T054 e T055 fecham, a tarefa fecha sem alteração
-- [ ] T057 [US6] Rodar os testes T049 a T052 e confirmar que passam sem alterar nenhum deles
+- [X] T054 [US6] Registrar o acesso do download do XML (a porta `IDocumentAuditLog`, implementada em `src/FiscalDocuments.Infrastructure/Logging/DocumentAuditLog.cs`, já existe e já cobre alteração e exclusão): fazer o `GetDocumentXmlHandler` chamar `XmlDownloaded` com o `sub` que o endpoint já passa, sem acrescentar log que a spec não pede. A Application não usa `ILogger`: o pacote de abstrações de log não chega a ela por via transitiva, e o plano diz sem pacote novo (depende de T028, T035, T044)
+- [X] T055 [US6] Descrever as cinco operações no OpenAPI (resumo, parâmetros, cabeçalhos e respostas) em `src/FiscalDocuments.Api/Documents/DocumentEndpoints.cs` (depende de T037, T046, T029)
+- [X] T056 [US6] Corrigir o que os testes T049 a T052 ainda apontarem, sem alterar nenhum deles; se nenhum falhar além do que T054 e T055 fecham, a tarefa fecha sem alteração
+- [X] T057 [US6] Rodar os testes T049 a T052 e confirmar que passam sem alterar nenhum deles
 
 **Checkpoint**: as User Stories até a 6 funcionam, cada uma de forma independente
 

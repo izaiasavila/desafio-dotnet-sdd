@@ -42,6 +42,26 @@ public sealed class GetDocumentXmlHandlerTests
     }
 
     [Test]
+    [Property("Requisito", "003/FR-027")]
+    public async Task Download_bem_sucedido_registra_o_acesso_com_o_sub_e_falha_nao_registra_acesso()
+    {
+        Stored(deleted: false);
+        _protector.Unprotect(_id, Arg.Any<ProtectedContent>()).Returns(Xml);
+
+        await _handler.Handle(new GetDocumentXmlQuery(_id, "cliente-x"), CancellationToken.None);
+
+        _audit.Received(1).XmlDownloaded(_id, "cliente-x");
+
+        _protector.Unprotect(_id, Arg.Any<ProtectedContent>()).Returns<byte[]>(_ => throw new InvalidOperationException("falta a chave"));
+        _audit.ClearReceivedCalls();
+
+        var act = () => _handler.Handle(new GetDocumentXmlQuery(_id, "cliente-x"), CancellationToken.None);
+
+        await act.Should().ThrowAsync<InvalidOperationException>();
+        _audit.DidNotReceiveWithAnyArgs().XmlDownloaded(default, default);
+    }
+
+    [Test]
     [Property("Requisito", "003/FR-009")]
     public async Task Excluido_responde_gone_sem_decifrar()
     {

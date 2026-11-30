@@ -26,7 +26,10 @@ public sealed class GetDocumentXmlHandler(
 
         try
         {
-            return Result.Success(protector.Unprotect(stored.DocumentId, stored.Content));
+            var xml = protector.Unprotect(stored.DocumentId, stored.Content);
+            audit.XmlDownloaded(stored.DocumentId, query.Subject);
+
+            return Result.Success(xml);
         }
         catch (Exception exception) when (exception is InvalidOperationException or CryptographicException)
         {
