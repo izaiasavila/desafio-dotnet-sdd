@@ -37,11 +37,11 @@ Retrabalho aqui é o que quebrou depois de o agente dar uma fase por pronta, e o
 
 ## Com quanta intervenção humana
 
-O registro tem `34` intervenções, até a verificação do README da 006, e o `metricas.md` mostra o número por feature.
+O registro tem `35` intervenções, até a decisão sobre o vazamento achado na 006, e o `metricas.md` mostra o número por feature.
 
 | Tipo | Quantas |
 |---|---|
-| decisão | `13` |
+| decisão | `14` |
 | gate | `10` |
 | correção de instrução | `3` |
 | correção de spec | `3` |
@@ -49,8 +49,8 @@ O registro tem `34` intervenções, até a verificação do README da 006, e o `
 | revisão | `1` |
 | correção de documento | `1` |
 
-- As intervenções por feature caem da 000 e da 001 (`8` em cada) para a 002 e a 003 (`2` em cada) e sobem de novo na 004 (`4`) e na 005 (`3`), e ficam em `3` na 006. Interpretação: nas duas primeiras, a pessoa moldou as regras do jogo (instruções, fontes de verdade, estrutura); depois, delegou os gates 1 e 2 e passou a aprovar o merge, e as intervenções que sobraram foram decisões que o agente tomou para a pessoa vetar, uma revisão externa e correções do agente.
-- Os `10` gates e as `13` decisões não são equivalentes a "revisão humana linha a linha": a partir da 002 os gates 1 e 2 foram delegados ao agente, e o que a pessoa fez foi o merge, o gate 3.
+- As intervenções por feature caem da 000 e da 001 (`8` em cada) para a 002 e a 003 (`2` em cada) e sobem de novo na 004 (`4`) e na 005 (`3`), e ficam em `4` na 006. Interpretação: nas duas primeiras, a pessoa moldou as regras do jogo (instruções, fontes de verdade, estrutura); depois, delegou os gates 1 e 2 e passou a aprovar o merge, e as intervenções que sobraram foram decisões que o agente tomou para a pessoa vetar, uma revisão externa e correções do agente.
+- Os `10` gates e as `14` decisões não são equivalentes a "revisão humana linha a linha": a partir da 002 os gates 1 e 2 foram delegados ao agente, e o que a pessoa fez foi o merge, o gate 3.
 - A espera humana é pequena perto do trabalho do agente: na 001, o agente trabalhou `53,8` minutos e esperou a pessoa `7,5`; na 004, `100,8` e `34,7`; na 005, `90,9` e `27,8`. Interpretação: o agente passou a maior parte do tempo trabalhando sem esperar, e a espera cresce nas features em que ele pediu mais decisões e fez mais verificação.
 - Na 006 a espera humana é `0,0` minuto e o tempo do agente `29,5`: a pessoa delegou os gates 1 e 2 e só voltou para autorizar uma instalação, e a medição conta a feature inteira como um turno só. Interpretação: o número diz mais sobre a delegação do que sobre o ritmo do trabalho.
 - O tempo ocioso (pausas acima de 30 minutos, em que ninguém trabalhava) fica fora das duas colunas: `260,1` minutos, acumulados no fim da 002.

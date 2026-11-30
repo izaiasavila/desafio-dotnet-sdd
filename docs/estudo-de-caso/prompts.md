@@ -257,3 +257,9 @@ Argumento passado ao `/speckit-clarify`: gates 1 e 2 delegados, decidir com a op
 > faz o merge da PR 7 e vamos pra próxima
 
 Argumento passado ao `/speckit-specify`: o objetivo da 006 no ROADMAP (README fechado nas quatro seções da entrega e verificado num clone novo com e sem Docker, script de métricas por feature a partir das transcrições locais sem publicá-las, leitura do estudo de caso, status e melhorias) e as fontes permitidas. Os demais comandos rodaram sem argumento novo, na ordem do fluxo, com os gates 1 e 2 delegados. Uma pergunta por diálogo, sobre instalar PostgreSQL e RabbitMQ nativos para verificar o caminho sem Docker, foi respondida "Instalar e desinstalar depois". Intervenções 31 a 33.
+
+### P30, 2026-11-30
+
+> faz o merge da PR 8 e tenta resolver esse vazamento
+
+O agente mesclou o PR 8, mediu o vazamento (um arquivo, dois commits) e perguntou por diálogo se reescrevia o histórico; a resposta foi "Deixar como está". Intervenção 34.
