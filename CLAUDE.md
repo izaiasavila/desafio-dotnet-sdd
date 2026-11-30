@@ -11,10 +11,11 @@ Cada pergunta tem um dono só. Se dois arquivos divergem, corrija primeiro o don
 | O que foi pedido | `docs/desafio.md` |
 | Regras que valem sempre | `.specify/memory/constitution.md` |
 | Features, ordem, requisito → feature | `ROADMAP.md` |
-| Forma final do sistema (camadas, dados, endpoints, evento, segurança, regras fiscais) | `docs/arquitetura.md` |
+| Decisões e nomes que valem para o sistema inteiro (processos, projetos, contrato público, evento, segurança, regras fiscais) | `docs/arquitetura.md` |
 | Por que cada decisão | `docs/adr/` |
-| Comportamento e critérios de aceite de uma feature | `specs/NNN-*/` |
-| Plano aprovado antes do início, com as decisões D1 a D6 | `docs/estudo-de-caso/plano-aprovado.md` |
+| Comportamento, critérios de aceite e detalhe de uma feature (tabelas, colunas, filas, configuração) | `specs/NNN-*/` |
+
+Essas são as únicas fontes de uma feature. Não consulte outros repositórios. `docs/estudo-de-caso/` é o registro do estudo de caso (plano inicial, intervenções, prompts, métricas) e não é entrada de spec, plano nem código.
 
 ## Fluxo de cada feature
 
@@ -27,20 +28,13 @@ build, testes, format, auditoria, CI
 PR                                              → gate 3: a pessoa revisa e faz o merge
 ```
 
-Não avance por um gate sem a aprovação explícita. Não faça merge: quem faz é a pessoa, no GitHub.
+Resumo. O dono das regras do fluxo, dos gates, dos commits, do registro de intervenções e dos critérios de conclusão é a constitution. Leia-a antes de qualquer trabalho.
 
 ## Regras de trabalho
 
-- O agente escreve tudo: código, testes, migrations, configuração, documentação, ADRs, commits e PRs
-- Mudança de comportamento começa pela spec. Não implemente o que nenhuma spec pede
-- Teste vem antes do código. Não altere um teste para fazer uma implementação passar; se o teste está errado, a spec muda primeiro e o PR diz isso
-- Um resultado só vale com a saída real do comando. `/speckit-analyze` não substitui `dotnet build` e `dotnet test`
-- Registre cada intervenção humana em `docs/estudo-de-caso/intervencoes.md` e os prompts relevantes em `docs/estudo-de-caso/prompts.md`
-- Tudo em português do Brasil: specs, planos, tarefas, ADRs, mensagens e commits (Conventional Commits, descrição no imperativo)
-- Commits e PRs levam a atribuição de IA. Datas reais, sem reescrever o histórico da `main`
-- A `main` só recebe mudanças por PR
-- Nenhum dado pessoal real no repositório. CPF e CNPJ de exemplo são sequências com dígito verificador válido
-- O projeto `desafio-dotnet` é referência de comportamento. Não copie código dele
+- O agente escreve tudo: código, testes, migrations, configuração, documentação, ADRs, commits e PRs. A pessoa aprova os gates e faz o merge
+- Spec, plano, tarefas e ROADMAP citam a seção de `docs/arquitetura.md` em vez de repetir o que está lá
+- O detalhe que a arquitetura não define nasce no plano da feature. Se ele afeta outra feature, vira ADR e entra na arquitetura no mesmo PR
 
 <!-- SPECKIT START -->
 <!-- SPECKIT END -->

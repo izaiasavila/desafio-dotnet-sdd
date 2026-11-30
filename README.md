@@ -11,7 +11,7 @@ Em construção. Ainda não há código da aplicação.
 | Etapa | Situação |
 |---|---|
 | Plano aprovado ([docs/estudo-de-caso/plano-aprovado.md](docs/estudo-de-caso/plano-aprovado.md)) | feito |
-| Constitution, arquitetura, roadmap e ADRs | a fazer |
+| Constitution, [arquitetura](docs/arquitetura.md), [roadmap](ROADMAP.md) e [ADRs](docs/adr) | em revisão |
 | 001 Fundação | a fazer |
 | 002 Ingestão de documentos | a fazer |
 | 003 Gerenciamento de documentos | a fazer |
