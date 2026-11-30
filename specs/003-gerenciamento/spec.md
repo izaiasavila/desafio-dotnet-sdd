@@ -173,7 +173,7 @@ Requisitos funcionais.
 - **FR-002**: A lista DEVE aceitar os filtros tipo, UF do emitente, período de emissão (data inicial e final, inclusivas), CPF ou CNPJ do emitente, CPF ou CNPJ do segundo participante e chave de acesso, cada um separado dos demais e todos combinados com "e"; o filtro do emitente nunca acha o segundo participante, nem o contrário (origem: R4, ADR 8)
 - **FR-003**: O filtro de período DEVE usar a data local da emissão, sem conversão de fuso, e aceitar datas no formato `AAAA-MM-DD` (origem: ADR 15)
 - **FR-004**: Os filtros por CPF, CNPJ e chave DEVEM achar o documento pelo valor completo e exato, normalizado como na gravação, sem que o banco guarde o CPF nem a chave com CPF em claro (origem: ADR 8, R6)
-- **FR-005**: A resposta da lista DEVE trazer a página pedida, o tamanho, o total de itens e o total de páginas; o tamanho da página tem padrão e máximo, e fora do limite responde 400 (origem: R4, ADR 16)
+- **FR-005**: A resposta da lista DEVE trazer a página pedida, o tamanho, o total de itens e o total de páginas; o tamanho da página tem padrão e máximo, o número da página vai de 1 a 1.000.000, e fora do limite responde 400 (origem: R4, ADR 16)
 - **FR-006**: Parâmetro de consulta fora do formato (tipo desconhecido, UF fora das 27, data inválida, período invertido, CPF ou CNPJ mal formado, chave mal formada, página ou tamanho fora do limite) DEVE responder 400 com o motivo por parâmetro, sem citar o valor (origem: ADR 16, R6)
 - **FR-007**: A lista e o detalhe DEVEM mostrar o CPF do emitente e do segundo participante mascarados (`***.456.789-**`), o CNPJ em claro, e a chave de acesso mascarada nas posições do CPF quando ela contém CPF (origem: ADR 8, R6)
 - **FR-008**: O detalhe DEVE responder 200 com os dados fiscais extraídos, o status, as datas de recebimento e de alteração, e a versão do documento no cabeçalho `ETag`; inexistente responde 404 e excluído responde 410 (origem: R4, ADR 14)
@@ -194,6 +194,8 @@ Requisitos funcionais.
 - **FR-023**: O `Location` do 201 da 002 DEVE passar a apontar para um detalhe que responde 200 para o documento recém-criado (origem: arquitetura: Contrato público)
 - **FR-024**: As consultas NÃO DEVEM ter limite de envios por cliente (origem: ADR 17)
 - **FR-025**: A documentação da API (OpenAPI e README com exemplos de requisição e resposta) DEVE cobrir as cinco operações novas, os filtros, o `ETag` e o `If-Match` (origem: R9)
+- **FR-026**: As respostas do download do XML NÃO DEVEM ser guardadas em cache por navegadores nem intermediários, e as de lista e detalhe DEVEM poder ser guardadas só em cache privado (origem: R6)
+- **FR-027**: Cada download de XML, alteração e exclusão DEVE registrar em log o identificador do documento, o caso de uso e o `sub` de quem pediu, para quem opera saber quem acessou o CPF inteiro, sem registrar o conteúdo (origem: R6, FR-021)
 
 ### Key Entities *(include if feature involves data)*
 
@@ -230,11 +232,12 @@ Premissas.
 - A ordem da lista é fixa: emissão do mais recente para o mais antigo, com desempate pelo identificador. Ordenação escolhida por quem consulta fica fora do escopo.
 - O tamanho de página padrão é 20 e o máximo é 100. Um valor fora disso responde 400.
 - Os filtros por CPF, CNPJ e chave vão como parâmetros da URL da lista. Proxies e navegadores podem guardar a URL, e esse risco é aceito: a API não registra a consulta nem devolve o valor, e o filtro exige o escopo de leitura.
+- As consultas não têm limite de uso por cliente (ADR 17). O risco de uma consulta cara repetida é aceito: a lista tem tamanho máximo, número de página limitado e índices nos filtros.
 - Os filtros por CPF, CNPJ e chave são de igualdade exata. Busca parcial não existe, porque o banco só guarda o valor de busca (ADR 8).
 - Filtrar por status e por valor não faz parte desta feature.
 - A única transição de status é `Received` para `Reviewed`. Repetir o status atual responde 422, e a idempotência da repetição vem da versão (ADR 14).
 - A exclusão não restaura nada e não é desfeita. O resumo diário continua contando o documento excluído (ADR 11).
-- Quem tem o escopo de leitura sabe pelo 200, 404 e 410 se um documento existe ou foi excluído. É um risco aceito, como o da 002.
+- Quem tem o escopo de exclusão sabe pelo 204 e pelo 404 se um documento existe, e quem tem o escopo de leitura sabe pelo 200, 404 e 410 se um documento existe ou foi excluído. É um risco aceito, como o da 002.
 - A perda da chave que cifrou um XML torna o download daquele documento impossível, e isso responde 500. O backup das chaves é de quem opera (README da 002).
 - O resumo diário, o Worker e a publicação do evento são da 004. O teste de carga e os limites de desempenho são da 005.
 - Não há alteração de dados fiscais, correção de documento nem carta de correção: um XML corrigido é outro documento.

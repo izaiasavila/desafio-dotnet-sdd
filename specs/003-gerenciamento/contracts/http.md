@@ -8,7 +8,7 @@ Escopo: `documents:read`. Parâmetros de consulta, todos opcionais:
 
 | Parâmetro | Regra |
 |---|---|
-| `page` | inteiro a partir de 1. Padrão 1 |
+| `page` | 1 a 1.000.000. Padrão 1 |
 | `pageSize` | 1 a 100. Padrão 20 |
 | `type` | `Nfe`, `Cte` ou `Nfse` |
 | `issuerUf` | uma das 27 UFs |
@@ -51,7 +51,7 @@ Ordem fixa: emissão do mais recente para o mais antigo, desempate pelo identifi
 |---|---|---|
 | parâmetro fora do formato, página ou tamanho fora do limite, período invertido | 400, com `errors` por parâmetro | `consulta.parametro_invalido` |
 
-O `errors` cita o nome do parâmetro e a regra, nunca o valor.
+O `errors` cita o nome do parâmetro e a regra, nunca o valor. A lista e o detalhe respondem com `Cache-Control: private`.
 
 ## `GET /api/documents/{id}`
 
@@ -64,7 +64,7 @@ Escopo: `documents:read`. 200 com o mesmo objeto de um item da lista, mais `upda
 
 ## `GET /api/documents/{id}/xml`
 
-Escopo: `documents:xml`. 200 `application/xml`, `Content-Disposition` com o arquivo `<id>.xml`, e o corpo é o XML exatamente como foi enviado.
+Escopo: `documents:xml`. 200 `application/xml`, `Content-Disposition` com o arquivo `<id>.xml`, `Cache-Control: no-store`, e o corpo é o XML exatamente como foi enviado.
 
 | Situação | Status | `code` |
 |---|---|---|

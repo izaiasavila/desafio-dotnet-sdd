@@ -39,7 +39,7 @@ O índice único `(type, access_key_hash)` da 002 continua. Não há índice par
 
 | Parâmetro | Regra |
 |---|---|
-| `page` | inteiro a partir de 1; padrão 1 |
+| `page` | inteiro de 1 a 1.000.000; padrão 1 |
 | `pageSize` | inteiro de 1 a 100; padrão 20 |
 | `type` | `Nfe`, `Cte` ou `Nfse` |
 | `issuerUf` | uma das 27 UFs |
