@@ -270,11 +270,11 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 
 **Objetivo**: provar com a saída real dos comandos que a feature está pronta para o PR. Se o /speckit-converge acrescentar uma fase de Convergence, rode estas tarefas de novo depois dela.
 
-- [ ] T072 Rodar `dotnet build` e confirmar zero avisos e zero erros
-- [ ] T073 Rodar `dotnet test` e confirmar que todos os testes passam
-- [ ] T074 Rodar `dotnet run tools/rastreabilidade.cs -- --executar-verificacoes` e confirmar que todo FR das specs tem evidência (constitution, princípio II)
-- [ ] T075 Rodar `dotnet format --verify-no-changes` e confirmar que não há mudança
-- [ ] T076 Rodar `dotnet list package --vulnerable --include-transitive` e confirmar que não há pacote vulnerável
+- [X] T072 Rodar `dotnet build` e confirmar zero avisos e zero erros
+- [X] T073 Rodar `dotnet test` e confirmar que todos os testes passam
+- [X] T074 Rodar `dotnet run tools/rastreabilidade.cs -- --executar-verificacoes` e confirmar que todo FR das specs tem evidência (constitution, princípio II)
+- [X] T075 Rodar `dotnet format --verify-no-changes` e confirmar que não há mudança
+- [X] T076 Rodar `dotnet list package --vulnerable --include-transitive` e confirmar que não há pacote vulnerável
 - [ ] T077 Abrir o PR da feature em rascunho, colar na descrição as saídas reais de T072 a T076 e a lista de testes existentes alterados, marcar o PR como pronto para revisão e avisar a pessoa, que faz o merge (gate 3)
 
 ---
