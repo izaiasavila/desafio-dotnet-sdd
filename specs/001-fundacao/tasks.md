@@ -136,14 +136,14 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 
 ### Testes da User Story 3 (obrigatórios, antes do código)
 
-- [ ] T038 [P] [US3] Teste de integração de OpenAPI em `tests/FiscalDocuments.IntegrationTests/OpenApi/OpenApiTests.cs`: em desenvolvimento, `/openapi/v1.json` e `/scalar` respondem 200 sem token, o documento declara o esquema Bearer e lista os endpoints de prova; em produção, os dois respondem 404 em ProblemDetails; cobre FR-011
-- [ ] T039 [US3] Rodar o teste T038 e confirmar que falha, guardando a saída da falha para o PR (princípio II)
+- [X] T038 [P] [US3] Teste de integração de OpenAPI em `tests/FiscalDocuments.IntegrationTests/OpenApi/OpenApiTests.cs`: em desenvolvimento, `/openapi/v1.json` e `/scalar` respondem 200 sem token, o documento declara o esquema Bearer e lista os endpoints de prova; em produção, os dois respondem 404 em ProblemDetails; cobre FR-011
+- [X] T039 [US3] Rodar o teste T038 e confirmar que falha, guardando a saída da falha para o PR (princípio II)
 
 ### Implementação da User Story 3
 
-- [ ] T040 [P] [US3] Criar o transformador do esquema Bearer em `src/FiscalDocuments.Api/OpenApi/BearerSecuritySchemeTransformer.cs`
-- [ ] T041 [US3] Registrar `AddOpenApi` e, só em desenvolvimento, `MapOpenApi` e `MapScalarApiReference` anônimos em `src/FiscalDocuments.Api/Program.cs` (depende de T040)
-- [ ] T042 [US3] Rodar o teste T038 e confirmar que passa sem alterá-lo
+- [X] T040 [P] [US3] Criar o transformador do esquema Bearer em `src/FiscalDocuments.Api/OpenApi/BearerSecuritySchemeTransformer.cs`
+- [X] T041 [US3] Registrar `AddOpenApi` e, só em desenvolvimento, `MapOpenApi` e `MapScalarApiReference` anônimos em `src/FiscalDocuments.Api/Program.cs` (depende de T040)
+- [X] T042 [US3] Rodar o teste T038 e confirmar que passa sem alterá-lo
 
 **Checkpoint**: as User Stories 1 a 3 funcionam, cada uma de forma independente
 

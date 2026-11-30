@@ -1,0 +1,10 @@
+# Vermelho da US3 (T039): teste T038 antes da implementação
+# Comando: dotnet test --no-build tests/FiscalDocuments.IntegrationTests --filter OpenApiTests    Data: 2026-11-30
+
+Com falha Em_desenvolvimento_a_descricao_responde_sem_token_declara_o_bearer_e_lista_os_endpoints [67 ms]
+Expected response.StatusCode to be HttpStatusCode.OK {value: 200}, but found HttpStatusCode.Unauthorized {value: 401}.
+Com falha Em_desenvolvimento_a_tela_de_navegacao_responde_sem_token [4 ms]
+Expected response.StatusCode to be HttpStatusCode.OK {value: 200}, but found HttpStatusCode.NotFound {value: 404}.
+Com falha Fora_do_desenvolvimento_a_descricao_e_a_tela_nao_existem("/openapi/v1.json") [181 ms]
+Expected response.StatusCode to be HttpStatusCode.NotFound {value: 404}, but found HttpStatusCode.Unauthorized {value: 401}.
+Com falha! – Com falha:     3, Aprovado:     1, Ignorado:     0, Total:     4, Duração: 377 ms - FiscalDocuments.IntegrationTests.dll (net10.0)
