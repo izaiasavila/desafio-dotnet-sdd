@@ -75,3 +75,61 @@ Seguido do texto da terceira revisão do Codex, colado, e de:
 > e faca hj o merge logo, tem auytorizacao
 
 Resultado: intervenção 8.
+
+## 001 Fundação
+
+### P9, 2026-11-30
+
+> pode começar a 001-fundacao com o speckit-specify, pode rodar
+
+Argumento passado ao `/speckit-specify`: o objetivo, os três perfis de usuário, dez comportamentos esperados e as fontes permitidas, sem decisão de implementação. Durante a execução, a pessoa lembrou de usar a skill `/speckit-specify`, que já estava em execução.
+
+Resultado: branch `001-fundacao`, `specs/001-fundacao/spec.md` e `checklists/requirements.md`.
+
+### P10, 2026-11-30
+
+> rode o clarify
+
+Sem argumento. O agente fez 3 perguntas, uma por vez, e a pessoa escolheu a opção recomendada nas três.
+
+Resultado: seção `## Clarifications` na spec e intervenção 9.
+
+### P11, 2026-11-30
+
+> /speckit-clarify
+
+Segunda rodada, sem argumento. O agente releu a spec, achou uma inconsistência entre o FR-006 e o mapeamento provado, e fez 1 pergunta. A pessoa escolheu a opção recomendada.
+
+Resultado: pergunta 4 registrada em `## Clarifications`.
+
+### P12, 2026-11-30
+
+> /speckit-plan
+
+Sem argumento. O agente consultou o NuGet, o Docker Hub e as releases do GitHub para fixar versões e conferiu as licenças nos nuspecs.
+
+Resultado: `plan.md`, `research.md`, `data-model.md`, `contracts/` e `quickstart.md` em `specs/001-fundacao/`; intervenção 10.
+
+### P13, 2026-11-30
+
+> /speckit-tasks
+
+Sem argumento. Ao desenhar as tarefas, o agente corrigiu duas inconsistências do próprio plano e da spec: o behavior de log do ADR 5, que nenhum FR pede, e a premissa sobre quando ligar a regra da `main`, que não fechava com a verificação do FR-023 rodando no CI.
+
+Resultado: `specs/001-fundacao/tasks.md`, 68 tarefas.
+
+### P14, 2026-11-30
+
+> deixa da formsa que crie a branch e commit e cada commando, analise pra ver, agente usou isso no energy, veja se podemos criar ver como estava congfigurado la
+
+Resultado: o checkout do Energy usa checkpoints próprios. Neste repositório, os hooks do Spec Kit criam a branch no `specify` e registram as alterações ao fim das etapas. Intervenção 11.
+
+### P14, 2026-11-30
+
+> /speckit-analyze
+
+Sem argumento. O relatório teve 10 achados (nenhum CRITICAL) e perguntou se aplicava as correções.
+
+> sim
+
+Resultado: `tasks.md` passou de 68 para 74 tarefas, `data-model.md` ganhou nomes de campo citáveis e `research.md` foi alinhado. Intervenção 11.
