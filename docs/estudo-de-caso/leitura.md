@@ -62,6 +62,16 @@ O registro tem `35` intervenções, até a decisão sobre o vazamento achado na 
 - A 006, com `43,0` milhões com cache e `0,1` de entrada e saída, é a mais curta em tokens novos entre as features com código, porque entrega medição e documentação.
 - A 000 usou agentes auxiliares em paralelo (a intervenção `1` pediu trabalho em paralelo); é a que tem mais tokens de auxiliares, e a medição mostra a coluna separada.
 
+## Onde o fluxo de SDD não foi seguido à risca
+
+O projeto é todo feito pelo fluxo do Spec Kit (especificar, esclarecer, planejar, checklist, tarefas, análise, implementar, convergir, PR), com três exceções que o estudo precisa dizer:
+
+- **Dois PRs sem especificação.** O PR do README (o sexto do repositório) e o que registra a decisão sobre o caminho de máquina no histórico (o nono) são ajustes de documentação que a pessoa pediu no meio do caminho. Passaram por revisão e por merge, mas não por especificação, plano e tarefas. Estão nas intervenções do tipo "correção de documento" e "decisão".
+- **A 000 não é uma feature do Spec Kit.** É a constituição, a arquitetura, o roadmap e os ADRs, que o fluxo supõe prontos antes da primeira especificação.
+- **Os gates 1 e 2 foram do agente.** A pessoa aprovou a especificação e a liberação da implementação só na 000 e na 001; da 002 em diante, delegou ao agente, que decidiu e registrou as decisões para a pessoa vetar. A pessoa fez o gate 3, o merge, em todos os PRs.
+
+E uma limitação de processo que pesa na confiança: **os checklists de revisão de requisitos (segurança e privacidade) nunca foram revisados por uma pessoa.** São cinco listas, uma por feature a partir da 002, e nenhuma caixa está marcada, porque as caixas são da pessoa que revisa. Os checklists de qualidade da especificação, que o próprio agente mantém, estão todos marcados. Interpretação: as listas de requisitos foram geradas e os achados do agente foram fechados nas specs, mas o julgamento de uma pessoa sobre se os requisitos de segurança estão bons não foi dado.
+
 ## O que este estudo não consegue dizer
 
 - **A linha da 006 vale até a última execução do script.** Os commits e a medição dela foram contados antes dos últimos commits do PR, e a linha não é atualizada depois.
