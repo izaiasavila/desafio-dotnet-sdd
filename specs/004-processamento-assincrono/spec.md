@@ -23,6 +23,15 @@
   com subtítulos `### Session YYYY-MM-DD`. Mantenha esses dois nomes em inglês.
 -->
 
+## Clarifications
+
+### Session 2026-11-30
+
+Decididas pelo agente por delegação da pessoa (gates 1 e 2), com a opção recomendada. A pessoa pode vetar.
+
+- Q: Como quem opera pede o reprocessamento da fila de erro: por um endpoint da API, por um modo de execução do Worker ou por uma ferramenta do broker? → A: Por um modo de execução do Worker, que move os eventos válidos de volta e termina. Não há endpoint na API, porque nenhum dos quatro escopos serve a uma operação de manutenção e um endpoint novo seria superfície de ataque sem pedido do enunciado. O teste não depende de plugin do broker.
+- Q: O Worker publica o outbox e consome o resumo sempre juntos, ou cada papel pode ser desligado? → A: Sempre juntos, no mesmo processo, sem chave para ligar ou desligar um deles. Para ter mais capacidade, roda-se mais de um Worker, e os dois papéis já toleram isso (FR-003 e FR-009). Dois modos a configurar seriam duas combinações a testar sem ganho pedido.
+
 ## User Scenarios & Testing *(mandatory)*
 
 Cenários de usuário e testes. Seção obrigatória.
@@ -110,7 +119,7 @@ Quem opera o sistema devolve ao fluxo normal os eventos válidos que esgotaram a
 
 **Acceptance Scenarios** (cenários de aceite):
 
-1. **Dado** eventos válidos que esgotaram as tentativas e a causa já corrigida, **quando** quem opera pede o reprocessamento, **então** eles voltam para a fila do resumo e são somados.
+1. **Dado** eventos válidos que esgotaram as tentativas e a causa já corrigida, **quando** quem opera roda o Worker no modo de reprocessamento, **então** eles voltam para a fila do resumo, o modo termina e eles são somados pelo Worker em funcionamento.
 2. **Dado** mensagens rejeitadas por contrato na fila de erro, **quando** o reprocessamento roda, **então** elas permanecem na fila de erro.
 3. **Dado** um evento reprocessado que já tinha sido somado antes, **quando** ele chega de novo, **então** o resumo não muda.
 4. **Dado** o reprocessamento interrompido no meio, **quando** ele roda de novo, **então** nenhuma mensagem se perde, e as já devolvidas não se duplicam além do que a soma única absorve.
@@ -177,7 +186,7 @@ Requisitos funcionais.
 - **FR-015**: A mensagem original só DEVE ser confirmada depois que o broker confirmar a publicação da cópia, e sem retorno por falta de rota; sem as duas condições, a original DEVE voltar para a fila (origem: ADR 12)
 - **FR-016**: Uma mensagem fora do contrato (JSON inválido, campo faltando, tipo desconhecido, valor fora do formato) DEVE ir direto para a fila de erro, sem esperas e sem o corpo, só com o identificador, o tipo, o motivo e o momento (origem: R8, ADR 10, ADR 12)
 - **FR-017**: O Worker só DEVE copiar o identificador e o tipo de uma mensagem rejeitada se estiverem no formato esperado; senão DEVE gravar os seus próprios valores (origem: ADR 12)
-- **FR-018**: O reprocessamento DEVE mover de volta para o fluxo do resumo só os eventos válidos que esgotaram as tentativas, e as mensagens rejeitadas por contrato DEVEM ficar na fila de erro (origem: ADR 12)
+- **FR-018**: O reprocessamento DEVE ser pedido por um modo de execução do Worker, que termina quando acaba, e não por um endpoint da API, e DEVE mover de volta para o fluxo do resumo só os eventos válidos que esgotaram as tentativas, e as mensagens rejeitadas por contrato DEVEM ficar na fila de erro (origem: ADR 12)
 - **FR-019**: O reprocessamento NÃO DEVE perder mensagem se for interrompido, e um evento reprocessado que já foi somado NÃO DEVE alterar o resumo (origem: ADR 11, ADR 12)
 - **FR-020**: Só o consumo DEVE tentar de novo: o acesso ao banco NÃO DEVE repetir por conta própria, para as tentativas não se multiplicarem (origem: ADR 12)
 - **FR-021**: Na subida, o Worker DEVE tentar conectar ao broker até conseguir, e uma conexão que cai depois DEVE ser recuperada sozinha, com o consumo e a publicação retomando sem reinício manual (origem: R8, ADR 12)
@@ -228,7 +237,8 @@ Premissas.
 - Os escopos e a validação do token vêm da 001, o outbox e o evento vêm da 002, e a data local da emissão vem da 002 e do ADR 15. Esta feature só os usa.
 - A entrega é pelo menos uma vez, com efeito único no resumo. A ordem dos eventos não importa para o resultado.
 - O prazo de retenção dos eventos enviados tem padrão de 7 dias e é configurável.
-- O reprocessamento é uma operação de quem opera o sistema, feita pelo próprio Worker por um modo de execução, e não por um endpoint da API: não existe escopo para ela. O plano define como.
+- O reprocessamento é uma operação de quem opera o sistema, feita pelo próprio Worker por um modo de execução, e não por um endpoint da API: não existe escopo para ela. O plano define o nome do modo e o que ele imprime.
+- O Worker publica e consome sempre juntos, no mesmo processo. Mais capacidade vem de rodar mais Workers.
 - A fila de erro não tem alarme nem painel próprio: quem opera a consulta pelo painel do broker. Um alarme fica como melhoria (ADR 12).
 - Uma falha que dura mais que a soma das esperas deixa o evento na fila de erro até alguém reprocessar.
 - Esta feature não muda o contrato do evento, o upload nem a gerência de documentos da 002 e da 003.
