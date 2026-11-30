@@ -2,10 +2,11 @@
 
 O que a 003 acrescenta ao modelo da 002 (`specs/002-ingestao/data-model.md`). As decisões que valem para o sistema inteiro estão em `docs/arquitetura.md`, seção "Dados guardados".
 
-## Documento (tabela `documents`): colunas novas
+## Documento (tabela `documents`): campos que a 003 acrescenta ou altera
 
 | Campo | Tipo | Nulo | Regra |
 |---|---|---|---|
+| `status` | `text` | não | `Received` na gravação (002). Muda uma vez só, para `Reviewed`, e não volta |
 | `updated_at` | `timestamptz` | sim | momento da última alteração do status, em UTC. Nulo até a primeira alteração |
 | `deleted_at` | `timestamptz` | sim | momento da exclusão, em UTC. Nulo enquanto o documento não foi excluído. Gravado uma vez só |
 | `xmin` | `xid` (sistema) | não | versão da linha. Não é coluna criada pela migration: o PostgreSQL a mantém, e muda a cada `UPDATE` |

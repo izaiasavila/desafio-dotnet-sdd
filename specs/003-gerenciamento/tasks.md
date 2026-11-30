@@ -41,7 +41,7 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 
 **Objetivo**: apoio de teste que todas as histórias usam
 
-- [ ] T001 Acrescentar a `tests/FiscalDocuments.IntegrationTests/Documents/DocumentsApiTestBase.cs` os métodos para `GET`, `PATCH` e `DELETE` com token e cabeçalhos, e criar `tests/FiscalDocuments.IntegrationTests/Documents/CatalogSeed.cs`, que envia pela API um conjunto de pelo menos 30 documentos de três tipos, várias UFs, datas locais, participantes pessoa física e jurídica e sem participante, e devolve o que enviou, sem alterar nenhum teste existente
+- [ ] T001 Acrescentar a `tests/FiscalDocuments.IntegrationTests/Documents/DocumentsApiTestBase.cs` os métodos para `GET`, `PATCH` e `DELETE` com token e cabeçalhos, e criar `tests/FiscalDocuments.IntegrationTests/Documents/CatalogSeed.cs`, que envia pela API um conjunto de pelo menos 30 documentos de três tipos, várias UFs, datas locais, participantes pessoa física e jurídica e sem participante, e devolve o que enviou, e fazer a `ApiFactory` em `tests/FiscalDocuments.IntegrationTests/Infrastructure/ApiFactory.cs` aceitar um conjunto próprio de chaves de cifra, para simular a chave que saiu da configuração, sem alterar nenhum teste existente
 
 ---
 
@@ -169,7 +169,7 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 
 - [ ] T031 [P] [US4] Teste de unidade em `tests/FiscalDocuments.UnitTests/Documents/ReviewDocumentHandlerTests.cs` com portas falsas: a ordem 404, 410, 412, 422, a transição única, repetir o status recusado, e versão mal formada tratada como antiga; cobre FR-011, FR-013
 - [ ] T032 [P] [US4] Teste de integração da alteração em `tests/FiscalDocuments.IntegrationTests/Documents/DocumentReviewTests.cs`: 200 com o documento, `ETag` novo e `updatedAt`, 428 sem `If-Match`, 412 com versão antiga, com `*`, com valor fraco e com valor ilegível, 422 ao repetir, 400 para corpo ilegível, com campo a mais e com status desconhecido, 410 para excluído mesmo com versão antiga, 404, e os dados fiscais iguais antes e depois, conforme `data-model.md` `Documento.updated_at`; cobre FR-011, FR-012, FR-013, FR-019
-- [ ] T033 [P] [US4] Teste de integração de concorrência em `tests/FiscalDocuments.IntegrationTests/Documents/ConcurrentReviewTests.cs`: dois pedidos simultâneos da mesma versão, repetidos 20 vezes, dão um 200 e um 412 e uma só alteração; cobre FR-014, SC-004
+- [ ] T033 [P] [US4] Teste de integração de concorrência em `tests/FiscalDocuments.IntegrationTests/Documents/ConcurrentReviewTests.cs`: dois pedidos simultâneos da mesma versão, repetidos 20 vezes, dão um 200 e um 412 e uma só alteração, e um reenvio do mesmo arquivo ao mesmo tempo não altera o documento; cobre FR-014, SC-004
 - [ ] T034 [US4] Rodar os testes T031 a T033 e confirmar que falham, guardando a saída da falha em `specs/003-gerenciamento/evidencias/us4-vermelho.txt` (princípio II)
 
 ### Implementação da User Story 4
@@ -235,7 +235,7 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 
 ### Implementação da User Story 6
 
-- [ ] T054 [US6] Registrar em log, com `LoggerMessage`, o identificador do documento, o caso de uso e o `sub` no download do XML, na alteração e na exclusão, sem acrescentar log que a spec não pede, em `src/FiscalDocuments.Application/Documents/` (depende de T028, T035, T044)
+- [ ] T054 [US6] Registrar em log, com `LoggerMessage`, o identificador do documento, o caso de uso e o `sub` no download do XML, na alteração e na exclusão, passando o `sub` do token dos endpoints para os comandos `GetDocumentXml`, `ReviewDocument` e `DeleteDocument`, sem acrescentar log que a spec não pede, em `src/FiscalDocuments.Application/Documents/` e `src/FiscalDocuments.Api/Documents/DocumentEndpoints.cs` (depende de T028, T035, T044)
 - [ ] T055 [US6] Descrever as cinco operações no OpenAPI (resumo, parâmetros, cabeçalhos e respostas) em `src/FiscalDocuments.Api/Documents/DocumentEndpoints.cs` (depende de T037, T046, T029)
 - [ ] T056 [US6] Corrigir o que os testes T049 a T052 ainda apontarem, sem alterar nenhum deles; se nenhum falhar além do que T054 e T055 fecham, a tarefa fecha sem alteração
 - [ ] T057 [US6] Rodar os testes T049 a T052 e confirmar que passam sem alterar nenhum deles
