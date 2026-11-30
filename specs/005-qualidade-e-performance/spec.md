@@ -152,13 +152,13 @@ Requisitos funcionais.
 - **FR-001**: A carga DEVE rodar os cinco cenários da arquitetura (envio, listagem, detalhe, resumo e download do XML), um depois do outro, cada um com 20 usuários virtuais por 30 segundos, com um comando; nas consultas, cada usuário manda o próximo pedido assim que recebe a resposta, sem pausa (origem: O1; arquitetura: Limites de desempenho)
 - **FR-002**: A carga DEVE falhar, com código de saída diferente de zero, se o p95 de um cenário passar do limite da arquitetura (envio 100 ms, listagem 200 ms, detalhe 50 ms, resumo 50 ms, download 50 ms) ou se a taxa de erro de um cenário passar de 1%, e DEVE dizer qual cenário e qual limite; erro é toda resposta com status diferente do esperado no cenário (201 no envio, 200 nos demais), além de falha de conexão e tempo esgotado (arquitetura: Limites de desempenho)
 - **FR-003**: A carga DEVE rodar com a API compilada em Release, o PostgreSQL e o RabbitMQ em contêineres na mesma máquina, duas instâncias da API e dois Workers no ar durante todos os cenários, e pelo menos 100 mil documentos no banco antes do primeiro cenário (arquitetura: Limites de desempenho)
-- **FR-004**: A massa inicial DEVE ser fictícia e reproduzível (a mesma semente gera os mesmos documentos), DEVE ter os três tipos, pelo menos 10 UFs, emitentes e destinatários com CPF e com CNPJ e emissões espalhadas por pelo menos 30 dias, DEVE ter o XML cifrado com as chaves do ambiente de carga para o download funcionar, e NÃO DEVE deixar evento pendente para os Workers
+- **FR-004**: A massa inicial DEVE ser fictícia, sem nenhum dado de pessoa ou empresa real, e reproduzível (a mesma semente gera os mesmos documentos), DEVE ter os três tipos, pelo menos 10 UFs, emitentes e destinatários com CPF e com CNPJ e emissões espalhadas por pelo menos 30 dias, DEVE ter o XML cifrado com as chaves do ambiente de carga para o download funcionar, e NÃO DEVE deixar evento pendente para os Workers
 - **FR-005**: Cada usuário virtual DEVE usar um token próprio, com `sub` próprio e os escopos do cenário, e DEVE ficar sempre na mesma instância da API, com metade dos usuários em cada uma
 - **FR-006**: No cenário de envio, cada pedido DEVE ser um documento novo, com chave de acesso única e data de emissão num dia que não existe na massa inicial, e o ritmo de cada usuário DEVE ficar abaixo do limite de envios por cliente configurado, sem mudar esse limite (ADR 17)
 - **FR-007**: As consultas da carga DEVEM usar documentos da massa inicial: a listagem com filtros que a arquitetura indexa, o detalhe e o download com identificadores existentes, o resumo com dias que têm documentos
 - **FR-008**: A carga DEVE rodar num ambiente próprio, com banco e prefixo de filas próprios, sem tocar no banco nem nas filas de desenvolvimento, e DEVE recriar esse ambiente a cada execução
 - **FR-009**: As chaves de cifra, a chave de busca e os tokens da carga DEVEM ser gerados para a execução e NÃO DEVEM ir para o repositório, para os logs nem para a evidência
-- **FR-010**: A execução DEVE gravar na pasta de evidências da feature a saída real da carga (p95, taxa de erro e resultado de cada cenário, e o resultado da verificação de integridade) e a descrição da máquina (processador, memória, sistema e versões das ferramentas), sem nome de usuário nem dado pessoal
+- **FR-010**: A execução DEVE gravar na pasta de evidências da feature a saída real da carga (p95, taxa de erro e resultado de cada cenário, e o resultado da verificação de integridade) e a descrição da máquina (processador, memória, sistema e versões das ferramentas), sem nome de usuário, nome da máquina, token, chave nem dado pessoal
 
 **Integridade**
 
@@ -168,7 +168,7 @@ Requisitos funcionais.
 
 **Contrato**
 
-- **FR-014**: Um envio cujo tipo de conteúdo não é `multipart/form-data`, inclusive `application/x-www-form-urlencoded`, `multipart/mixed` e o envio sem tipo, DEVE responder 415 com o código `envio.nao_multipart`, sem gravar nada, na posição da ordem de verificações da 002 (origem: 002/FR-018; revisão externa, intervenção 24)
+- **FR-014**: Um envio cujo tipo de conteúdo não é `multipart/form-data`, inclusive `application/x-www-form-urlencoded`, `multipart/mixed` e o envio sem tipo, DEVE responder 415 com o código `envio.nao_multipart`, sem ler o corpo nem gravar nada, na posição da ordem de verificações da 002 (origem: 002/FR-018; revisão externa, intervenção 24)
 - **FR-015**: O documento OpenAPI DEVE declarar no `POST /api/documents` o corpo `multipart/form-data` com o campo obrigatório `file` em binário, as respostas 201 (com `Location`), 200, 400, 401, 403, 409, 413, 415, 422 e 429 (com `Retry-After`), o corpo de sucesso e o corpo de erro, para que a tela de navegação da API envie um arquivo (revisão externa, intervenção 24)
 - **FR-016**: A listagem (`GET /api/documents`) e o resumo (`GET /api/summaries`) DEVEM responder 400 em ProblemDetails, com o código `consulta.parametro_desconhecido`, quando o pedido traz um parâmetro de consulta fora do contrato, e a resposta NÃO DEVE repetir o nome nem o valor do parâmetro; os nomes do contrato continuam aceitos sem diferença de caixa (revisão externa, intervenção 24)
 - **FR-017**: Os contratos HTTP da 002, da 003 e da 004 DEVEM registrar as mudanças de FR-014 a FR-016, com a referência a esta feature
@@ -210,7 +210,7 @@ Resultados mensuráveis.
 - **SC-004**: Cada um dos seis ajustes da revisão externa tem um teste automatizado ou uma verificação declarada que falhava antes da correção e passa depois.
 - **SC-005**: A matriz cobre 100% dos requisitos das features 001 a 005, cada um com pelo menos uma prova.
 - **SC-006**: A auditoria registra zero vulnerabilidade conhecida e 100% das licenças na lista aprovada.
-- **SC-007**: Nenhum token, chave, senha que não seja a padrão dos contêineres locais, nome de usuário ou dado pessoal aparece na evidência da carga ou da auditoria.
+- **SC-007**: Nenhum token, chave, senha que não seja a padrão dos contêineres locais, nome de usuário, nome da máquina ou dado pessoal aparece na evidência da carga ou da auditoria.
 
 ## Assumptions
 
@@ -224,5 +224,7 @@ Premissas.
 - Os documentos que a carga envia vão para um dia próprio, ausente da massa inicial, para a verificação de integridade comparar o resumo desse dia com os envios aceitos sem contar a massa.
 - A massa inicial não passa pelo Worker: ela não deixa evento pendente, então o resumo dos dias dela não importa para a integridade.
 - O código `consulta.parametro_desconhecido` é novo. O 400 com parâmetro desconhecido muda o comportamento de quem hoje manda um nome errado e recebe 200; a revisão externa tratou isso como defeito, e o contrato registra a mudança.
+- As ferramentas fora dos pacotes (o k6, de licença AGPL-3.0, e as imagens do banco e do broker) rodam como processos separados: não são ligadas ao código nem distribuídas com ele, e a lista de licenças aprovadas do ADR 21 continua valendo só para pacotes.
+- A chave e os tokens da carga ficam em variáveis de ambiente dos processos da execução, visíveis para quem tem acesso à máquina; o escopo é a máquina de desenvolvimento, com contêineres e portas só locais.
 - As licenças dos pacotes já são conferidas por teste desde a 001 (ADR 21). A auditoria desta feature confirma o estado na entrega e acrescenta as imagens e ferramentas fora dos pacotes.
 - Fora do escopo: limite de envios compartilhado entre instâncias, alertas de operação, detecção de troca da chave de busca na subida, carga contra ambiente que não seja o local.
