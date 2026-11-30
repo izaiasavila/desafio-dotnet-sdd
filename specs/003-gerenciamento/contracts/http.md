@@ -59,7 +59,8 @@ Escopo: `documents:read`. 200 com o mesmo objeto de um item da lista, mais `upda
 
 | Situação | Status | `code` |
 |---|---|---|
-| documento não existe, ou o `id` não é um identificador válido | 404 | `documento.nao_encontrado` |
+| documento não existe | 404 | `documento.nao_encontrado` |
+| o `id` não é um identificador válido | 404, do roteador, em ProblemDetails e sem `code` | |
 | documento excluído | 410 | `documento.excluido` |
 
 ## `GET /api/documents/{id}/xml`

@@ -335,3 +335,9 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 - Não altere um teste existente para fazer a implementação passar; se o teste está errado, mude a spec primeiro
 - Faça commit após cada tarefa ou grupo lógico, em português, com a atribuição de IA
 - O merge do PR é da pessoa
+
+---
+
+## Phase 11: Convergence
+
+- [X] T069 Corrigir `specs/003-gerenciamento/contracts/http.md` para dizer que um `id` que não é um identificador válido responde 404 do roteador, em ProblemDetails e sem `code`, e que só o documento que não existe leva `documento.nao_encontrado`, porque o contrato promete o `code` nos dois casos e o código só o entrega em um per FR-008 (partial)
