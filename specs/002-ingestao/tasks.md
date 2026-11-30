@@ -236,11 +236,11 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 
 **Objetivo**: provar com a saída real dos comandos que a feature está pronta para o PR. Se o /speckit-converge acrescentar uma fase de Convergence, rode estas tarefas de novo depois dela.
 
-- [ ] T067 Rodar `dotnet build` e confirmar zero avisos e zero erros
-- [ ] T068 Rodar `dotnet test` e confirmar que todos os testes passam
-- [ ] T069 Rodar `dotnet run tools/rastreabilidade.cs -- --executar-verificacoes` e confirmar que todo FR das specs tem evidência (constitution, princípio II)
-- [ ] T070 Rodar `dotnet format --verify-no-changes` e confirmar que não há mudança
-- [ ] T071 Rodar `dotnet list package --vulnerable --include-transitive` e confirmar que não há pacote vulnerável
+- [X] T067 Rodar `dotnet build` e confirmar zero avisos e zero erros
+- [X] T068 Rodar `dotnet test` e confirmar que todos os testes passam
+- [X] T069 Rodar `dotnet run tools/rastreabilidade.cs -- --executar-verificacoes` e confirmar que todo FR das specs tem evidência (constitution, princípio II)
+- [X] T070 Rodar `dotnet format --verify-no-changes` e confirmar que não há mudança
+- [X] T071 Rodar `dotnet list package --vulnerable --include-transitive` e confirmar que não há pacote vulnerável
 - [ ] T072 Abrir o PR da feature em rascunho, colar na descrição as saídas reais de T067 a T071 e a lista de testes existentes alterados, marcar o PR como pronto para revisão e avisar a pessoa, que faz o merge (gate 3)
 
 ---
@@ -320,5 +320,5 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 
 ## Phase 11: Convergence
 
-- [ ] T073 Acrescentar ao FR-018 de `specs/002-ingestao/spec.md` o 400 de corpo multipart quebrado (`envio.multipart_invalido`), que o código, o contrato `contracts/http.md` e o teste `Multipart_quebrado_responde_400_e_nao_500` já tratam, mas a spec não cita per FR-018 (partial)
-- [ ] T074 Remover o valor `Reviewed` de `DocumentStatus` em `src/FiscalDocuments.Domain/Documents/DocumentStatus.cs`, que nenhum requisito, plano ou tarefa da 002 usa (o modelo de dados só grava `Received`), per data-model `Documento.status` (unrequested)
+- [X] T073 Acrescentar ao FR-018 de `specs/002-ingestao/spec.md` o 400 de corpo multipart quebrado (`envio.multipart_invalido`), que o código, o contrato `contracts/http.md` e o teste `Multipart_quebrado_responde_400_e_nao_500` já tratam, mas a spec não cita per FR-018 (partial)
+- [X] T074 Remover o valor `Reviewed` de `DocumentStatus` em `src/FiscalDocuments.Domain/Documents/DocumentStatus.cs`, que nenhum requisito, plano ou tarefa da 002 usa (o modelo de dados só grava `Received`), per data-model `Documento.status` (unrequested)
