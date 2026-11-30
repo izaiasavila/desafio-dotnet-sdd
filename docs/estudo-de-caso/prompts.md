@@ -65,3 +65,13 @@ Seguido do texto da segunda revisão do Codex, colado, e de:
 > outra coisa tem arquivos .md que estmaos referenciado que nao existe, era bom analise isso
 
 Resultado: intervenção 7.
+
+### P8, 2026-11-30
+
+> analise isso
+
+Seguido do texto da terceira revisão do Codex, colado, e de:
+
+> e faca hj o merge logo, tem auytorizacao
+
+Resultado: intervenção 8.

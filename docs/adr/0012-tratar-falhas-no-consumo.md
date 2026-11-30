@@ -20,7 +20,7 @@ Esperas em filas do RabbitMQ, sem consumidor, com TTL e dead-letter de volta par
 
 Numa falha, o Worker publica a cópia na próxima fila de espera, ou na fila de erro, com os headers originais e o contador de tentativas. A publicação é `mandatory`. O Worker só confirma a mensagem original depois da confirmação do broker e sem retorno por falta de rota: o broker confirma também uma mensagem que não chegou a nenhuma fila. Sem essas duas condições, a original volta para a fila.
 
-Mensagem fora do contrato (JSON inválido, campo faltando, tipo desconhecido) vai direto para a fila de erro, sem esperas, porque tentar de novo não muda o resultado. Ela vai sem o corpo: só com o `message-id`, o `type`, o motivo da rejeição e o momento. O corpo de uma mensagem fora do contrato pode trazer qualquer coisa, e a constitution proíbe dado pessoal em fila. Uma mensagem dessas não é reprocessável, então o corpo não faz falta.
+Mensagem fora do contrato (JSON inválido, campo faltando, tipo desconhecido) vai direto para a fila de erro, sem esperas, porque tentar de novo não muda o resultado. Ela vai sem o corpo: só com o `message-id`, o `type`, o motivo da rejeição e o momento. O corpo de uma mensagem fora do contrato pode trazer qualquer coisa, e a constitution proíbe dado pessoal em fila. Uma mensagem dessas não é reprocessável, então o corpo não faz falta. Como o `message-id` e o `type` também vêm de fora, o Worker só os copia se estiverem no formato esperado; senão, grava os seus. O reprocessamento move de volta só os eventos válidos que esgotaram as tentativas, e as mensagens rejeitadas por contrato ficam onde estão.
 
 Só o consumo tenta de novo. O acesso ao banco não repete por conta própria, para as tentativas não se multiplicarem.
 

@@ -70,7 +70,7 @@ O evento sai para o RabbitMQ e vira resumo diário, com falhas tratadas.
 - processo Worker (arquitetura: Visão geral, Camadas)
 - publicação e limpeza do outbox (arquitetura: Evento; ADR 9)
 - consumo idempotente e resumo diário (ADR 11)
-- retries, DLQ e reconexão (ADR 12)
+- retries, DLQ e reconexão (ADR 12). Mensagem inválida chega à fila de erro só com metadados validados ou gerados pelo Worker, e o reprocessamento move só os eventos válidos que esgotaram as tentativas
 - consulta do resumo (arquitetura: Contrato público)
 - health checks do Worker (ADR 20)
 
@@ -85,7 +85,7 @@ O evento sai para o RabbitMQ e vira resumo diário, com falhas tratadas.
 
 - README com as quatro seções pedidas (E2 a E5) e instruções sem Docker obrigatório (E1)
 - script de métricas que soma, por branch, tokens, tempo do agente e tempo de espera humana a partir das transcrições do Claude Code, e completa `docs/estudo-de-caso/metricas.md` de todas as features
-- estudo de caso com as métricas e os dados brutos
+- estudo de caso com as métricas e os números usados no cálculo, por branch. As transcrições do Claude Code ficam locais, como entrada do script, e não são publicadas, porque podem conter conteúdo de trabalho
 - teste em clone limpo, com e sem Docker
 
 ## Requisito → feature

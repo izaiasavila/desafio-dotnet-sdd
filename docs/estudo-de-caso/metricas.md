@@ -4,7 +4,7 @@ Registro do estudo de caso. Cada feature acrescenta a sua linha no PR dela. As c
 
 | Feature | Commits | PRs | Testes novos | Tarefas do converge | Falhas pegas na validação | ADRs novos ou alterados | Intervenções | Tokens | Tempo do agente | Espera humana |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 000 | 9 | 1 | 0 | não se aplica | não se aplica | 21 criados | 7 (1 a 7 em `intervencoes.md`) | a medir | a medir | a medir |
+| 000 | 10 | 1 | 0 | não se aplica | não se aplica | 21 criados | 8 (1 a 8 em `intervencoes.md`; o merge foi delegado ao agente) | a medir | a medir | a medir |
 
 Definições:
 
