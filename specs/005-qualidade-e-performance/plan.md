@@ -115,8 +115,14 @@ tests/
 ├── FiscalDocuments.IntegrationTests/
 │   ├── Documents/UploadMediaTypeTests.cs, UploadOpenApiTests.cs, SearchKeyRestartTests.cs
 │   ├── Documents/UnknownQueryParameterTests.cs, Summaries/UnknownQueryParameterTests.cs
-│   └── Load/MassGeneratorTests.cs, LoadSeedTests.cs
-└── FiscalDocuments.ArchitectureTests/LoadSeedRulesTests.cs
+│   └── Load/LoadSeedTests.cs
+├── FiscalDocuments.UnitTests/
+│   ├── Load/MassGeneratorTests.cs
+│   └── Tools/TraceabilityMatrixTests.cs
+└── FiscalDocuments.ArchitectureTests/LoadSeedRulesTests.cs, ExternalToolsListedTests.cs
+
+# Os projetos de teste compilam MassGenerator.cs (e MassSeeder.cs, os de integração) do LoadSeed por Compile Include, como já
+# fazem com tests/Shared/XmlSamples.cs: referenciar o projeto duplicaria NfeSample, CteSample e NfseSample.
 
 tools/rastreabilidade.cs                  # --matriz e a conferência da matriz versionada
 docs/matriz-requisitos.md                 # gerado

@@ -1,0 +1,30 @@
+# Validação final da 005 (T056 a T060)    Data: 2026-11-30
+
+## T056 dotnet build
+    0 Aviso(s)
+    0 Erro(s)
+
+## T057 dotnet test (integração três vezes)
+Aprovado!  – Com falha:     0, Aprovado:    28, Ignorado:     0, Total:    28, Duração: 220 ms - FiscalDocuments.ArchitectureTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   408, Ignorado:     0, Total:   408, Duração: 3 s - FiscalDocuments.UnitTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   257, Ignorado:     0, Total:   257, Duração: 1 m 50 s - FiscalDocuments.IntegrationTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   257, Ignorado:     0, Total:   257, Duração: 1 m 50 s - FiscalDocuments.IntegrationTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   257, Ignorado:     0, Total:   257, Duração: 1 m 51 s - FiscalDocuments.IntegrationTests.dll (net10.0)
+
+## T058 matriz regenerada e rastreabilidade
+134 requisitos, 134 com evidência
+134 requisitos, 134 com evidência
+
+## T059 dotnet format --verify-no-changes
+saída: 0
+
+## T060 dotnet list package --vulnerable --include-transitive
+O projeto fornecido `FiscalDocuments.Api` não tem nenhum pacote vulnerável, considerando as fontes atuais.
+O projeto fornecido `FiscalDocuments.Application` não tem nenhum pacote vulnerável, considerando as fontes atuais.
+O projeto fornecido `FiscalDocuments.Domain` não tem nenhum pacote vulnerável, considerando as fontes atuais.
+O projeto fornecido `FiscalDocuments.Infrastructure` não tem nenhum pacote vulnerável, considerando as fontes atuais.
+O projeto fornecido `FiscalDocuments.Worker` não tem nenhum pacote vulnerável, considerando as fontes atuais.
+O projeto fornecido `FiscalDocuments.ArchitectureTests` não tem nenhum pacote vulnerável, considerando as fontes atuais.
+O projeto fornecido `FiscalDocuments.IntegrationTests` não tem nenhum pacote vulnerável, considerando as fontes atuais.
+O projeto fornecido `FiscalDocuments.LoadSeed` não tem nenhum pacote vulnerável, considerando as fontes atuais.
+O projeto fornecido `FiscalDocuments.UnitTests` não tem nenhum pacote vulnerável, considerando as fontes atuais.

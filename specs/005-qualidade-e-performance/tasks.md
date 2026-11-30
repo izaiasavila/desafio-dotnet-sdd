@@ -190,12 +190,12 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 
 **Objetivo**: provar com a saída real dos comandos que a feature está pronta para o PR. Se o /speckit-converge acrescentar uma fase de Convergence, rode estas tarefas de novo depois dela.
 
-- [ ] T056 Rodar `dotnet build` e confirmar zero avisos e zero erros
-- [ ] T057 Rodar `dotnet test` e confirmar que todos os testes passam, três vezes seguidas na integração
-- [ ] T058 Regenerar `docs/matriz-requisitos.md` com `--matriz` e rodar `dotnet run tools/rastreabilidade.cs -- --executar-verificacoes` e confirmar que todo FR das specs tem evidência e a matriz bate (constitution, princípio II)
-- [ ] T059 Rodar `dotnet format --verify-no-changes` e confirmar que não há mudança
-- [ ] T060 Rodar `dotnet list package --vulnerable --include-transitive` e confirmar que não há pacote vulnerável
-- [ ] T061 Guardar as saídas de T056 a T060 em `evidencias/validacao.txt`
+- [X] T056 Rodar `dotnet build` e confirmar zero avisos e zero erros
+- [X] T057 Rodar `dotnet test` e confirmar que todos os testes passam, três vezes seguidas na integração
+- [X] T058 Regenerar `docs/matriz-requisitos.md` com `--matriz` e rodar `dotnet run tools/rastreabilidade.cs -- --executar-verificacoes` e confirmar que todo FR das specs tem evidência e a matriz bate (constitution, princípio II)
+- [X] T059 Rodar `dotnet format --verify-no-changes` e confirmar que não há mudança
+- [X] T060 Rodar `dotnet list package --vulnerable --include-transitive` e confirmar que não há pacote vulnerável
+- [X] T061 Guardar as saídas de T056 a T060 em `evidencias/validacao.txt`
 - [ ] T062 Abrir o PR da feature em rascunho, colar na descrição as saídas reais de T056 a T060, a evidência da carga (`carga.txt`) e a lista de testes existentes alterados (nenhum esperado), marcar o PR como pronto para revisão e avisar a pessoa, que faz o merge (gate 3)
 
 ---
@@ -244,5 +244,5 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 
 ## Phase 10: Convergence
 
-- [ ] T063 Acrescentar em `tests/FiscalDocuments.IntegrationTests/Documents/UploadMediaTypeTests.cs` um teste de um corpo `application/x-www-form-urlencoded` de 2 MiB que responde 415 `envio.nao_multipart` (e não 413), provando que o tipo é conferido antes da leitura do corpo e do limite de tamanho, com `[Property("Requisito", "005/FR-014")]`, per FR-014 (partial)
-- [ ] T064 Atualizar em `specs/005-qualidade-e-performance/plan.md` a seção Project Structure para os arquivos de teste onde ficaram (`tests/FiscalDocuments.UnitTests/Load/MassGeneratorTests.cs`, `tests/FiscalDocuments.UnitTests/Tools/TraceabilityMatrixTests.cs`, `tests/FiscalDocuments.ArchitectureTests/ExternalToolsListedTests.cs`) e para o fato de os testes compilarem `MassGenerator.cs` e `MassSeeder.cs` por `Compile Include`, per plan: Project Structure (partial)
+- [X] T063 Acrescentar em `tests/FiscalDocuments.IntegrationTests/Documents/UploadMediaTypeTests.cs` um teste de um corpo `application/x-www-form-urlencoded` de 2 MiB que responde 415 `envio.nao_multipart` (e não 413), provando que o tipo é conferido antes da leitura do corpo e do limite de tamanho, com `[Property("Requisito", "005/FR-014")]`, per FR-014 (partial)
+- [X] T064 Atualizar em `specs/005-qualidade-e-performance/plan.md` a seção Project Structure para os arquivos de teste onde ficaram (`tests/FiscalDocuments.UnitTests/Load/MassGeneratorTests.cs`, `tests/FiscalDocuments.UnitTests/Tools/TraceabilityMatrixTests.cs`, `tests/FiscalDocuments.ArchitectureTests/ExternalToolsListedTests.cs`) e para o fato de os testes compilarem `MassGenerator.cs` e `MassSeeder.cs` por `Compile Include`, per plan: Project Structure (partial)

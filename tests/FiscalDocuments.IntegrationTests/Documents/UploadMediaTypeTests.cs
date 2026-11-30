@@ -58,6 +58,19 @@ public sealed class UploadMediaTypeTests : DocumentsApiTestBase
 
     [Test]
     [Property("Requisito", "005/FR-014")]
+    public async Task O_tipo_e_conferido_antes_do_limite_de_tamanho_e_da_leitura_do_corpo()
+    {
+        using var big = new StringContent(new string('a', 2 * 1024 * 1024), Encoding.UTF8, "application/x-www-form-urlencoded");
+
+        var response = await SendAsync(big, WriteToken);
+        var json = await JsonAsync(response);
+
+        response.StatusCode.Should().Be(HttpStatusCode.UnsupportedMediaType);
+        json.GetProperty("code").GetString().Should().Be("envio.nao_multipart");
+    }
+
+    [Test]
+    [Property("Requisito", "005/FR-014")]
     public async Task Multipart_form_data_com_parametros_e_em_qualquer_caixa_segue_o_fluxo_normal()
     {
         var content = Multipart(Xml);
