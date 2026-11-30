@@ -149,3 +149,23 @@ Resultado: análise dos hooks, cinco commits da 001 e intervenção 12.
 Argumento passado ao `/speckit-implement`: só as fases 1 e 2, parar no checkpoint, conferir branch e diff antes do commit automático, mensagens em português com o trailer de IA.
 
 Resultado: T001 a T010 concluídas, `dotnet build` com 0 avisos e 0 erros.
+
+### P17, 2026-11-30
+
+> vamos seguir ate o final da implemtnacano usando tudo o /speckit-implement
+
+Argumento passado ao `/speckit-implement`: fases 3 a 9, testes antes do código com o vermelho registrado, parar na T059 (ruleset da `main`), sem merge, push só na T058.
+
+### P18, 2026-11-30
+
+> voce nao pode usar subagentes para desenvovler em paraolo nao ?
+
+> pode seguir até o PR em rascunho
+
+Resultado: a US5 foi implementada por um subagente em worktree isolado.
+
+### P19, 2026-11-30
+
+> e o docker ? apague os dockes antigos do outro
+
+Resultado: intervenção 14.
