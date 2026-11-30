@@ -1,0 +1,22 @@
+# Vermelho da US6 (T056)    Data: 2026-11-30
+# 1) Testes de unidade: não compilam, o EncryptionSettingsValidator não existe.
+tests/FiscalDocuments.UnitTests/Documents/EncryptionSettingsValidatorTests.cs(21,26): error CS0246: O nome do tipo ou do namespace "EncryptionSettingsValidator" não pode ser encontrado (está faltando uma diretiva using ou uma referência de assembly?)
+
+# 2) Testes de integração da US6:
+  Com falha chave de busca ausente [599 ms]
+  Com falha chave de busca não é Base64 [126 ms]
+  Com falha chave de busca com 16 bytes [123 ms]
+  Com falha chave ativa ausente [103 ms]
+  Com falha chave ativa fora da lista [100 ms]
+  Com falha chave de cifra não é Base64 [100 ms]
+  Com falha chave de cifra com 16 bytes [110 ms]
+  Com falha chave de cifra vazia [98 ms]
+  Com falha A_chave_tem_composicao_e_digito_verificador_corretos("nfe.xml") [5 ms]
+  Com falha A_chave_tem_composicao_e_digito_verificador_corretos("cte.xml") [2 ms]
+  Com falha A_chave_tem_composicao_e_digito_verificador_corretos("nfse.xml") [2 ms]
+  Com falha A_nfse_tem_dhproc_em_dia_diferente_do_dhemi_da_dps [2 ms]
+  Com falha Cada_exemplo_e_aceito_com_201_e_o_reenvio_responde_200("nfe.xml") [3 ms]
+  Com falha Cada_exemplo_e_aceito_com_201_e_o_reenvio_responde_200("cte.xml") [2 ms]
+  Com falha Cada_exemplo_e_aceito_com_201_e_o_reenvio_responde_200("nfse.xml") [2 ms]
+  Com falha Todo_cpf_e_cnpj_tem_digito_valido_e_ha_pessoa_fisica_em_ao_menos_um [5 ms]
+Com falha! – Com falha:    16, Aprovado:     1, Ignorado:     0, Total:    17, Duração: 1 s - FiscalDocuments.IntegrationTests.dll (net10.0)

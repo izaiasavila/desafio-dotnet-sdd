@@ -202,19 +202,19 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 
 ### Testes da User Story 6 (obrigatórios, antes do código)
 
-- [ ] T052 [P] [US6] Teste de unidade do validador das chaves em `tests/FiscalDocuments.UnitTests/Documents/EncryptionSettingsValidatorTests.cs`: lista vazia, chave que não é Base64, chave com tamanho diferente de 32 bytes, chave ativa ausente ou fora da lista, chave de busca ausente ou de tamanho errado, e a mensagem cita a chave e nunca o valor; cobre FR-027, FR-028
-- [ ] T053 [P] [US6] Teste de integração da subida em `tests/FiscalDocuments.IntegrationTests/Documents/EncryptionStartupTests.cs`: para cada chave ausente ou inválida a criação do host falha em até 10 segundos nomeando a chave e sem o valor; cobre FR-027, SC-008
-- [ ] T054 [P] [US6] Teste de integração da migration em `tests/FiscalDocuments.IntegrationTests/Documents/IngestionMigrationTests.cs`: banco vazio ganha as três tabelas e o índice único, o histórico lista `Ingestao` uma vez, e uma segunda subida não altera nada; cobre FR-029
-- [ ] T055 [P] [US6] Teste dos exemplos em `tests/FiscalDocuments.IntegrationTests/Documents/ExampleFilesTests.cs`: `docs/exemplos/nfe.xml`, `cte.xml` e `nfse.xml` são aceitos com 201, a chave de cada um tem composição e dígito verificador corretos, todo CPF e CNPJ tem dígito válido, há pessoa física em ao menos um, e a NFS-e tem `dhProc` em dia diferente do `dhEmi` da DPS, e o reenvio de cada exemplo responde 200; cobre FR-030, SC-001
-- [ ] T056 [US6] Rodar os testes T052 a T055 e confirmar que falham, guardando a saída da falha em `specs/002-ingestao/evidencias/us6-vermelho.txt` (princípio II)
+- [X] T052 [P] [US6] Teste de unidade do validador das chaves em `tests/FiscalDocuments.UnitTests/Documents/EncryptionSettingsValidatorTests.cs`: lista vazia, chave que não é Base64, chave com tamanho diferente de 32 bytes, chave ativa ausente ou fora da lista, chave de busca ausente ou de tamanho errado, e a mensagem cita a chave e nunca o valor; cobre FR-027, FR-028
+- [X] T053 [P] [US6] Teste de integração da subida em `tests/FiscalDocuments.IntegrationTests/Documents/EncryptionStartupTests.cs`: para cada chave ausente ou inválida a criação do host falha em até 10 segundos nomeando a chave e sem o valor; cobre FR-027, SC-008
+- [X] T054 [P] [US6] Teste de integração da migration em `tests/FiscalDocuments.IntegrationTests/Documents/IngestionMigrationTests.cs`: banco vazio ganha as três tabelas e o índice único, o histórico lista `Ingestao` uma vez, e uma segunda subida não altera nada; cobre FR-029
+- [X] T055 [P] [US6] Teste dos exemplos em `tests/FiscalDocuments.IntegrationTests/Documents/ExampleFilesTests.cs`: `docs/exemplos/nfe.xml`, `cte.xml` e `nfse.xml` são aceitos com 201, a chave de cada um tem composição e dígito verificador corretos, todo CPF e CNPJ tem dígito válido, há pessoa física em ao menos um, e a NFS-e tem `dhProc` em dia diferente do `dhEmi` da DPS, e o reenvio de cada exemplo responde 200; cobre FR-030, SC-001
+- [X] T056 [US6] Rodar os testes T052 a T055 e confirmar que falham, guardando a saída da falha em `specs/002-ingestao/evidencias/us6-vermelho.txt` (princípio II)
 
 ### Implementação da User Story 6
 
-- [ ] T057 [P] [US6] Criar o validador das chaves em `src/FiscalDocuments.Api/Configuration/EncryptionSettingsValidator.cs` e ligá-lo a `ValidateFiscalConfiguration` em `src/FiscalDocuments.Api/Configuration/ConfigurationExtensions.cs`, com a mensagem `Configuração inválida: <chave>: <regra>` de `contracts/configuracao.md`
-- [ ] T058 [P] [US6] Criar `docs/exemplos/nfe.xml`, `docs/exemplos/cte.xml` e `docs/exemplos/nfse.xml`, fictícios, com as chaves e os dígitos calculados por `tests/Shared/XmlSamples.cs`, ao menos uma pessoa física e a NFS-e com `dhProc` em outro dia que o `dhEmi` da DPS
-- [ ] T059 [P] [US6] Acrescentar ao `README.md` os comandos do `user-secrets` para as três chaves, o aviso de backup das chaves, o envio dos exemplos e o passo da migration, conforme `contracts/configuracao.md`
-- [ ] T060 [US6] Criar `specs/002-ingestao/verificacoes.txt` com a linha do FR-028 (varredura do repositório por segredo, ignorando as credenciais dos contêineres locais) e a do FR-031 (os ADRs 6 e 17 constam como Aceito)
-- [ ] T061 [US6] Rodar os testes T052 a T055 e confirmar que passam sem alterar nenhum deles
+- [X] T057 [P] [US6] Criar o validador das chaves em `src/FiscalDocuments.Api/Configuration/EncryptionSettingsValidator.cs` e ligá-lo a `ValidateFiscalConfiguration` em `src/FiscalDocuments.Api/Configuration/ConfigurationExtensions.cs`, com a mensagem `Configuração inválida: <chave>: <regra>` de `contracts/configuracao.md`
+- [X] T058 [P] [US6] Criar `docs/exemplos/nfe.xml`, `docs/exemplos/cte.xml` e `docs/exemplos/nfse.xml`, fictícios, com as chaves e os dígitos calculados por `tests/Shared/XmlSamples.cs`, ao menos uma pessoa física e a NFS-e com `dhProc` em outro dia que o `dhEmi` da DPS
+- [X] T059 [P] [US6] Acrescentar ao `README.md` os comandos do `user-secrets` para as três chaves, o aviso de backup das chaves, o envio dos exemplos e o passo da migration, conforme `contracts/configuracao.md`
+- [X] T060 [US6] Criar `specs/002-ingestao/verificacoes.txt` com a linha do FR-028 (varredura do repositório por segredo, ignorando as credenciais dos contêineres locais) e a do FR-031 (os ADRs 6 e 17 constam como Aceito)
+- [X] T061 [US6] Rodar os testes T052 a T055 e confirmar que passam sem alterar nenhum deles
 
 **Checkpoint**: todas as user stories funcionam de forma independente
 

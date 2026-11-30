@@ -1,3 +1,4 @@
+using FiscalDocuments.Infrastructure.Security;
 using Microsoft.Extensions.Options;
 
 namespace FiscalDocuments.Api.Configuration;
@@ -15,6 +16,8 @@ public static class ConfigurationExtensions
         services.AddOptions<BearerSettings>().BindConfiguration(BearerSettings.Section);
         services.AddSingleton<IValidateOptions<BearerSettings>, BearerSettingsValidator>();
 
+        services.AddSingleton<IValidateOptions<EncryptionSettings>, EncryptionSettingsValidator>();
+
         return services;
     }
 
@@ -27,5 +30,6 @@ public static class ConfigurationExtensions
         _ = services.GetRequiredService<IOptions<DatabaseSettings>>().Value;
         _ = services.GetRequiredService<IOptions<BearerSettings>>().Value;
         _ = services.GetRequiredService<IOptions<RateLimitSettings>>().Value;
+        _ = services.GetRequiredService<IOptions<EncryptionSettings>>().Value;
     }
 }
