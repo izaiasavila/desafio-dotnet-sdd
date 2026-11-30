@@ -1,0 +1,50 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: ci
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v7.0.1
+
+      - name: Instalar o SDK do global.json
+        uses: actions/setup-dotnet@v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Restaurar
+        run: dotnet restore
+
+      - name: Compilar (falha em aviso)
+        run: dotnet build --no-restore -c Release
+
+      - name: Testar
+        run: dotnet test --no-build -c Release
+
+      - name: Verificar a formatação
+        run: dotnet format --verify-no-changes --no-restore
+
+      - name: Auditar vulnerabilidades
+        shell: bash
+        run: |
+          set -euo pipefail
+          dotnet list package --vulnerable --include-transitive --format json > vulnerabilidades.json
+          achados=$(jq '[.. | objects | select(has("vulnerabilities"))] | length' vulnerabilidades.json)
+          if [ "$achados" -ne 0 ]; then
+            echo "Pacotes com vulnerabilidade conhecida: $achados"
+            jq -r '.. | objects | select(has("vulnerabilities")) | "\(.id) \(.resolvedVersion)"' vulnerabilidades.json
+            exit 1
+          fi
+          echo "Nenhuma vulnerabilidade conhecida."
+
+      - name: Verificar a rastreabilidade
+        run: dotnet run tools/rastreabilidade.cs -- --executar-verificacoes

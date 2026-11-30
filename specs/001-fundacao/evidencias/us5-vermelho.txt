@@ -1,0 +1,24 @@
+# US5 vermelho: testes T050 e T051 escritos antes de tools/rastreabilidade.cs, docs/dependencias.md e do CI
+# Comandos:
+#   dotnet test tests/FiscalDocuments.UnitTests --no-build --filter "FullyQualifiedName~TraceabilityScriptTests"
+#   dotnet test tests/FiscalDocuments.ArchitectureTests --no-build
+# Data: 2026-11-30
+
+## TraceabilityScriptTests (T050): Com falha: 8, Aprovado: 0, Total: 8
+Todos os casos falham com a mesma causa, o script não existe:
+  Com falha Requisito_com_teste_passa
+  Com falha Requisito_sem_evidencia_falha_com_o_identificador_completo
+  Com falha Evidencia_de_requisito_inexistente_falha
+  Com falha Identificador_sem_numero_de_feature_falha
+  Com falha Marcador_no_script_de_carga_vale_como_evidencia
+  Com falha Verificacao_declarada_vale_como_evidencia_sem_ser_executada
+  Com falha Verificacao_declarada_que_falha_quebra_ao_executar
+  Com falha Verificacao_declarada_que_passa_nao_quebra_ao_executar
+  Mensagem: Expected result.ExitCode to be 0 because Não foi possível localizar um projeto para executar. [...] but found 1
+
+## DependencyPolicyTests (T051): Com falha: 3, Aprovado: 4, Total: 7
+  Com falha Todo_pacote_restaurado_tem_licenca_aprovada
+  Com falha Todo_pacote_da_solucao_aparece_em_dependencias_md
+  Com falha Dependencias_md_lista_as_ferramentas_externas_e_a_licenca_do_NetArchTest
+  Mensagem: Expected File.Exists(path) to be True because docs/dependencias.md precisa existir, but found False.
+Os 4 que já passam são a versão exata em Directory.Packages.props, o global.json fixo e os dois controles negativos (licença não aprovada e versão flutuante), que dependem só de arquivos que já existem.
