@@ -30,7 +30,11 @@ export ConnectionStrings__FiscalDocuments="Host=localhost;Database=fiscal_docume
 export ConnectionStrings__RabbitMq="amqp://<usuario>:<senha>@localhost:5672/"   # só o Worker usa
 ```
 
-O usuário do PostgreSQL precisa poder criar bancos: a API cria o banco `fiscal_documents` na primeira subida.
+Crie o banco antes de subir a API: a API não o cria e cai na subida se ele não existir (o Docker Compose já cria o `fiscal_documents`).
+
+```bash
+createdb -h localhost -U <usuario> fiscal_documents
+```
 
 ### 2. Configurar o token e as chaves
 

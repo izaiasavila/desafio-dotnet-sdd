@@ -48,6 +48,7 @@ tests/
   FiscalDocuments.UnitTests/
   FiscalDocuments.IntegrationTests/
   FiscalDocuments.ArchitectureTests/
+  FiscalDocuments.LoadSeed/          (massa inicial da carga, nasce na 005)
   load/                              (k6, nasce na 005)
 FiscalDocuments.slnx
 global.json                          (SDK fixado)
@@ -282,7 +283,7 @@ Medidos na 005: API em Release, PostgreSQL e RabbitMQ no Docker na mesma máquin
 
 O k6 falha se um p95 passar do limite ou se a taxa de erro passar de 1%.
 
-Prova de integridade: com 2 APIs e 2 Workers, os documentos enviados pela API durante a carga entram todos no resumo, cada um uma vez. A 005 define como carregar a massa inicial e como o k6 alcança as duas APIs.
+Prova de integridade: com 2 APIs e 2 Workers, os documentos enviados pela API durante a carga entram todos no resumo, cada um uma vez. A massa inicial é carregada pelo caso de uso de envio, e cada usuário virtual do k6 usa sempre a mesma das duas APIs (`specs/005-qualidade-e-performance/plan.md` e `contracts/carga.md`).
 
 ## Testes
 
@@ -291,6 +292,7 @@ Prova de integridade: com 2 APIs e 2 Workers, os documentos enviados pela API du
 | `FiscalDocuments.UnitTests` | domínio, casos de uso, leitura de XML, cifra, HMAC, mascaramento |
 | `FiscalDocuments.IntegrationTests` | API e Worker reais com PostgreSQL e RabbitMQ por Testcontainers, ou locais por variável de ambiente sem Docker |
 | `FiscalDocuments.ArchitectureTests` | regras da seção Camadas |
+| `FiscalDocuments.LoadSeed` | semeia a massa inicial da carga pelo caso de uso de envio; só Application e Infrastructure |
 | `tests/load` | k6 |
 
 A regra de rastreabilidade está na constitution, princípio II. O identificador de um requisito é `NNN/FR-xxx`, com o número da feature.

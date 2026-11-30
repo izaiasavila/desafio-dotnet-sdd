@@ -40,8 +40,8 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 
 **Objetivo**: o projeto de apoio da massa e a estrutura da carga
 
-- [ ] T001 Criar o projeto `tests/FiscalDocuments.LoadSeed/FiscalDocuments.LoadSeed.csproj` (executável, referências só a Application e Infrastructure, `Compile Include="..\Shared\XmlSamples.cs"` como nos outros projetos de teste) com um `Program.cs` mínimo, e acrescentá-lo a `FiscalDocuments.slnx` (sem pacote novo)
-- [ ] T002 [P] Criar a estrutura `tests/load/` com `lib/`, e acrescentar ao `docs/arquitetura.md` (Camadas e Testes) o `tests/FiscalDocuments.LoadSeed` e a nota de que o plano da 005 define a massa e o alcance das duas APIs, em vez de "A 005 define"
+- [X] T001 Criar o projeto `tests/FiscalDocuments.LoadSeed/FiscalDocuments.LoadSeed.csproj` (executável, referências só a Application e Infrastructure, `Compile Include="..\Shared\XmlSamples.cs"` como nos outros projetos de teste) com um `Program.cs` mínimo, e acrescentá-lo a `FiscalDocuments.slnx` (sem pacote novo)
+- [X] T002 [P] Criar a estrutura `tests/load/` com `lib/`, e acrescentar ao `docs/arquitetura.md` (Camadas e Testes) o `tests/FiscalDocuments.LoadSeed` e a nota de que o plano da 005 define a massa e o alcance das duas APIs, em vez de "A 005 define"
 
 ---
 
@@ -51,8 +51,8 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 
 **CRÍTICO**: nenhuma user story da carga (US1 e US2) começa antes do fim desta fase
 
-- [ ] T003 Confirmar a hipótese R6: subir uma API em Release com `ASPNETCORE_ENVIRONMENT=Development` e a chave de assinatura só pelas variáveis `Authentication__Schemes__Bearer__SigningKeys__0__Issuer`, `__Value` e `__Length`, montar um JWT HS256 com `k6/crypto` em `tests/load/lib/jwt.js` e conseguir 200 em `GET /api/documents`; registrar em `specs/005-qualidade-e-performance/evidencias/hipoteses.txt` o resultado (se falhar, adotar o plano B de `research.md` R6 e registrar a mudança no plano, sem segredo em arquivo versionado)
-- [ ] T004 Confirmar a hipótese R5: com a API em Release no ambiente `Development`, olhar o log de uma rajada de 200 pedidos e confirmar que nenhum log por pedido fica ligado no nível `Information` para comandos do EF; se ficar, definir o nível por variável de ambiente no comando da carga; registrar em `evidencias/hipoteses.txt`
+- [X] T003 Confirmar a hipótese R6: subir uma API em Release com `ASPNETCORE_ENVIRONMENT=Development` e a chave de assinatura só pelas variáveis `Authentication__Schemes__Bearer__SigningKeys__0__Issuer`, `__Value` e `__Length`, montar um JWT HS256 com `k6/crypto` em `tests/load/lib/jwt.js` e conseguir 200 em `GET /api/documents`; registrar em `specs/005-qualidade-e-performance/evidencias/hipoteses.txt` o resultado (se falhar, adotar o plano B de `research.md` R6 e registrar a mudança no plano, sem segredo em arquivo versionado)
+- [X] T004 Confirmar a hipótese R5: com a API em Release no ambiente `Development`, olhar o log de uma rajada de 200 pedidos e confirmar que nenhum log por pedido fica ligado no nível `Information` para comandos do EF; se ficar, definir o nível por variável de ambiente no comando da carga; registrar em `evidencias/hipoteses.txt`
 
 ---
 
