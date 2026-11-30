@@ -1,0 +1,14 @@
+# Vermelho da US5 (T043)    Data: 2026-11-30
+# 1) Unidade: não compila, o DeleteDocumentHandler não existe.
+tests/FiscalDocuments.UnitTests/Documents/DeleteDocumentHandlerTests.cs(1,45): error CS0234: O nome de tipo ou namespace "DeleteDocument" não existe no namespace "FiscalDocuments.Application.Documents" (você está sem uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Documents/DeleteDocumentHandlerTests.cs(13,13): error CS0246: O nome do tipo ou do namespace "DeleteDocumentHandler" não pode ser encontrado (está faltando uma diretiva using ou uma referência de assembly?)
+
+# 2) Integração da exclusão e da concorrência:
+  Com falha A_exclusao_sem_if_match_nao_desfaz_o_status_gravado_antes [314 ms]
+  Com falha Alteracao_e_exclusao_simultaneas_deixam_o_documento_excluido_e_consistente [14 ms]
+  Com falha Com_versao_antiga_responde_412_e_com_a_versao_atual_exclui [20 ms]
+  Com falha Depois_da_exclusao_nada_aparece_e_o_reenvio_responde_409_e_o_documento_segue_excluido [7 ms]
+  Com falha Excluir_de_novo_responde_204_mesmo_com_versao_antiga_e_nao_muda_a_data [11 ms]
+  Com falha Exclusao_responde_204_grava_a_data_e_mantem_a_linha_o_xml_cifrado_e_o_status [10 ms]
+  Com falha Inexistente_responde_404 [< 1 ms]
+Com falha! – Com falha:     7, Aprovado:     0, Ignorado:     0, Total:     7, Duração: 585 ms - FiscalDocuments.IntegrationTests.dll (net10.0)

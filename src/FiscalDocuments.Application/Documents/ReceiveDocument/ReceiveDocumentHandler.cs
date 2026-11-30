@@ -65,7 +65,12 @@ public sealed class ReceiveDocumentHandler(
     }
 
     private static Result<ReceiveDocumentResult> Decide(ExistingDocument existing, byte[] contentSha256) =>
-        existing.ContentSha256.AsSpan().SequenceEqual(contentSha256)
+        existing.IsDeleted
+            ? Result.Failure<ReceiveDocumentResult>(new Error(
+                ErrorType.Conflict,
+                "documento.excluido",
+                "Já existiu um documento com esta chave e ele foi excluído. O reenvio não o restaura."))
+            : existing.ContentSha256.AsSpan().SequenceEqual(contentSha256)
             ? Result.Success(new ReceiveDocumentResult(existing.Id, existing.Type.ToString(), existing.AccessKeyDisplay, Created: false))
             : Result.Failure<ReceiveDocumentResult>(new Error(
                 ErrorType.Conflict,

@@ -196,19 +196,19 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 > Escreva estes testes PRIMEIRO, rode e confirme que FALHAM antes de implementar.
 > Cada teste leva `[Property("Requisito", "003/FR-###")]` para cada requisito que cobre.
 
-- [ ] T039 [P] [US5] Teste de unidade em `tests/FiscalDocuments.UnitTests/Documents/DeleteDocumentHandlerTests.cs` com portas falsas: inexistente (404), já excluído (204), com e sem versão; cobre FR-015, FR-016
-- [ ] T040 [P] [US5] Teste de unidade em `tests/FiscalDocuments.UnitTests/Documents/ReceiveDeletedDocumentTests.cs` para o `ReceiveDocumentHandler` da 002: a chave de um documento excluído responde 409 `documento.excluido` com o mesmo conteúdo e com outro, sem gravar; cobre FR-018
-- [ ] T041 [P] [US5] Teste de integração da exclusão em `tests/FiscalDocuments.IntegrationTests/Documents/DocumentDeleteTests.cs`: 204, repetida 204, 404, `deleted_at` gravado, linha e conteúdo cifrado ainda no banco, status e `updated_at` iguais, 412 com versão antiga, depois da exclusão a lista não traz e detalhe, XML e alteração respondem 410, e o reenvio do mesmo arquivo e de outro com a mesma chave respondem 409 e o documento segue excluído, conforme `data-model.md` `Documento.deleted_at`; cobre FR-015, FR-016, FR-018, FR-019, SC-006
-- [ ] T042 [P] [US5] Teste de integração de concorrência em `tests/FiscalDocuments.IntegrationTests/Documents/ConcurrentDeleteTests.cs`: alteração e exclusão simultâneas, repetidas 20 vezes, deixam o documento excluído e consistente, e a alteração ou foi aplicada antes ou recebeu 412 ou 410; a exclusão sem `If-Match` não desfaz um status gravado por uma alteração concorrente; cobre FR-017, SC-005
-- [ ] T043 [US5] Rodar os testes T039 a T042 e confirmar que falham, guardando a saída da falha em `specs/003-gerenciamento/evidencias/us5-vermelho.txt` (princípio II)
+- [X] T039 [P] [US5] Teste de unidade em `tests/FiscalDocuments.UnitTests/Documents/DeleteDocumentHandlerTests.cs` com portas falsas: inexistente (404), já excluído (204), com e sem versão; cobre FR-015, FR-016
+- [X] T040 [P] [US5] Teste de unidade em `tests/FiscalDocuments.UnitTests/Documents/ReceiveDeletedDocumentTests.cs` para o `ReceiveDocumentHandler` da 002: a chave de um documento excluído responde 409 `documento.excluido` com o mesmo conteúdo e com outro, sem gravar; cobre FR-018
+- [X] T041 [P] [US5] Teste de integração da exclusão em `tests/FiscalDocuments.IntegrationTests/Documents/DocumentDeleteTests.cs`: 204, repetida 204, 404, `deleted_at` gravado, linha e conteúdo cifrado ainda no banco, status e `updated_at` iguais, 412 com versão antiga, depois da exclusão a lista não traz e detalhe, XML e alteração respondem 410, e o reenvio do mesmo arquivo e de outro com a mesma chave respondem 409 e o documento segue excluído, conforme `data-model.md` `Documento.deleted_at`; cobre FR-015, FR-016, FR-018, FR-019, SC-006
+- [X] T042 [P] [US5] Teste de integração de concorrência em `tests/FiscalDocuments.IntegrationTests/Documents/ConcurrentDeleteTests.cs`: alteração e exclusão simultâneas, repetidas 20 vezes, deixam o documento excluído e consistente, e a alteração ou foi aplicada antes ou recebeu 412 ou 410; a exclusão sem `If-Match` não desfaz um status gravado por uma alteração concorrente; cobre FR-017, SC-005
+- [X] T043 [US5] Rodar os testes T039 a T042 e confirmar que falham, guardando a saída da falha em `specs/003-gerenciamento/evidencias/us5-vermelho.txt` (princípio II)
 
 ### Implementação da User Story 5
 
-- [ ] T044 [P] [US5] Criar o caso de uso `DeleteDocument` em `src/FiscalDocuments.Application/Documents/DeleteDocument/` (depende de T007)
-- [ ] T045 [US5] Criar `DocumentCommands.DeleteAsync` em `src/FiscalDocuments.Infrastructure/Persistence/`, um `UPDATE` só de `deleted_at` com a versão opcional no `WHERE`, e uma leitura que separa 404, 204 e 412 quando nenhuma linha é atingida, conforme `data-model.md` `Documento.deleted_at` (depende de T008)
-- [ ] T046 [US5] Criar o `DELETE /api/documents/{id}` em `DocumentEndpoints.cs`, com o escopo de exclusão e o `If-Match` opcional (depende de T044, T045, T037)
-- [ ] T047 [US5] Fazer `DocumentStore.FindAsync` devolver `IsDeleted` e o `ReceiveDocumentHandler` responder 409 `documento.excluido` antes de comparar o conteúdo, em `src/FiscalDocuments.Infrastructure/Persistence/DocumentStore.cs` e `src/FiscalDocuments.Application/Documents/ReceiveDocument/ReceiveDocumentHandler.cs` (depende de T007)
-- [ ] T048 [US5] Rodar os testes T039 a T042 e confirmar que passam sem alterar nenhum deles
+- [X] T044 [P] [US5] Criar o caso de uso `DeleteDocument` em `src/FiscalDocuments.Application/Documents/DeleteDocument/` (depende de T007)
+- [X] T045 [US5] Criar `DocumentCommands.DeleteAsync` em `src/FiscalDocuments.Infrastructure/Persistence/`, um `UPDATE` só de `deleted_at` com a versão opcional no `WHERE`, e uma leitura que separa 404, 204 e 412 quando nenhuma linha é atingida, conforme `data-model.md` `Documento.deleted_at` (depende de T008)
+- [X] T046 [US5] Criar o `DELETE /api/documents/{id}` em `DocumentEndpoints.cs`, com o escopo de exclusão e o `If-Match` opcional (depende de T044, T045, T037)
+- [X] T047 [US5] Fazer `DocumentStore.FindAsync` devolver `IsDeleted` e o `ReceiveDocumentHandler` responder 409 `documento.excluido` antes de comparar o conteúdo, em `src/FiscalDocuments.Infrastructure/Persistence/DocumentStore.cs` e `src/FiscalDocuments.Application/Documents/ReceiveDocument/ReceiveDocumentHandler.cs` (depende de T007)
+- [X] T048 [US5] Rodar os testes T039 a T042 e confirmar que passam sem alterar nenhum deles
 
 **Checkpoint**: as User Stories até a 5 funcionam, cada uma de forma independente
 

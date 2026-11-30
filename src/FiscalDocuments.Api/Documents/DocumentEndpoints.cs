@@ -3,6 +3,7 @@ using FiscalDocuments.Api.Authentication;
 using FiscalDocuments.Api.Endpoints;
 using FiscalDocuments.Api.Errors;
 using FiscalDocuments.Api.RateLimiting;
+using FiscalDocuments.Application.Documents.DeleteDocument;
 using FiscalDocuments.Application.Documents.GetDocument;
 using FiscalDocuments.Application.Documents.GetDocumentXml;
 using FiscalDocuments.Application.Documents.ListDocuments;
@@ -32,6 +33,9 @@ public sealed class DocumentEndpoints : IEndpointGroup
 
         documents.MapPatch("/{id:guid}", ReviewAsync)
             .RequireScope(Scopes.Write);
+
+        documents.MapDelete("/{id:guid}", DeleteAsync)
+            .RequireScope(Scopes.Delete);
 
         documents.MapPost("/", ReceiveAsync)
             .DisableAntiforgery()
@@ -95,6 +99,13 @@ public sealed class DocumentEndpoints : IEndpointGroup
         context.Response.Headers.CacheControl = "no-store";
 
         return Results.File(result.Value, "application/xml", $"{id}.xml");
+    }
+
+    private static async Task<IResult> DeleteAsync(Guid id, HttpContext context, ISender sender, CancellationToken cancellationToken)
+    {
+        var result = await sender.Send(new DeleteDocumentCommand(id, IfMatchVersion(context.Request), context.User.FindFirst("sub")?.Value), cancellationToken);
+
+        return result.IsFailure ? new ErrorResult(result.Error!) : Results.NoContent();
     }
 
     private static async Task<IResult> ReviewAsync(Guid id, HttpContext context, ISender sender, CancellationToken cancellationToken)
