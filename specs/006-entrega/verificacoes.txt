@@ -1,0 +1,8 @@
+# Verificações declaradas dos requisitos que não cabem num teste automatizado.
+# Formato: requisito | comando. O comando roda na raiz do repositório e passa se sair com código 0.
+
+006/FR-001 | a=$(grep -n "^## Como rodar a aplicação e os testes" README.md | cut -d: -f1); b=$(grep -n "^## Decisões de arquitetura e modelagem" README.md | cut -d: -f1); c=$(grep -n "^## Como tratamos dados sensíveis" README.md | cut -d: -f1); d=$(grep -n "^## Possíveis melhorias com mais tempo" README.md | cut -d: -f1); [ -n "$a" ] && [ "$a" -lt "$b" ] && [ "$b" -lt "$c" ] && [ "$c" -lt "$d" ]
+006/FR-002 | sed -n 1,5p README.md | grep -q "Docker é opcional" && grep -q "^\*\*Sem Docker\*\*" README.md && grep -q "^\*\*Com Docker\*\*" README.md
+006/FR-003 | test -s specs/006-entrega/evidencias/readme-com-docker.txt && test -s specs/006-entrega/evidencias/readme-sem-docker.txt
+006/FR-004 | grep -q "^### Pré-requisitos" README.md && grep -q "openssl" README.md && grep -q "curl" README.md && grep -q "python3" README.md && grep -q "PostgreSQL 17" README.md && grep -q "RabbitMQ 4" README.md
+006/FR-020 | grep -q "^| 3[0-9] | .* | 006 |" docs/estudo-de-caso/intervencoes.md && grep -q "^### P29" docs/estudo-de-caso/prompts.md

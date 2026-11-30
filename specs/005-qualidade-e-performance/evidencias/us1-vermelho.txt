@@ -1,10 +1,10 @@
 # US1 (T008)    Data: 2026-11-30
 # Os testes de MassGenerator e do semeador não compilam: MassGenerator.cs, MassSeeder e a constante LoadSeed da regra de arquitetura ainda não existem.
 CSC : error CS2001: Arquivo de origem "tests/FiscalDocuments.UnitTests/../FiscalDocuments.LoadSeed/MassGenerator.cs" não pode ser encontrado.
-tests/FiscalDocuments.IntegrationTests/Documents/CatalogSeed.cs(70,51): error CS0436: O tipo "NfeSample" em "/Users/izaiasavila/workspaces/desafio-dotnet-sdd/tests/FiscalDocuments.IntegrationTests/../
-tests/FiscalDocuments.IntegrationTests/Documents/CatalogSeed.cs(72,51): error CS0436: O tipo "CteSample" em "/Users/izaiasavila/workspaces/desafio-dotnet-sdd/tests/FiscalDocuments.IntegrationTests/../
-tests/FiscalDocuments.IntegrationTests/Documents/CatalogSeed.cs(74,51): error CS0436: O tipo "NfseSample" em "/Users/izaiasavila/workspaces/desafio-dotnet-sdd/tests/FiscalDocuments.IntegrationTests/..
-tests/FiscalDocuments.IntegrationTests/Documents/DocumentDeleteTests.cs(10,47): error CS0436: O tipo "NfeSample" em "/Users/izaiasavila/workspaces/desafio-dotnet-sdd/tests/FiscalDocuments.IntegrationT
+tests/FiscalDocuments.IntegrationTests/Documents/CatalogSeed.cs(70,51): error CS0436: O tipo "NfeSample" em "<pasta>
+tests/FiscalDocuments.IntegrationTests/Documents/CatalogSeed.cs(72,51): error CS0436: O tipo "CteSample" em "<pasta>
+tests/FiscalDocuments.IntegrationTests/Documents/CatalogSeed.cs(74,51): error CS0436: O tipo "NfseSample" em "<pasta>
+tests/FiscalDocuments.IntegrationTests/Documents/DocumentDeleteTests.cs(10,47): error CS0436: O tipo "NfeSample" em "<pasta>
 tests/FiscalDocuments.IntegrationTests/Infrastructure/ApiFactory.cs(16,56): error CS0433: O tipo "Program" existe em "FiscalDocuments.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" e "Fis
 tests/FiscalDocuments.IntegrationTests/Load/LoadSeedTests.cs(5,23): error CS0234: O nome de tipo ou namespace "LoadSeed" não existe no namespace "FiscalDocuments" (você está sem uma referência de asse
 

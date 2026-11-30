@@ -1,0 +1,14 @@
+# Hipóteses da pesquisa confirmadas nas transcrições reais (T001)    Data: 2026-11-30
+# Programa descartável que imprime só contagens e totais; nenhum texto de mensagem foi lido nem guardado.
+
+R2. Uma resposta do agente aparece em mais de uma linha.
+  linhas assistant: 1888, identificadores diferentes: 888
+  ids com valor diferente entre as linhas, por campo de usage: nenhum (maior = último)
+  saída somada linha a linha: 3817803; contada uma vez por identificador: 1591367 (a soma por linha contaria 2,4 vezes)
+
+R5. Tempo do agente, espera humana e ocioso.
+  mensagens humanas: 50; eventos de conversa: 2845
+  agente 366,1 min + espera 92,6 min + ocioso 260,1 min = 718,8 min
+  da primeira mensagem humana ao último evento: 718,8 min (a conta fecha)
+
+As duas hipóteses valem. Nenhum ajuste em research.md. (A contagem de linhas ilegíveis fica como total, e não por feature, porque uma linha ilegível não diz a branch.)

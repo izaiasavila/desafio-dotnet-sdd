@@ -138,5 +138,25 @@ Gerada por `dotnet run tools/rastreabilidade.cs -- --matriz`. Não edite à mão
 | 005/FR-023 | teste `UnitTests: TraceabilityMatrixTests.A_auditoria_falha_e_diz_o_comando_quando_a_matriz_nao_bate_com_o_codigo`; teste `UnitTests: TraceabilityMatrixTests.A_auditoria_passa_com_a_matriz_em_dia`; teste `UnitTests: TraceabilityMatrixTests.Sem_matriz_versionada_a_auditoria_segue_como_antes` |
 | 005/FR-024 | teste `ArchitectureTests: ExternalToolsListedTests.A_licenca_do_k6_e_o_processo_separado_estao_escritos`; teste `ArchitectureTests: ExternalToolsListedTests.As_imagens_nao_entram_em_tabela_porque_o_teste_de_pacotes_leria_cada_linha_como_pacote`; teste `ArchitectureTests: ExternalToolsListedTests.Toda_imagem_do_compose_e_da_carga_tem_versao_fixa_e_esta_listada_com_a_licenca`; verificação `specs/005-qualidade-e-performance/verificacoes.txt` |
 | 005/FR-025 | verificação `specs/005-qualidade-e-performance/verificacoes.txt` |
+| 006/FR-001 | verificação `specs/006-entrega/verificacoes.txt` |
+| 006/FR-002 | verificação `specs/006-entrega/verificacoes.txt` |
+| 006/FR-003 | verificação `specs/006-entrega/verificacoes.txt` |
+| 006/FR-004 | verificação `specs/006-entrega/verificacoes.txt` |
+| 006/FR-005 | teste `ArchitectureTests: DocumentationLinksTests.O_teste_acha_o_link_quebrado_e_a_ancora_quebrada_e_ignora_links_externos`; teste `ArchitectureTests: DocumentationLinksTests.Todo_link_relativo_do_README_e_do_estudo_de_caso_leva_a_arquivo_e_titulo_que_existem` |
+| 006/FR-006 | teste `ArchitectureTests: RoadmapAlignmentTests.As_etapas_001_a_006_estao_feitas_no_ROADMAP_e_no_README` |
+| 006/FR-007 | teste `ArchitectureTests: RoadmapAlignmentTests.Cada_item_de_fora_do_escopo_do_ROADMAP_esta_nas_melhorias_do_README_com_o_adr` |
+| 006/FR-008 | teste `ArchitectureTests: PublicRepositoryTests.A_varredura_acha_o_caminho_e_o_email_e_aceita_so_os_permitidos_sem_repetir_o_texto`; teste `ArchitectureTests: PublicRepositoryTests.Nenhum_arquivo_versionado_traz_caminho_de_maquina_nem_email_pessoal` |
+| 006/FR-009 | teste `UnitTests: MetricsScriptTests.Soma_por_feature_os_tokens_contando_a_resposta_repetida_uma_vez_e_separando_os_auxiliares` |
+| 006/FR-010 | teste `UnitTests: MetricsScriptTests.O_limite_de_ociosidade_pode_ser_trocado_e_as_definicoes_ficam_junto_do_resultado` |
+| 006/FR-011 | teste `UnitTests: MetricsScriptTests.A_mesma_pasta_de_transcricoes_da_o_mesmo_resultado_byte_a_byte_sem_data_nem_maquina` |
+| 006/FR-012 | teste `UnitTests: MetricsScriptTests.Soma_por_feature_os_tokens_contando_a_resposta_repetida_uma_vez_e_separando_os_auxiliares` |
+| 006/FR-013 | teste `UnitTests: MetricsScriptTests.Soma_por_feature_os_tokens_contando_a_resposta_repetida_uma_vez_e_separando_os_auxiliares` |
+| 006/FR-014 | teste `UnitTests: MetricsScriptTests.Nada_do_que_nao_e_estrutura_aparece_no_arquivo_na_tela_nem_no_erro` |
+| 006/FR-015 | teste `UnitTests: MetricsScriptTests.A_pasta_de_transcricoes_dentro_do_repositorio_e_recusada_sem_ler_nada`; teste `UnitTests: MetricsScriptTests.Sem_transcricao_o_script_sai_com_2_e_nao_altera_arquivo` |
+| 006/FR-016 | teste `ArchitectureTests: CaseStudyNumbersTests.A_tabela_de_metricas_nao_tem_a_medir_nem_a_contar_no_PR`; teste `UnitTests: MetricsScriptTests.Atualizar_completa_so_as_tres_colunas_e_uma_segunda_execucao_nao_muda_nada`; teste `UnitTests: MetricsScriptTests.Feature_sem_mensagem_sai_como_sem_transcricao_e_nunca_como_zero` |
+| 006/FR-017 | teste `ArchitectureTests: CaseStudyNumbersTests.A_tabela_de_metricas_nao_tem_a_medir_nem_a_contar_no_PR`; teste `UnitTests: MetricsScriptTests.Commits_conta_os_commits_da_branch_pelo_git_sem_o_merge` |
+| 006/FR-018 | teste `ArchitectureTests: CaseStudyNumbersTests.O_teste_acha_um_numero_que_nao_existe_nas_fontes`; teste `ArchitectureTests: CaseStudyNumbersTests.Todo_numero_entre_crases_da_leitura_existe_nas_fontes` |
+| 006/FR-019 | teste `ArchitectureTests: CaseStudyNumbersTests.A_leitura_diz_o_que_o_estudo_nao_consegue_concluir` |
+| 006/FR-020 | verificação `specs/006-entrega/verificacoes.txt` |
 
-Total: 134 requisitos, todos com pelo menos uma prova.
+Total: 154 requisitos, todos com pelo menos uma prova.

@@ -1,0 +1,12 @@
+# US2 (T006)    Data: 2026-11-30
+# tools/metricas.cs ainda não existe: todos os testes do script falham.
+  Com falha A_mesma_pasta_de_transcricoes_da_o_mesmo_resultado_byte_a_byte_sem_data_nem_maquina [110 ms]
+  Com falha A_pasta_de_transcricoes_dentro_do_repositorio_e_recusada_sem_ler_nada [142 ms]
+  Com falha Atualizar_completa_so_as_tres_colunas_e_uma_segunda_execucao_nao_muda_nada [192 ms]
+  Com falha Commits_conta_os_commits_da_branch_pelo_git_sem_o_merge [810 ms]
+  Com falha Feature_sem_mensagem_sai_como_sem_transcricao_e_nunca_como_zero [118 ms]
+  Com falha Nada_do_que_nao_e_estrutura_aparece_no_arquivo_na_tela_nem_no_erro [117 ms]
+  Com falha O_limite_de_ociosidade_pode_ser_trocado_e_as_definicoes_ficam_junto_do_resultado [104 ms]
+  Com falha Sem_transcricao_o_script_sai_com_2_e_nao_altera_arquivo [108 ms]
+  Com falha Soma_por_feature_os_tokens_contando_a_resposta_repetida_uma_vez_e_separando_os_auxiliares [98 ms]
+Com falha! – Com falha:     9, Aprovado:     0, Ignorado:     0, Total:     9, Duração: 1 s - FiscalDocuments.UnitTests.dll (net10.0)

@@ -251,3 +251,9 @@ Resultado: README seguido de ponta a ponta em dois clones novos, antes e depois 
 > e agora ?
 
 Argumento passado ao `/speckit-clarify`: gates 1 e 2 delegados, decidir com a opção recomendada e registrar para veto. O `/speckit-plan`, o `/speckit-checklist` (escopo de segurança e confiabilidade da medição), o `/speckit-tasks`, o `/speckit-analyze` e o `/speckit-implement` rodaram sem argumento novo, na ordem do fluxo. Resultado: spec com 25 FR e 7 SC, 3 decisões do clarify, checklist de segurança com 32 itens (5 achados), 62 tarefas e 7 correções do analyze. Intervenções 28 a 30.
+
+### P29, 2026-11-30
+
+> faz o merge da PR 7 e vamos pra próxima
+
+Argumento passado ao `/speckit-specify`: o objetivo da 006 no ROADMAP (README fechado nas quatro seções da entrega e verificado num clone novo com e sem Docker, script de métricas por feature a partir das transcrições locais sem publicá-las, leitura do estudo de caso, status e melhorias) e as fontes permitidas. Os demais comandos rodaram sem argumento novo, na ordem do fluxo, com os gates 1 e 2 delegados. Uma pergunta por diálogo, sobre instalar PostgreSQL e RabbitMQ nativos para verificar o caminho sem Docker, foi respondida "Instalar e desinstalar depois". Intervenções 31 a 33.

@@ -1,12 +1,22 @@
 # desafio-dotnet-sdd
 
-API em .NET que recebe XMLs de NF-e, CT-e e NFS-e do padrão nacional e permite consultar e gerenciar os documentos armazenados. Um processo Worker publica no RabbitMQ um evento por documento e monta um resumo diário. Este repositório público é a implementação do desafio como estudo de caso de Spec-Driven Development (SDD). [Repositório no GitHub](https://github.com/izaiasavila/desafio-dotnet-sdd) · [Enunciado](docs/desafio.md)
+API em .NET que recebe XMLs de NF-e, CT-e e NFS-e do padrão nacional e permite consultar e gerenciar os documentos armazenados. Um processo Worker publica no RabbitMQ um evento por documento e monta um resumo diário. Este repositório público é a implementação do desafio como estudo de caso de Spec-Driven Development (SDD). **Docker é opcional**: tudo roda com PostgreSQL e RabbitMQ instalados na máquina, e o Docker Compose do projeto é só um atalho. [Repositório no GitHub](https://github.com/izaiasavila/desafio-dotnet-sdd) · [Enunciado](docs/desafio.md)
 
 O projeto é construído com Spec-Driven Development, usando o [GitHub Spec Kit](https://github.com/github/spec-kit) e o Claude Code. As especificações vêm antes do código, e o agente de IA escreve o código, os testes e a documentação. Uma pessoa define os requisitos, aprova as especificações e revisa cada pull request.
 
 ## Como rodar a aplicação e os testes
 
 O projeto tem dois processos. A **API** precisa do SDK .NET indicado em [global.json](global.json) e do PostgreSQL 17. O **Worker** precisa também do RabbitMQ 4. Só o Worker usa o RabbitMQ: a API grava os eventos no PostgreSQL, nunca fala com o broker e funciona com ele e com o Worker desligados. O Docker é opcional: cada passo abaixo tem o caminho com e sem ele.
+
+### Pré-requisitos
+
+| Para | Precisa de |
+|---|---|
+| a API e os testes de unidade | o SDK .NET indicado em [global.json](global.json) e o PostgreSQL 17 |
+| o Worker e os testes de integração | o RabbitMQ 4, além do que a API usa |
+| as chaves e os exemplos | `openssl` e `curl` |
+| o teste de carga (passo 7) | `python3`, `openssl`, o `k6` ou o Docker (que baixa a imagem do k6) |
+| o atalho com Docker | Docker e Docker Compose |
 
 ```bash
 git clone https://github.com/izaiasavila/desafio-dotnet-sdd.git
@@ -249,16 +259,27 @@ O comando usa um banco (`fiscal_documents_carga`) e um vhost (`carga`) só dele,
 
 ## Possíveis melhorias com mais tempo
 
-- Compartilhar o limite de envios entre instâncias da API: hoje cada instância conta os próprios envios.
-- Alertar quem opera quando houver mensagens nas filas de erro e de rejeitadas, e expor métricas do Worker (eventos pendentes, tempo até o resumo).
-- Recifrar os XMLs antigos para aposentar uma chave de cifra, e detectar na subida uma chave de busca trocada num banco existente.
-- Trocar os tokens de desenvolvimento por um provedor de identidade real, mantendo os quatro escopos.
+O que ficou fora do escopo de propósito, com o motivo no ADR de cada item (a lista é a de "Fora do escopo" do [ROADMAP](ROADMAP.md)):
+
+- **validação além da listada (XSD, assinatura, SEFAZ, dígitos verificadores, versão do leiaute, coerência entre chave e campos)**: o sistema valida o leiaute e os campos que usa, e não a nota inteira. [ADR 19](docs/adr/0019-aceitar-os-leiautes-e-limitar-a-validacao.md)
+- **eventos fiscais (cancelamento, carta de correção)**: um XML de evento responde 422. [ADR 19](docs/adr/0019-aceitar-os-leiautes-e-limitar-a-validacao.md)
+- **vários tenants na mesma instalação**: os escopos valem para a instalação inteira. [ADR 13](docs/adr/0013-autenticar-com-jwt-e-escopos.md)
+- **recifrar conteúdos antigos**: trocar a chave de cifra ativa não pede migração, mas aposentar uma chave antiga pediria recifrar. [ADR 7](docs/adr/0007-cifrar-o-xml-guardado.md)
+- **trocar a chave do HMAC**: quebraria a detecção de reenvios e a busca por CPF e CNPJ, e pede reindexar o banco. [ADR 8](docs/adr/0008-proteger-o-cpf-com-hmac.md)
+- **armazenamento de objetos para os XMLs**: o XML de até 1 MiB fica cifrado no PostgreSQL, na mesma transação do documento. [ADR 4](docs/adr/0004-usar-postgresql.md)
+- **contador de limite compartilhado entre instâncias**: hoje cada instância da API conta os próprios envios. [ADR 17](docs/adr/0017-limitar-os-envios-por-cliente.md)
+- **alarme de fila de erro**: quem opera olha as filas de erro e de rejeitadas e reprocessa à mão. [ADR 12](docs/adr/0012-tratar-falhas-no-consumo.md)
+- **OpenTelemetry e as demais ferramentas da constitution, princípio V**: a observabilidade é de logs, e a simplicidade pesou mais que o conjunto de ferramentas.
+
+Ficaram também, sem ADR por serem de continuidade: a API criar o banco quando ele não existe (hoje ela cai na subida, e o README manda criá-lo), detectar na subida uma chave de busca trocada num banco existente, expor métricas do Worker (eventos pendentes, tempo até o resumo) e trocar os tokens de desenvolvimento por um provedor de identidade real, mantendo os quatro escopos.
 
 ## Situação
 
-As etapas 001 a 004 estão na `main`, e a 005 está em revisão. A API recebe, lista, filtra, detalha, baixa, revisa e exclui documentos e consulta o resumo diário. O Worker publica os eventos, monta o resumo e trata falhas e reprocessamentos. [Validação da ingestão](specs/002-ingestao/evidencias/validacao.txt) · [Validação do gerenciamento](specs/003-gerenciamento/evidencias/validacao.txt) · [Validação do processamento assíncrono](specs/004-processamento-assincrono/evidencias/validacao.txt)
+As etapas 001 a 005 estão na `main`, e a 006, a entrega, fecha o projeto. A API recebe, lista, filtra, detalha, baixa, revisa e exclui documentos e consulta o resumo diário. O Worker publica os eventos, monta o resumo e trata falhas e reprocessamentos. [Validação da ingestão](specs/002-ingestao/evidencias/validacao.txt) · [Validação do gerenciamento](specs/003-gerenciamento/evidencias/validacao.txt) · [Validação do processamento assíncrono](specs/004-processamento-assincrono/evidencias/validacao.txt)
 
-A 005 mede o desempenho com o k6, prova a integridade do resumo com duas APIs e dois Workers, gera a matriz requisito → teste, audita as dependências e corrige os pontos que uma revisão externa achou na entrega da 004: o envio que não é `multipart/form-data` responde 415, o OpenAPI descreve o envio, a consulta com parâmetro desconhecido responde 400 e o Compose só escuta em `127.0.0.1`. [Resultado da carga](specs/005-qualidade-e-performance/evidencias/carga.txt)
+A 005 mediu o desempenho com o k6, provou a integridade do resumo com duas APIs e dois Workers, gerou a matriz requisito → teste e auditou as dependências, e corrigiu os pontos que uma revisão externa achou na entrega da 004. [Resultado da carga](specs/005-qualidade-e-performance/evidencias/carga.txt) · [Matriz requisito → teste](docs/matriz-requisitos.md)
+
+A 006 fecha a entrega: o script de métricas mede, por feature, os tokens, o tempo do agente e a espera humana a partir das transcrições do Claude Code, que ficam só na máquina de quem desenvolveu. [Medição](docs/estudo-de-caso/metricas-medicao.md) · [Métricas por feature](docs/estudo-de-caso/metricas.md) · [Leitura do estudo de caso](docs/estudo-de-caso/leitura.md) · [Intervenções](docs/estudo-de-caso/intervencoes.md)
 
 | Etapa | Situação |
 |---|---|
@@ -268,5 +289,5 @@ A 005 mede o desempenho com o k6, prova a integridade do resumo com duas APIs e 
 | 002 Ingestão de documentos | feito |
 | 003 Gerenciamento de documentos | feito |
 | 004 Processamento assíncrono | feito |
-| 005 Qualidade e performance | em revisão |
-| 006 Entrega | a fazer |
+| 005 Qualidade e performance | feito |
+| 006 Entrega | feito |
