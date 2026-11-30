@@ -1,0 +1,13 @@
+# Vermelho da US4 (T047)    Data: 2026-11-30
+# O consumidor ainda devolve a mensagem à fila na falha e manda a fora do contrato para a fila de erro pelo dead-letter.
+
+Aprovado!  – Com falha:     0, Aprovado:     1, Ignorado:     0, Total:     1, Duração: 324 ms - FiscalDocuments.UnitTests.dll (net10.0)
+  Com falha Falha_que_nao_passa_chega_a_fila_de_erro_com_o_corpo_original_quatro_tentativas_e_so_os_cabecalhos_conhecidos [20 s]
+  Com falha Sem_rota_para_a_copia_a_original_volta_para_a_fila_e_nao_se_perde [23 s]
+  Com falha A_mensagem_na_fila_de_erro_sobrevive_a_parar_e_subir_o_worker [20 s]
+  Com falha A_mensagem_que_espera_sobrevive_a_parar_o_worker_e_e_somada_quando_ele_volta [20 s]
+  Com falha Mudar_os_tempos_de_espera_nao_perde_a_mensagem_que_esta_esperando [20 s]
+  Com falha Mensagens_fora_do_contrato_vao_sem_corpo_para_as_rejeitadas_com_codigo_fechado_e_identificador_e_tipo_seguros [20 s]
+  Com falha Nada_do_que_o_worker_publica_ou_registra_carrega_dado_pessoal [20 s]
+Com falha! – Com falha:     7, Aprovado:     3, Ignorado:     0, Total:    10, Duração: 2 m 31 s - FiscalDocuments.IntegrationTests.dll (net10.0)
+# Já passavam: Falha_passageira (o devolver-à-fila provisório da US2 acaba somando), A_mesma_mensagem_entregue_duas_vezes (inbox da US2), A_mensagem_que_estoura_o_limite_de_entregas (topologia da US1) e DatabaseRetry (o contexto nunca teve repetição).

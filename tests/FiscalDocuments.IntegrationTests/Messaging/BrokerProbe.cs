@@ -152,6 +152,22 @@ public sealed class BrokerProbe : IAsyncDisposable
         await channel.QueueBindAsync(ProbeQueue, EventsExchange, "document.received");
     }
 
+    /// <summary>Publica direto numa fila, pela exchange padrão, como se a mensagem tivesse chegado lá pelo Worker.</summary>
+    public async Task PublishToQueueAsync(string queue, byte[] body, string? messageId = null)
+    {
+        await using var channel = await _connection.CreateChannelAsync(new CreateChannelOptions(true, true));
+        var properties = new BasicProperties
+        {
+            MessageId = messageId ?? Guid.NewGuid().ToString(),
+            Type = "DocumentReceived",
+            ContentType = "application/json",
+            DeliveryMode = DeliveryModes.Persistent,
+            Headers = new Dictionary<string, object?> { ["x-attempt"] = 4 },
+        };
+
+        await channel.BasicPublishAsync(string.Empty, queue, mandatory: true, properties, body);
+    }
+
     /// <summary>Desliga a fila do resumo da exchange: os eventos publicados depois não têm rota.</summary>
     public async Task UnbindSummaryAsync()
     {

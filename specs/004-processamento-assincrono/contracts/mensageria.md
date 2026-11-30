@@ -35,7 +35,7 @@ Com *k* = `x-attempt` + 1 e *n* o número de esperas:
 | *k* ≤ *n* | `{prefixo}.summary.wait.{ms da espera k}` | os originais mais `x-attempt` = *k* |
 | *k* > *n* | `{prefixo}.summary.error` | os originais mais `x-attempt` = *k* |
 
-A cópia leva o corpo original e só os cabeçalhos conhecidos: `message-id` e `type` (pelas mesmas regras da rejeição, abaixo), `content-type` e `x-attempt`. Qualquer outro cabeçalho que a mensagem tenha trazido é descartado. A mensagem original só é confirmada depois da confirmação do broker da cópia e sem retorno por falta de rota; senão volta para a fila.
+A cópia leva o corpo original e só os cabeçalhos conhecidos: `message-id` e `type` (pelas mesmas regras da rejeição, abaixo), `content-type` e `x-attempt`. Qualquer outro cabeçalho que a mensagem tenha trazido é descartado. O `RabbitMQ.Client` acrescenta `x-dotnet-pub-seq-no`, um número de sequência que ele gera para casar a confirmação ou o retorno do broker com a publicação; ele não vem da mensagem original e também aparece na cópia para as rejeitadas. A mensagem original só é confirmada depois da confirmação do broker da cópia e sem retorno por falta de rota; senão volta para a fila.
 
 ## Rejeição por contrato
 
