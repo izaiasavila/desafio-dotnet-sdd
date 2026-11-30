@@ -211,3 +211,13 @@ Resultado: spec com 31 FR e 9 SC, 2 decisões do clarify, plano sem pacote novo,
 Argumento passado ao `/speckit-specify`: o objetivo (lista com filtros e paginação, detalhe com CPF mascarado, download do XML, alteração do status e exclusão sem apagar, ambas com concorrência otimista, e 410 para excluído), os quatro escopos e as fontes permitidas, sem decisão de implementação. Os demais comandos (`clarify`, `plan`, `checklist`, `tasks`, `analyze` e `implement`) rodaram sem argumento novo, na ordem do fluxo, depois de "continue, voce tem autorizacao de seguir autonoma".
 
 Resultado: spec com 27 FR e 8 SC, 2 decisões do clarify, plano sem pacote novo, checklist de segurança com 32 itens (5 achados), 68 tarefas e 4 correções do analyze. Intervenções 20 e 21.
+
+## 004 Processamento assíncrono dos documentos
+
+### P24, 2026-11-30
+
+> faz o merge da PR 4 e vamos pra próxima
+
+Argumento passado ao `/speckit-specify`: o objetivo (o Worker publica o outbox no RabbitMQ, o consumidor soma no resumo diário de forma idempotente, falhas tratadas com esperas, fila de erro e reprocessamento, a consulta do resumo, a saúde do Worker e a API independente do broker) e as fontes permitidas, sem decisão de implementação. Os demais comandos (`clarify`, `plan`, `checklist`, `tasks`, `analyze` e `implement`) rodaram sem argumento novo, na ordem do fluxo, depois de "vamos ate o final pra ver se funciona".
+
+Resultado: spec com 30 FR e 10 SC, 2 decisões do clarify, plano sem pacote novo e com o Worker como único projeto novo, checklist de segurança com 35 itens (10 achados), 77 tarefas e 3 correções do analyze. Intervenções 22 e 23.
