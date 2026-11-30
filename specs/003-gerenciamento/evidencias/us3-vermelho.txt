@@ -1,0 +1,13 @@
+# Vermelho da US3 (T027)    Data: 2026-11-30
+# 1) Unidade: não compila, o GetDocumentXmlHandler não existe.
+tests/FiscalDocuments.UnitTests/Documents/GetDocumentXmlHandlerTests.cs(15,24): error CS0246: O nome do tipo ou do namespace "GetDocumentXmlHandler" não pode ser encontrado (está faltando uma diretiva using ou uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Documents/GetDocumentXmlHandlerTests.cs(16,13): error CS0246: O nome do tipo ou do namespace "GetDocumentXmlHandler" não pode ser encontrado (está faltando uma diretiva using ou uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Documents/GetDocumentXmlHandlerTests.cs(2,45): error CS0234: O nome de tipo ou namespace "GetDocumentXml" não existe no namespace "FiscalDocuments.Application.Documents" (você está sem uma referência de assembly?)
+
+# 2) Integração do download:
+  Com falha A_resposta_e_application_xml_com_o_arquivo_id_xml_e_sem_cache [261 ms]
+  Com falha Chave_que_cifrou_fora_da_configuracao_responde_500_sem_detalhe_e_registra_so_o_documento_e_a_chave [157 ms]
+  Com falha Com_documents_read_sem_documents_xml_responde_403_e_sem_token_401 [10 ms]
+  Com falha Inexistente_responde_404_e_excluido_responde_410 [8 ms]
+  Com falha O_xml_baixado_e_identico_ao_enviado_nos_tres_tipos_e_num_arquivo_de_1_mib [14 ms]
+Com falha! – Com falha:     5, Aprovado:     0, Ignorado:     0, Total:     5, Duração: 452 ms - FiscalDocuments.IntegrationTests.dll (net10.0)

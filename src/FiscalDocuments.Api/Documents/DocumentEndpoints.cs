@@ -3,6 +3,7 @@ using FiscalDocuments.Api.Endpoints;
 using FiscalDocuments.Api.Errors;
 using FiscalDocuments.Api.RateLimiting;
 using FiscalDocuments.Application.Documents.GetDocument;
+using FiscalDocuments.Application.Documents.GetDocumentXml;
 using FiscalDocuments.Application.Documents.ListDocuments;
 using FiscalDocuments.Application.Documents.ReceiveDocument;
 using FiscalDocuments.Application.Results;
@@ -22,6 +23,9 @@ public sealed class DocumentEndpoints : IEndpointGroup
 
         documents.MapGet("/{id:guid}", GetAsync)
             .RequireScope(Scopes.Read);
+
+        documents.MapGet("/{id:guid}/xml", GetXmlAsync)
+            .RequireScope(Scopes.Xml);
 
         documents.MapPost("/", ReceiveAsync)
             .DisableAntiforgery()
@@ -69,6 +73,22 @@ public sealed class DocumentEndpoints : IEndpointGroup
         context.Response.Headers.CacheControl = "private";
 
         return Results.Ok(DocumentBody.From(result.Value));
+    }
+
+    private static async Task<IResult> GetXmlAsync(Guid id, HttpContext context, ISender sender, CancellationToken cancellationToken)
+    {
+        var subject = context.User.FindFirst("sub")?.Value;
+        var result = await sender.Send(new GetDocumentXmlQuery(id, subject), cancellationToken);
+
+        if (result.IsFailure)
+        {
+            return new ErrorResult(result.Error!);
+        }
+
+        // O XML inteiro, com o CPF: nenhum intermediário pode guardar esta resposta.
+        context.Response.Headers.CacheControl = "no-store";
+
+        return Results.File(result.Value, "application/xml", $"{id}.xml");
     }
 
     private static async Task<IResult> ReceiveAsync(HttpRequest request, ISender sender, CancellationToken cancellationToken)

@@ -140,15 +140,15 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 > Escreva estes testes PRIMEIRO, rode e confirme que FALHAM antes de implementar.
 > Cada teste leva `[Property("Requisito", "003/FR-###")]` para cada requisito que cobre.
 
-- [ ] T025 [P] [US3] Teste de unidade em `tests/FiscalDocuments.UnitTests/Documents/GetDocumentXmlHandlerTests.cs` com portas falsas: decifra com o identificador do documento, excluído (410), inexistente (404), e chave faltando ou etiqueta que não confere registra só o identificador do documento e o da chave e repete a exceção; cobre FR-009, FR-010
-- [ ] T026 [P] [US3] Teste de integração do download em `tests/FiscalDocuments.IntegrationTests/Documents/DocumentXmlTests.cs`: bytes idênticos nos três exemplos e num arquivo de 1 MiB, `application/xml`, arquivo `<id>.xml`, `Cache-Control: no-store`, 403 com `documents:read` sem `documents:xml`, 404, 410, e 500 sem detalhe quando uma segunda fábrica sobe sem a chave que cifrou o documento, com o log trazendo o identificador do documento e o da chave e nada do conteúdo; cobre FR-009, FR-010, FR-026, SC-003
-- [ ] T027 [US3] Rodar os testes T025 e T026 e confirmar que falham, guardando a saída da falha em `specs/003-gerenciamento/evidencias/us3-vermelho.txt` (princípio II)
+- [X] T025 [P] [US3] Teste de unidade em `tests/FiscalDocuments.UnitTests/Documents/GetDocumentXmlHandlerTests.cs` com portas falsas: decifra com o identificador do documento, excluído (410), inexistente (404), e chave faltando ou etiqueta que não confere registra só o identificador do documento e o da chave e repete a exceção; cobre FR-009, FR-010
+- [X] T026 [P] [US3] Teste de integração do download em `tests/FiscalDocuments.IntegrationTests/Documents/DocumentXmlTests.cs`: bytes idênticos nos três exemplos e num arquivo de 1 MiB, `application/xml`, arquivo `<id>.xml`, `Cache-Control: no-store`, 403 com `documents:read` sem `documents:xml`, 404, 410, e 500 sem detalhe quando uma segunda fábrica sobe sem a chave que cifrou o documento, com o log trazendo o identificador do documento e o da chave e nada do conteúdo; cobre FR-009, FR-010, FR-026, SC-003
+- [X] T027 [US3] Rodar os testes T025 e T026 e confirmar que falham, guardando a saída da falha em `specs/003-gerenciamento/evidencias/us3-vermelho.txt` (princípio II)
 
 ### Implementação da User Story 3
 
-- [ ] T028 [P] [US3] Criar o caso de uso `GetDocumentXml` em `src/FiscalDocuments.Application/Documents/GetDocumentXml/`, que lê o conteúdo cifrado, decifra com o protetor da 002 e registra a falha sem o conteúdo (depende de T007)
-- [ ] T029 [US3] Criar `DocumentQueries.FindContentAsync` em `src/FiscalDocuments.Infrastructure/Persistence/` e o `GET /api/documents/{id}/xml` em `DocumentEndpoints.cs`, com o escopo do XML, `application/xml`, o arquivo `<id>.xml` e `Cache-Control: no-store` (depende de T028, T022)
-- [ ] T030 [US3] Rodar os testes T025 e T026 e confirmar que passam sem alterar nenhum deles
+- [X] T028 [P] [US3] Criar o caso de uso `GetDocumentXml` em `src/FiscalDocuments.Application/Documents/GetDocumentXml/`, que lê o conteúdo cifrado, decifra com o protetor da 002 e registra a falha sem o conteúdo (depende de T007)
+- [X] T029 [US3] Criar `DocumentQueries.FindContentAsync` em `src/FiscalDocuments.Infrastructure/Persistence/` e o `GET /api/documents/{id}/xml` em `DocumentEndpoints.cs`, com o escopo do XML, `application/xml`, o arquivo `<id>.xml` e `Cache-Control: no-store` (depende de T028, T022)
+- [X] T030 [US3] Rodar os testes T025 e T026 e confirmar que passam sem alterar nenhum deles
 
 **Checkpoint**: as User Stories até a 3 funcionam, cada uma de forma independente
 
