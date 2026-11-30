@@ -196,7 +196,7 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 - [X] T059 Rodar `dotnet format --verify-no-changes` e confirmar que não há mudança
 - [X] T060 Rodar `dotnet list package --vulnerable --include-transitive` e confirmar que não há pacote vulnerável
 - [X] T061 Guardar as saídas de T056 a T060 em `evidencias/validacao.txt`
-- [ ] T062 Abrir o PR da feature em rascunho, colar na descrição as saídas reais de T056 a T060, a evidência da carga (`carga.txt`) e a lista de testes existentes alterados (nenhum esperado), marcar o PR como pronto para revisão e avisar a pessoa, que faz o merge (gate 3)
+- [X] T062 Abrir o PR da feature em rascunho, colar na descrição as saídas reais de T056 a T060, a evidência da carga (`carga.txt`) e a lista de testes existentes alterados (nenhum esperado), marcar o PR como pronto para revisão e avisar a pessoa, que faz o merge (gate 3)
 
 ---
 
