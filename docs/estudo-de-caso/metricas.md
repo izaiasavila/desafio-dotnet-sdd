@@ -1,0 +1,15 @@
+# Métricas por feature
+
+Registro do estudo de caso. Cada feature acrescenta a sua linha no PR dela. As colunas de tokens e de tempo saem do script de métricas da 006, que lê as transcrições do Claude Code por branch. Até lá, ficam "a medir".
+
+| Feature | Commits | PRs | Testes novos | Tarefas do converge | Falhas pegas na validação | ADRs novos ou alterados | Intervenções | Tokens | Tempo do agente | Espera humana |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 000 | 9 | 1 | 0 | não se aplica | não se aplica | 21 criados | 7 (1 a 7 em `intervencoes.md`) | a medir | a medir | a medir |
+
+Definições:
+
+- Commits: commits da branch da feature, sem o merge.
+- Testes novos: testes acrescentados pela feature, contados pelo `dotnet test --list-tests`.
+- Tarefas do converge: tarefas que o `/speckit-converge` acrescentou ao `tasks.md`.
+- Falhas pegas na validação: build, teste, format, auditoria ou CI que falhou depois do agente dar a fase por pronta.
+- ADRs novos ou alterados: inclui a ratificação ou o ajuste de um ADR proposto.
