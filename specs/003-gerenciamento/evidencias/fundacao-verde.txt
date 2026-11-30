@@ -1,0 +1,7 @@
+# Verde da fase Foundational (T010)    Data: 2026-11-30
+Aprovado!  – Com falha:     0, Aprovado:    18, Ignorado:     0, Total:    18, Duração: 144 ms - FiscalDocuments.ArchitectureTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   248, Ignorado:     0, Total:   248, Duração: 2 s - FiscalDocuments.UnitTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   103, Ignorado:     0, Total:   103, Duração: 34 s - FiscalDocuments.IntegrationTests.dll (net10.0)
+
+# Teste meu corrigido antes do commit: os casos '0' de page e pageSize conferiam NotContain do valor, mas '0' aparece no texto da regra (1000000). Trocados por '+1' e o zero coberto em teste próprio.
+# Migration: o EF gerou AddColumn xmin; removido à mão, porque xmin é coluna de sistema do PostgreSQL.
