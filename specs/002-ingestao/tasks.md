@@ -180,15 +180,15 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 
 ### Testes da User Story 5 (obrigatórios, antes do código)
 
-- [ ] T046 [P] [US5] Teste de unidade do validador do limite em `tests/FiscalDocuments.UnitTests/Documents/RateLimitSettingsValidatorTests.cs`: zero, negativo e ausente falham nomeando `RateLimiting:UploadsPerMinute`, e o padrão é 100; cobre FR-026, FR-027
-- [ ] T047 [P] [US5] Teste de integração do limite em `tests/FiscalDocuments.IntegrationTests/Documents/UploadRateLimitTests.cs`: com limite 3, o quarto envio do cliente responde 429 em ProblemDetails com `code` `envio.limite_excedido` e `Retry-After`, outro cliente é atendido, o cliente volta a ser atendido na janela seguinte (janela curta só no teste), um envio recusado por conteúdo conta, 401 e 403 não contam, token sem `sub` usa uma partição única, e consulta não tem limite; cobre FR-026, SC-007
-- [ ] T048 [US5] Rodar os testes T046 e T047 e confirmar que falham, guardando a saída da falha em `specs/002-ingestao/evidencias/us5-vermelho.txt` (princípio II)
+- [X] T046 [P] [US5] Teste de unidade do validador do limite em `tests/FiscalDocuments.UnitTests/Documents/RateLimitSettingsValidatorTests.cs`: zero, negativo e ausente falham nomeando `RateLimiting:UploadsPerMinute`, e o padrão é 100; cobre FR-026, FR-027
+- [X] T047 [P] [US5] Teste de integração do limite em `tests/FiscalDocuments.IntegrationTests/Documents/UploadRateLimitTests.cs`: com limite 3, o quarto envio do cliente responde 429 em ProblemDetails com `code` `envio.limite_excedido` e `Retry-After`, outro cliente é atendido, o cliente volta a ser atendido na janela seguinte (janela curta só no teste), um envio recusado por conteúdo conta, 401 e 403 não contam, token sem `sub` usa uma partição única, e consulta não tem limite; cobre FR-026, SC-007
+- [X] T048 [US5] Rodar os testes T046 e T047 e confirmar que falham, guardando a saída da falha em `specs/002-ingestao/evidencias/us5-vermelho.txt` (princípio II)
 
 ### Implementação da User Story 5
 
-- [ ] T049 [P] [US5] Criar as opções e o validador do limite em `src/FiscalDocuments.Api/Configuration/RateLimitSettings.cs` e `RateLimitSettingsValidator.cs`, com `RateLimiting:UploadsPerMinute` em `src/FiscalDocuments.Api/appsettings.json` com o valor 100
-- [ ] T050 [US5] Criar `UploadRateLimiting` em `src/FiscalDocuments.Api/RateLimiting/`: janela fixa por `sub` (opção interna `UploadRateLimitOptions.Window`, padrão de um minuto, só os testes a alteram), partição única sem `sub`, fila zero, e rejeição que escreve o ProblemDetails 429 com `Retry-After`; ligar depois da autorização em `src/FiscalDocuments.Api/Program.cs` e no endpoint de envio (depende de T049)
-- [ ] T051 [US5] Rodar os testes T046 e T047 e confirmar que passam sem alterar nenhum deles
+- [X] T049 [P] [US5] Criar as opções e o validador do limite em `src/FiscalDocuments.Api/Configuration/RateLimitSettings.cs` e `RateLimitSettingsValidator.cs`, com `RateLimiting:UploadsPerMinute` em `src/FiscalDocuments.Api/appsettings.json` com o valor 100
+- [X] T050 [US5] Criar `UploadRateLimiting` em `src/FiscalDocuments.Api/RateLimiting/`: janela fixa por `sub` (opção interna `UploadRateLimitOptions.Window`, padrão de um minuto, só os testes a alteram), partição única sem `sub`, fila zero, e rejeição que escreve o ProblemDetails 429 com `Retry-After`; ligar depois da autorização em `src/FiscalDocuments.Api/Program.cs` e no endpoint de envio (depende de T049)
+- [X] T051 [US5] Rodar os testes T046 e T047 e confirmar que passam sem alterar nenhum deles
 
 **Checkpoint**: as User Stories 1 a 5 funcionam, cada uma de forma independente
 

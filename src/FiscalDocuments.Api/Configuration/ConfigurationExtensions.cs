@@ -26,5 +26,6 @@ public static class ConfigurationExtensions
     {
         _ = services.GetRequiredService<IOptions<DatabaseSettings>>().Value;
         _ = services.GetRequiredService<IOptions<BearerSettings>>().Value;
+        _ = services.GetRequiredService<IOptions<RateLimitSettings>>().Value;
     }
 }

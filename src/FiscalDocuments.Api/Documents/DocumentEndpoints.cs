@@ -1,6 +1,7 @@
 using FiscalDocuments.Api.Authentication;
 using FiscalDocuments.Api.Endpoints;
 using FiscalDocuments.Api.Errors;
+using FiscalDocuments.Api.RateLimiting;
 using FiscalDocuments.Application.Documents.ReceiveDocument;
 using FiscalDocuments.Application.Results;
 using MediatR;
@@ -16,7 +17,8 @@ public sealed class DocumentEndpoints : IEndpointGroup
 
         documents.MapPost("/", ReceiveAsync)
             .DisableAntiforgery()
-            .RequireScope(Scopes.Write);
+            .RequireScope(Scopes.Write)
+            .RequireRateLimiting(UploadRateLimiting.PolicyName);
     }
 
     private static async Task<IResult> ReceiveAsync(HttpRequest request, ISender sender, CancellationToken cancellationToken)
