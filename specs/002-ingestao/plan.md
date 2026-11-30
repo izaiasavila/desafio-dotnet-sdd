@@ -119,6 +119,7 @@ src/
 tests/
 ├── FiscalDocuments.UnitTests/          # objetos de valor, leitor, cifra, HMAC, caso de uso, exemplos
 ├── FiscalDocuments.IntegrationTests/   # Documents/: envio, reenvio, concorrência, erros, limite, segredos, atomicidade
+├── Shared/                             # XmlSamples.cs, ligado aos dois projetos de teste
 └── FiscalDocuments.ArchitectureTests/  # sem arquivo novo; as regras da 001 cobrem a feature
 
 docs/exemplos/                          # nfe.xml, cte.xml, nfse.xml

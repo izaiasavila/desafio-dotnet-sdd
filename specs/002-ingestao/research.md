@@ -79,7 +79,7 @@ Quando o corpo passa do limite do servidor, o ASP.NET Core lança `BadHttpReques
 
 ## R8. Limite de envios
 
-**Decisão**: o limitador de taxa do ASP.NET Core, em janela fixa de um minuto, particionado pela claim `sub`, com o limite de `RateLimiting:UploadsPerMinute` (padrão 100) e fila zero. Fica depois da autenticação e da autorização no pipeline, e só no endpoint de envio, de modo que 401 e 403 não contam (clarificação). A rejeição escreve ProblemDetails 429 pelo mesmo mapeamento de erros e acrescenta `Retry-After` com os segundos até o fim da janela.
+**Decisão**: o limitador de taxa do ASP.NET Core, em janela fixa de um minuto, particionado pela claim `sub`, com o limite de `RateLimiting:UploadsPerMinute` (padrão 100) e fila zero. A janela é uma opção interna (`UploadRateLimitOptions.Window`, padrão de um minuto) que só os testes alteram, por `PostConfigure`, para provar que o cliente volta a ser atendido na janela seguinte sem esperar um minuto. Não é configuração de produção. Fica depois da autenticação e da autorização no pipeline, e só no endpoint de envio, de modo que 401 e 403 não contam (clarificação). A rejeição escreve ProblemDetails 429 pelo mesmo mapeamento de erros e acrescenta `Retry-After` com os segundos até o fim da janela.
 
 **Por quê**: é o ADR 17, sem pacote. A janela fixa deixa passar até o dobro do limite na virada do minuto, o que o ADR já aceita.
 
