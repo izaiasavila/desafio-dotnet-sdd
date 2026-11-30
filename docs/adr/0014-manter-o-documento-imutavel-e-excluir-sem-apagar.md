@@ -4,7 +4,7 @@ Data: 2026-11-30
 
 ## Status
 
-Proposto. Direção aprovada no passo 000. O plano da 003 pode ajustar o detalhe, e o ADR passa a Aceito no PR dela.
+Aceito na 003, com dois ajustes de detalhe. A ordem das verificações do `PATCH` é: escopo, corpo (400), `If-Match` ausente (428), existência (404), exclusão (410), versão (412) e transição (422), e o conflito que só a gravação enxerga também é 412. O `If-Match` aceito é só o `ETag` forte que a API devolve: `*`, valor fraco, lista ou texto ilegível respondem 412.
 
 ## Contexto
 
@@ -26,4 +26,6 @@ Reenviar um documento excluído responde 409 e não desfaz a exclusão (ADR 6).
 
 O resumo continua contando o excluído (ADR 11).
 
-Testes de concorrência cobrem `PATCH` com `PATCH` e `PATCH` com `DELETE`.
+Testes de concorrência cobrem `PATCH` com `PATCH` e `PATCH` com `DELETE`, em 20 repetições cada.
+
+A exclusão é um `UPDATE` só de `deleted_at`, para nunca sobrescrever um status que um `PATCH` acabou de gravar. A versão `xmin` é coluna de sistema do PostgreSQL: a migration não a cria.

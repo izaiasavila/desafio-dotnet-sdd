@@ -17,8 +17,8 @@ Cada feature passa pelo fluxo do [CLAUDE.md](CLAUDE.md): spec, plano, tarefas, i
 |---|---|---|---|---|
 | 000 constitution, arquitetura, roadmap, ADRs e templates | todos, como desenho | | | feito (PR #1) |
 | 001-fundacao | R5, R9, O2 | 5, 18, 20 (API) | | feito (PR #2) |
-| 002-ingestao | R1, R2, R6, R7 | 6, 17 | segurança | em revisão |
-| 003-gerenciamento | R4, R6 | 14 | segurança | a fazer |
+| 002-ingestao | R1, R2, R6, R7 | 6, 17 | segurança | feito (PR #3) |
+| 003-gerenciamento | R4, R6 | 14 | segurança | em revisão |
 | 004-processamento-assincrono | R3, R7, R8 | 11, 12, 20 (Worker) | confiabilidade | a fazer |
 | 005-qualidade-e-performance | O1 | | | a fazer |
 | 006-entrega | E1 a E5 | | | a fazer |
