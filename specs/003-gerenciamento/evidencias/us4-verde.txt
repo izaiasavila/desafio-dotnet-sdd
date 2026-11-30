@@ -1,0 +1,5 @@
+# Verde da US4 (T038)    Data: 2026-11-30
+Aprovado!  – Com falha:     0, Aprovado:    18, Ignorado:     0, Total:    18, Duração: 140 ms - FiscalDocuments.ArchitectureTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   270, Ignorado:     0, Total:   270, Duração: 1 s - FiscalDocuments.UnitTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   151, Ignorado:     0, Total:   151, Duração: 36 s - FiscalDocuments.IntegrationTests.dll (net10.0)
+# A concorrência de dois PATCH da mesma versão mais um reenvio simultâneo passou nas 20 repetições.

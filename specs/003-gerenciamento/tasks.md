@@ -167,17 +167,17 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 > Escreva estes testes PRIMEIRO, rode e confirme que FALHAM antes de implementar.
 > Cada teste leva `[Property("Requisito", "003/FR-###")]` para cada requisito que cobre.
 
-- [ ] T031 [P] [US4] Teste de unidade em `tests/FiscalDocuments.UnitTests/Documents/ReviewDocumentHandlerTests.cs` com portas falsas: a ordem 404, 410, 412, 422, a transição única, repetir o status recusado, e versão mal formada tratada como antiga; cobre FR-011, FR-013
-- [ ] T032 [P] [US4] Teste de integração da alteração em `tests/FiscalDocuments.IntegrationTests/Documents/DocumentReviewTests.cs`: 200 com o documento, `ETag` novo e `updatedAt`, 428 sem `If-Match`, 412 com versão antiga, com `*`, com valor fraco e com valor ilegível, 422 ao repetir, 400 para corpo ilegível, com campo a mais e com status desconhecido, 410 para excluído mesmo com versão antiga, 404, e os dados fiscais iguais antes e depois, conforme `data-model.md` `Documento.updated_at`; cobre FR-011, FR-012, FR-013, FR-019
-- [ ] T033 [P] [US4] Teste de integração de concorrência em `tests/FiscalDocuments.IntegrationTests/Documents/ConcurrentReviewTests.cs`: dois pedidos simultâneos da mesma versão, repetidos 20 vezes, dão um 200 e um 412 e uma só alteração, e um reenvio do mesmo arquivo ao mesmo tempo não altera o documento; cobre FR-014, SC-004
-- [ ] T034 [US4] Rodar os testes T031 a T033 e confirmar que falham, guardando a saída da falha em `specs/003-gerenciamento/evidencias/us4-vermelho.txt` (princípio II)
+- [X] T031 [P] [US4] Teste de unidade em `tests/FiscalDocuments.UnitTests/Documents/ReviewDocumentHandlerTests.cs` com portas falsas: a ordem 404, 410, 412, 422, a transição única, repetir o status recusado, e versão mal formada tratada como antiga; cobre FR-011, FR-013
+- [X] T032 [P] [US4] Teste de integração da alteração em `tests/FiscalDocuments.IntegrationTests/Documents/DocumentReviewTests.cs`: 200 com o documento, `ETag` novo e `updatedAt`, 428 sem `If-Match`, 412 com versão antiga, com `*`, com valor fraco e com valor ilegível, 422 ao repetir, 400 para corpo ilegível, com campo a mais e com status desconhecido, 410 para excluído mesmo com versão antiga, 404, e os dados fiscais iguais antes e depois, conforme `data-model.md` `Documento.updated_at`; cobre FR-011, FR-012, FR-013, FR-019
+- [X] T033 [P] [US4] Teste de integração de concorrência em `tests/FiscalDocuments.IntegrationTests/Documents/ConcurrentReviewTests.cs`: dois pedidos simultâneos da mesma versão, repetidos 20 vezes, dão um 200 e um 412 e uma só alteração, e um reenvio do mesmo arquivo ao mesmo tempo não altera o documento; cobre FR-014, SC-004
+- [X] T034 [US4] Rodar os testes T031 a T033 e confirmar que falham, guardando a saída da falha em `specs/003-gerenciamento/evidencias/us4-vermelho.txt` (princípio II)
 
 ### Implementação da User Story 4
 
-- [ ] T035 [P] [US4] Criar o caso de uso `ReviewDocument` em `src/FiscalDocuments.Application/Documents/ReviewDocument/`, com a ordem das verificações de `research.md` R6 (depende de T006, T007)
-- [ ] T036 [US4] Criar `DocumentCommands.ReviewAsync` em `src/FiscalDocuments.Infrastructure/Persistence/`, que grava o status e `updated_at` carregando a versão lida no `WHERE` e traduz o conflito do EF em "versão desatualizada", conforme `data-model.md` `Documento.xmin` (depende de T008)
-- [ ] T037 [US4] Criar o `PATCH /api/documents/{id}` em `DocumentEndpoints.cs`, com o escopo de escrita, a leitura do corpo só com `status`, o `If-Match` obrigatório e o `ETag` novo na resposta (depende de T035, T036, T023)
-- [ ] T038 [US4] Rodar os testes T031 a T033 e confirmar que passam sem alterar nenhum deles
+- [X] T035 [P] [US4] Criar o caso de uso `ReviewDocument` em `src/FiscalDocuments.Application/Documents/ReviewDocument/`, com a ordem das verificações de `research.md` R6 (depende de T006, T007)
+- [X] T036 [US4] Criar `DocumentCommands.ReviewAsync` em `src/FiscalDocuments.Infrastructure/Persistence/`, que grava o status e `updated_at` carregando a versão lida no `WHERE` e traduz o conflito do EF em "versão desatualizada", conforme `data-model.md` `Documento.xmin` (depende de T008)
+- [X] T037 [US4] Criar o `PATCH /api/documents/{id}` em `DocumentEndpoints.cs`, com o escopo de escrita, a leitura do corpo só com `status`, o `If-Match` obrigatório e o `ETag` novo na resposta (depende de T035, T036, T023)
+- [X] T038 [US4] Rodar os testes T031 a T033 e confirmar que passam sem alterar nenhum deles
 
 **Checkpoint**: as User Stories até a 4 funcionam, cada uma de forma independente
 

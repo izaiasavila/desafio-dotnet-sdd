@@ -1,3 +1,4 @@
+using System.Text.Json;
 using FiscalDocuments.Api.Authentication;
 using FiscalDocuments.Api.Endpoints;
 using FiscalDocuments.Api.Errors;
@@ -6,7 +7,9 @@ using FiscalDocuments.Application.Documents.GetDocument;
 using FiscalDocuments.Application.Documents.GetDocumentXml;
 using FiscalDocuments.Application.Documents.ListDocuments;
 using FiscalDocuments.Application.Documents.ReceiveDocument;
+using FiscalDocuments.Application.Documents.ReviewDocument;
 using FiscalDocuments.Application.Results;
+using FiscalDocuments.Domain.Documents;
 using MediatR;
 using Microsoft.AspNetCore.Http.Features;
 
@@ -26,6 +29,9 @@ public sealed class DocumentEndpoints : IEndpointGroup
 
         documents.MapGet("/{id:guid}/xml", GetXmlAsync)
             .RequireScope(Scopes.Xml);
+
+        documents.MapPatch("/{id:guid}", ReviewAsync)
+            .RequireScope(Scopes.Write);
 
         documents.MapPost("/", ReceiveAsync)
             .DisableAntiforgery()
@@ -89,6 +95,81 @@ public sealed class DocumentEndpoints : IEndpointGroup
         context.Response.Headers.CacheControl = "no-store";
 
         return Results.File(result.Value, "application/xml", $"{id}.xml");
+    }
+
+    private static async Task<IResult> ReviewAsync(Guid id, HttpContext context, ISender sender, CancellationToken cancellationToken)
+    {
+        var status = await ReadStatusAsync(context.Request, cancellationToken);
+
+        if (status is null)
+        {
+            return Fail(ErrorType.Validation, "documento.corpo_invalido", "O corpo deve ser um objeto JSON só com o campo status (Received ou Reviewed).");
+        }
+
+        var command = new ReviewDocumentCommand(id, status.Value, IfMatchVersion(context.Request), context.User.FindFirst("sub")?.Value);
+        var result = await sender.Send(command, cancellationToken);
+
+        if (result.IsFailure)
+        {
+            return new ErrorResult(result.Error!);
+        }
+
+        context.Response.Headers.ETag = DocumentBody.ETagOf(result.Value);
+
+        return Results.Ok(DocumentBody.From(result.Value));
+    }
+
+    /// <summary>Lê só <c>{"status": "..."}</c>. Qualquer outra coisa (campo a mais, repetido, tipo errado, JSON quebrado) é <c>null</c>.</summary>
+    private static async Task<DocumentStatus?> ReadStatusAsync(HttpRequest request, CancellationToken cancellationToken)
+    {
+        var sizeLimit = request.HttpContext.Features.Get<IHttpMaxRequestBodySizeFeature>();
+
+        if (sizeLimit is { IsReadOnly: false })
+        {
+            sizeLimit.MaxRequestBodySize = 4096;
+        }
+
+        try
+        {
+            using var body = await JsonDocument.ParseAsync(request.Body, cancellationToken: cancellationToken);
+            var root = body.RootElement;
+
+            if (root.ValueKind != JsonValueKind.Object || root.EnumerateObject().Count() != 1)
+            {
+                return null;
+            }
+
+            var property = root.EnumerateObject().Single();
+
+            return property is { Name: "status", Value.ValueKind: JsonValueKind.String }
+                && Enum.TryParse<DocumentStatus>(property.Value.GetString(), ignoreCase: false, out var status)
+                && Enum.IsDefined(status)
+                && !int.TryParse(property.Value.GetString(), out _)
+                    ? status
+                    : null;
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// A versão do <c>If-Match</c>: <c>null</c> se o cabeçalho não veio, os dígitos se veio como o <c>ETag</c>
+    /// forte da API, e vazio para qualquer outra forma (<c>*</c>, valor fraco, lista, texto), que nunca é a versão atual.
+    /// </summary>
+    internal static string? IfMatchVersion(HttpRequest request)
+    {
+        if (!request.Headers.TryGetValue("If-Match", out var values) || values.Count == 0)
+        {
+            return null;
+        }
+
+        var raw = values.ToString();
+
+        return raw.Length >= 3 && raw[0] == '"' && raw[^1] == '"' && raw[1..^1].All(char.IsAsciiDigit)
+            ? raw[1..^1]
+            : string.Empty;
     }
 
     private static async Task<IResult> ReceiveAsync(HttpRequest request, ISender sender, CancellationToken cancellationToken)

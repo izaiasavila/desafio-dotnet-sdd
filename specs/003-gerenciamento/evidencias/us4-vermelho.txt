@@ -1,0 +1,22 @@
+# Vermelho da US4 (T034)    Data: 2026-11-30
+# 1) Unidade: não compila, o ReviewDocumentHandler não existe.
+tests/FiscalDocuments.UnitTests/Documents/ReviewDocumentHandlerTests.cs(15,13): error CS0246: O nome do tipo ou do namespace "ReviewDocumentHandler" não pode ser encontrado (está faltando uma diretiva using ou uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Documents/ReviewDocumentHandlerTests.cs(2,45): error CS0234: O nome de tipo ou namespace "ReviewDocument" não existe no namespace "FiscalDocuments.Application.Documents" (você está sem uma referência de assembly?)
+
+# 2) Integração da alteração e da concorrência:
+  Com falha Dois_pedidos_da_mesma_versao_dao_um_200_e_um_412_e_uma_so_alteracao [320 ms]
+  Com falha Alteracao_valida_responde_200_com_etag_novo_e_data_de_alteracao_sem_mexer_nos_dados_fiscais [18 ms]
+  Com falha Corpo_ilegivel_com_campo_a_mais_ou_status_desconhecido_responde_400_e_os_dados_ficam_intactos("{\"status\":\"Reviewed\",\"number\":\"9\"}"
+  Com falha Corpo_ilegivel_com_campo_a_mais_ou_status_desconhecido_responde_400_e_os_dados_ficam_intactos("{\"status\":\"Reviewed\",\"status\":\"Revie
+  Com falha Corpo_ilegivel_com_campo_a_mais_ou_status_desconhecido_responde_400_e_os_dados_ficam_intactos("{\"status\":\"Foo\"}") [4 ms]
+  Com falha Corpo_ilegivel_com_campo_a_mais_ou_status_desconhecido_responde_400_e_os_dados_ficam_intactos("{\"status\":1}") [9 ms]
+  Com falha Corpo_ilegivel_com_campo_a_mais_ou_status_desconhecido_responde_400_e_os_dados_ficam_intactos("{\"status\":null}") [9 ms]
+  Com falha Corpo_ilegivel_com_campo_a_mais_ou_status_desconhecido_responde_400_e_os_dados_ficam_intactos("{}") [7 ms]
+  Com falha Corpo_ilegivel_com_campo_a_mais_ou_status_desconhecido_responde_400_e_os_dados_ficam_intactos("[]") [7 ms]
+  Com falha Corpo_ilegivel_com_campo_a_mais_ou_status_desconhecido_responde_400_e_os_dados_ficam_intactos("isto não é json") [6 ms]
+  Com falha Corpo_ilegivel_com_campo_a_mais_ou_status_desconhecido_responde_400_e_os_dados_ficam_intactos("") [8 ms]
+  Com falha Inexistente_responde_404_e_excluido_responde_410_mesmo_com_versao_antiga [9 ms]
+  Com falha Repetir_o_status_ou_pedir_received_responde_422 [8 ms]
+  Com falha Sem_if_match_responde_428_e_nada_muda [8 ms]
+  Com falha Versao_antiga_asterisco_valor_fraco_e_valor_ilegivel_respondem_412_e_nada_muda [13 ms]
+Com falha! – Com falha:    15, Aprovado:     0, Ignorado:     0, Total:    15, Duração: 689 ms - FiscalDocuments.IntegrationTests.dll (net10.0)
