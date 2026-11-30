@@ -6,7 +6,11 @@ public static class OpenApiExtensions
 {
     public static IServiceCollection AddFiscalOpenApi(this IServiceCollection services)
     {
-        services.AddOpenApi(options => options.AddDocumentTransformer<BearerSecuritySchemeTransformer>());
+        services.AddOpenApi(options =>
+        {
+            options.AddDocumentTransformer<BearerSecuritySchemeTransformer>();
+            options.AddOperationTransformer<ETagHeaderTransformer>();
+        });
 
         return services;
     }

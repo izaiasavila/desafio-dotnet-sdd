@@ -74,6 +74,10 @@ namespace FiscalDocuments.Infrastructure.Persistence.Migrations
                         .HasColumnType("bytea")
                         .HasColumnName("content_sha256");
 
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
                     b.Property<DateOnly>("IssueDate")
                         .HasColumnType("date")
                         .HasColumnName("issue_date");
@@ -133,7 +137,34 @@ namespace FiscalDocuments.Infrastructure.Persistence.Migrations
                         .HasColumnType("text")
                         .HasColumnName("type");
 
+                    b.Property<DateTimeOffset?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("AccessKeyHash")
+                        .HasDatabaseName("ix_documents_access_key_hash");
+
+                    b.HasIndex("IssueDate")
+                        .HasDatabaseName("ix_documents_issue_date");
+
+                    b.HasIndex("IssuerDocumentHash")
+                        .HasDatabaseName("ix_documents_issuer_hash");
+
+                    b.HasIndex("RecipientDocumentHash")
+                        .HasDatabaseName("ix_documents_recipient_hash");
+
+                    b.HasIndex("IssuedAt", "Id")
+                        .IsDescending()
+                        .HasDatabaseName("ix_documents_list")
+                        .HasFilter("deleted_at IS NULL");
 
                     b.HasIndex("Type", "AccessKeyHash")
                         .IsUnique()

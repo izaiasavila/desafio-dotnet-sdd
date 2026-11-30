@@ -1,0 +1,9 @@
+# Vermelho da fase Foundational (T005): testes T002 a T004 antes do código    Data: 2026-11-30
+# Resultado: a compilação falha porque a transição, o formato da chave e a validação dos filtros ainda não existem.
+
+tests/FiscalDocuments.UnitTests/Documents/DocumentStatusTransitionTests.cs(14,30): error CS0117: "DocumentStatus" não contém uma definição para "Reviewed"
+tests/FiscalDocuments.UnitTests/Documents/DocumentStatusTransitionTests.cs(14,55): error CS0117: "DocumentStatus" não contém uma definição para "Reviewed"
+tests/FiscalDocuments.UnitTests/Documents/DocumentStatusTransitionTests.cs(15,30): error CS0117: "DocumentStatus" não contém uma definição para "Reviewed"
+tests/FiscalDocuments.UnitTests/Documents/ListDocumentsQueryTests.cs(1,45): error CS0234: O nome de tipo ou namespace "ListDocuments" não existe no namespace "FiscalDocuments.Application.Documents" (você está sem uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Documents/ListDocumentsQueryTests.cs(9,20): error CS0246: O nome do tipo ou do namespace "ListDocumentsQuery" não pode ser encontrado (está faltando uma diretiva using ou uma referência de assembly?)
+    5 Erro(s)

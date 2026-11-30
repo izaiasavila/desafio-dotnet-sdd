@@ -19,13 +19,16 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
     private readonly string _environment;
     private readonly IReadOnlyDictionary<string, string?> _configuration;
     private readonly Action<IServiceCollection>? _configureServices;
+    private readonly EncryptionKeys? _encryption;
 
     public ApiFactory(
         string? connectionString = null,
         string environment = "Development",
         IReadOnlyDictionary<string, string?>? configuration = null,
-        Action<IServiceCollection>? configureServices = null)
+        Action<IServiceCollection>? configureServices = null,
+        EncryptionKeys? encryption = null)
     {
+        _encryption = encryption;
         _connectionString = connectionString;
         _environment = environment;
         _configuration = configuration ?? new Dictionary<string, string?>();
@@ -55,11 +58,17 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
             {
                 ["Authentication:Schemes:Bearer:ValidIssuer"] = TestTokens.Issuer,
                 ["Authentication:Schemes:Bearer:ValidAudiences:0"] = TestTokens.Audience,
-                [$"Encryption:Keys:{TestKeys.ActiveKeyId}"] = Convert.ToBase64String(TestKeys.CipherKey),
-                ["Encryption:ActiveKeyId"] = TestKeys.ActiveKeyId,
+                ["Encryption:ActiveKeyId"] = _encryption?.ActiveKeyId ?? TestKeys.ActiveKeyId,
                 ["Encryption:IndexKey"] = Convert.ToBase64String(TestKeys.IndexKey),
                 ["RateLimiting:UploadsPerMinute"] = "100000",
             };
+
+            var cipherKeys = _encryption?.Keys ?? new Dictionary<string, byte[]> { [TestKeys.ActiveKeyId] = TestKeys.CipherKey };
+
+            foreach (var (id, key) in cipherKeys)
+            {
+                defaults[$"Encryption:Keys:{id}"] = Convert.ToBase64String(key);
+            }
 
             if (_connectionString is not null)
             {
@@ -79,3 +88,6 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
         });
     }
 }
+
+/// <summary>Um conjunto próprio de chaves de cifra, para o teste simular a chave que saiu da configuração.</summary>
+public sealed record EncryptionKeys(string ActiveKeyId, IReadOnlyDictionary<string, byte[]> Keys);

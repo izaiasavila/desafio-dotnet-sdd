@@ -1,0 +1,6 @@
+# Verde da US3 (T030)    Data: 2026-11-30
+Aprovado!  – Com falha:     0, Aprovado:    18, Ignorado:     0, Total:    18, Duração: 146 ms - FiscalDocuments.ArchitectureTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   260, Ignorado:     0, Total:   260, Duração: 2 s - FiscalDocuments.UnitTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   136, Ignorado:     0, Total:   136, Duração: 35 s - FiscalDocuments.IntegrationTests.dll (net10.0)
+# Desvio do plano: o log do caso de uso não podia usar ILogger na Application (o pacote de abstrações não chega por via transitiva, e o plano diz sem pacote novo).
+# Solução: porta IDocumentAuditLog na Application, implementada na Infrastructure. O teste unitário de T025, ainda não commitado, passou a conferir a porta.

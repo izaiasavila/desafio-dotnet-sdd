@@ -1,0 +1,6 @@
+# US6 (T053)    Data: 2026-11-30
+# Os escopos e o registro de falha nasceram nas histórias anteriores; esta rodada diz o que falha e o que já passa.
+  Com falha Um_fluxo_completo_nao_deixa_dado_pessoal_nem_segredo_em_log_ou_em_corpo_de_erro_e_deixa_o_registro_de_acesso [439 ms]
+  Com falha Cada_operacao_documenta_os_codigos_de_resposta_do_contrato [47 ms]
+  Com falha O_documento_traz_as_cinco_operacoes_com_os_filtros_e_os_cabecalhos [2 ms]
+Com falha! – Com falha:     3, Aprovado:    16, Ignorado:     0, Total:    19, Duração: 1 s - FiscalDocuments.IntegrationTests.dll (net10.0)

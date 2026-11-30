@@ -1,4 +1,5 @@
 using FiscalDocuments.Application.Documents.Ports;
+using FiscalDocuments.Infrastructure.Logging;
 using FiscalDocuments.Infrastructure.Persistence;
 using FiscalDocuments.Infrastructure.Security;
 using FiscalDocuments.Infrastructure.Xml;
@@ -19,6 +20,9 @@ public static class DependencyInjection
             options.UseNpgsql(configuration.GetConnectionString(ConnectionStringName)));
 
         services.AddScoped<IDocumentStore, DocumentStore>();
+        services.AddScoped<IDocumentQueries, DocumentQueries>();
+        services.AddScoped<IDocumentCommands, DocumentCommands>();
+        services.AddSingleton<IDocumentAuditLog, DocumentAuditLog>();
         services.AddSingleton<IFiscalXmlReader, FiscalXmlReader>();
 
         return services;

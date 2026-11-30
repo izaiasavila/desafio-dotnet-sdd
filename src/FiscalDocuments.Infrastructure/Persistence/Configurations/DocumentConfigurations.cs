@@ -27,10 +27,22 @@ internal sealed class DocumentRowConfiguration : IEntityTypeConfiguration<Docume
         builder.Property(row => row.ContentSha256).HasColumnName("content_sha256").IsRequired();
         builder.Property(row => row.Status).HasColumnName("status").IsRequired();
         builder.Property(row => row.ReceivedAt).HasColumnName("received_at");
+        builder.Property(row => row.UpdatedAt).HasColumnName("updated_at");
+        builder.Property(row => row.DeletedAt).HasColumnName("deleted_at");
+        builder.Property(row => row.Version).IsRowVersion();
 
         builder.HasIndex(row => new { row.Type, row.AccessKeyHash })
             .IsUnique()
             .HasDatabaseName("ux_documents_type_access_key_hash");
+
+        builder.HasIndex(row => new { row.IssuedAt, row.Id })
+            .IsDescending(true, true)
+            .HasFilter("deleted_at IS NULL")
+            .HasDatabaseName("ix_documents_list");
+        builder.HasIndex(row => row.IssueDate).HasDatabaseName("ix_documents_issue_date");
+        builder.HasIndex(row => row.IssuerDocumentHash).HasDatabaseName("ix_documents_issuer_hash");
+        builder.HasIndex(row => row.RecipientDocumentHash).HasDatabaseName("ix_documents_recipient_hash");
+        builder.HasIndex(row => row.AccessKeyHash).HasDatabaseName("ix_documents_access_key_hash");
 
         builder.HasOne(row => row.Content)
             .WithOne()

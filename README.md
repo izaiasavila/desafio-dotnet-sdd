@@ -42,6 +42,72 @@ curl -i -H "Authorization: Bearer $TOKEN" -F "file=@docs/exemplos/nfe.xml" http:
 
 A resposta é 201 com o `id` e a chave de acesso. Reenviar o mesmo arquivo responde 200 com o mesmo `id`. O limite é de 100 envios por minuto por cliente (`RateLimiting:UploadsPerMinute`).
 
+### Consultar e manter os documentos
+
+Crie um token com os quatro escopos (`--scope documents:read --scope documents:write --scope documents:delete --scope documents:xml`). Os exemplos supõem `TOKEN` com ele e um documento enviado, com o `id` em `ID`.
+
+Listar, com filtros e paginação (ordem fixa: emissão do mais recente para o mais antigo):
+
+```bash
+curl -s -H "Authorization: Bearer $TOKEN" "http://localhost:5080/api/documents?type=Nfe&issuerUf=PE&issueDateFrom=2026-05-10&issueDateTo=2026-05-10&pageSize=20"
+```
+
+```json
+{
+  "items": [
+    {
+      "id": "0193c5a2-7b1e-7c3a-9d4f-5e6a7b8c9d0e",
+      "type": "Nfe",
+      "accessKey": "26260511222333000181550010000001231123456780",
+      "number": "123",
+      "series": "1",
+      "issuedAt": "2026-05-10T17:30:00+00:00",
+      "issueDate": "2026-05-10",
+      "issuerDocument": "11222333000181",
+      "issuerUf": "PE",
+      "recipientDocument": "***.654.321-**",
+      "totalAmount": 1500.00,
+      "status": "Received",
+      "receivedAt": "2026-11-30T10:00:00+00:00"
+    }
+  ],
+  "page": 1,
+  "pageSize": 20,
+  "totalItems": 1,
+  "totalPages": 1
+}
+```
+
+Os filtros `issuer`, `recipient` (CPF ou CNPJ, com ou sem pontuação, completos) e `accessKey` (chave inteira, sem prefixo) comparam o valor de busca. O CPF e a chave que o contém saem sempre mascarados. Um CPF na URL pode ficar em log de proxy ou no histórico do navegador: a API não o registra, mas o risco existe fora dela.
+
+Ver o detalhe, com a versão no cabeçalho `ETag`:
+
+```bash
+curl -i -H "Authorization: Bearer $TOKEN" http://localhost:5080/api/documents/$ID
+# HTTP/1.1 200 OK
+# ETag: "1234"
+```
+
+Baixar o XML original, idêntico ao enviado (`documents:xml`, sem cache):
+
+```bash
+curl -s -H "Authorization: Bearer $TOKEN" http://localhost:5080/api/documents/$ID/xml -o "$ID.xml"
+```
+
+Alterar o status, com a versão lida no detalhe (`If-Match` é obrigatório; só vale `Received` para `Reviewed`):
+
+```bash
+curl -i -X PATCH -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' -H 'If-Match: "1234"' -d '{"status":"Reviewed"}' http://localhost:5080/api/documents/$ID
+# 200 com o documento e um ETag novo; 412 se a versão mudou; 428 sem If-Match; 422 se a transição não vale
+```
+
+Excluir sem apagar o registro (`If-Match` opcional; repetir também responde 204):
+
+```bash
+curl -i -X DELETE -H "Authorization: Bearer $TOKEN" http://localhost:5080/api/documents/$ID
+# 204. Depois: detalhe, XML e alteração respondem 410, a lista não traz o documento e reenviar o mesmo XML responde 409.
+```
+
 ## Com Docker
 
 Suba o PostgreSQL e o RabbitMQ:
@@ -104,15 +170,15 @@ Com essas duas variáveis definidas, os testes não usam o Docker.
 
 ## Situação
 
-Em construção. A fundação (001) está no ar e a ingestão (002) está em revisão: a API recebe NF-e, CT-e e NFS-e, guarda o XML cifrado e o CPF protegido e deixa o evento pronto para sair. Ainda não lista nem publica.
+Em construção. A fundação (001) está no ar e a ingestão (002) está no ar. A gerência (003) está em revisão: a API recebe NF-e, CT-e e NFS-e, guarda o XML cifrado e o CPF protegido, lista e filtra, mostra o detalhe, baixa o XML, altera o status e exclui sem apagar. Ainda não publica o evento.
 
 | Etapa | Situação |
 |---|---|
 | Plano aprovado ([docs/estudo-de-caso/plano-aprovado.md](docs/estudo-de-caso/plano-aprovado.md)) | feito |
 | Constitution, [arquitetura](docs/arquitetura.md), [roadmap](ROADMAP.md) e [ADRs](docs/adr) | feito |
 | 001 Fundação | feito |
-| 002 Ingestão de documentos | em revisão |
-| 003 Gerenciamento de documentos | a fazer |
+| 002 Ingestão de documentos | feito |
+| 003 Gerenciamento de documentos | em revisão |
 | 004 Processamento assíncrono | a fazer |
 | 005 Qualidade e performance | a fazer |
 | 006 Entrega | a fazer |

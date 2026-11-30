@@ -18,10 +18,10 @@ public sealed class DocumentStore(FiscalDocumentsDbContext context) : IDocumentS
 
         var row = await context.Documents.AsNoTracking()
             .Where(document => document.Type == typeName && document.AccessKeyHash == accessKeyHash)
-            .Select(document => new { document.Id, document.AccessKey, document.ContentSha256 })
+            .Select(document => new { document.Id, document.AccessKey, document.ContentSha256, document.DeletedAt })
             .FirstOrDefaultAsync(cancellationToken);
 
-        return row is null ? null : new ExistingDocument(row.Id, type, row.AccessKey, row.ContentSha256);
+        return row is null ? null : new ExistingDocument(row.Id, type, row.AccessKey, row.ContentSha256, row.DeletedAt is not null);
     }
 
     public async Task<AddOutcome> TryAddAsync(NewDocument document, CancellationToken cancellationToken)

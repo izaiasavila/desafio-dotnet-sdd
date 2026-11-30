@@ -37,6 +37,13 @@ public sealed class DocumentRow
 
     public DateTimeOffset ReceivedAt { get; set; }
 
+    public DateTimeOffset? UpdatedAt { get; set; }
+
+    public DateTimeOffset? DeletedAt { get; set; }
+
+    /// <summary>A coluna de sistema <c>xmin</c> do PostgreSQL: muda a cada <c>UPDATE</c> da linha.</summary>
+    public uint Version { get; set; }
+
     public DocumentContentRow? Content { get; set; }
 }
 

@@ -23,6 +23,10 @@ public readonly record struct AccessKey
 
     public string Display => ContainsCpf ? Masked() : Value;
 
+    /// <summary>Confere só o formato de 44 ou 50 posições, sem o prefixo, para quem filtra por chave.</summary>
+    public static bool IsValidFormat(string? raw) =>
+        raw is not null && (DocumentPatterns.NfeOrCteKey().IsMatch(raw) || DocumentPatterns.NfseKey().IsMatch(raw));
+
     public static bool TryCreate(DocumentType type, string? raw, bool issuerIsCpf, out AccessKey key)
     {
         key = default;

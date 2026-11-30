@@ -1,0 +1,12 @@
+# Vermelho da US2 (T020)    Data: 2026-11-30
+# 1) Unidade: não compila, o GetDocumentHandler não existe.
+tests/FiscalDocuments.UnitTests/Documents/GetDocumentHandlerTests.cs(1,45): error CS0234: O nome de tipo ou namespace "GetDocument" não existe no namespace "FiscalDocuments.Application.Documents" (você está sem uma referência de assembly?)
+
+# 2) Integração do detalhe:
+  Com falha Cada_tipo_tem_detalhe [264 ms]
+  Com falha Documento_excluido_responde_410 [27 ms]
+  Com falha Documento_existente_responde_200_com_os_dados_o_etag_forte_e_cache_privado [9 ms]
+  Com falha Identificador_inexistente_ou_invalido_responde_404 [6 ms]
+  Com falha O_cpf_e_a_chave_com_cpf_saem_mascarados [5 ms]
+  Com falha O_location_do_201_do_envio_leva_a_um_detalhe_que_responde_200 [6 ms]
+Com falha! – Com falha:     6, Aprovado:     0, Ignorado:     0, Total:     6, Duração: 321 ms - FiscalDocuments.IntegrationTests.dll (net10.0)

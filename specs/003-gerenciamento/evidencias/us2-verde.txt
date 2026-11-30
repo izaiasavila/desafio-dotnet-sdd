@@ -1,0 +1,4 @@
+# Verde da US2 (T024)    Data: 2026-11-30
+Aprovado!  – Com falha:     0, Aprovado:    18, Ignorado:     0, Total:    18, Duração: 154 ms - FiscalDocuments.ArchitectureTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   255, Ignorado:     0, Total:   255, Duração: 1 s - FiscalDocuments.UnitTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   131, Ignorado:     0, Total:   131, Duração: 35 s - FiscalDocuments.IntegrationTests.dll (net10.0)
