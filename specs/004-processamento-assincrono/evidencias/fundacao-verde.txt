@@ -1,0 +1,9 @@
+# Verde da fase Foundational (T014)    Data: 2026-11-30
+Aprovado!  – Com falha:     0, Aprovado:    18, Ignorado:     0, Total:    18, Duração: 171 ms - FiscalDocuments.ArchitectureTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   353, Ignorado:     0, Total:   353, Duração: 2 s - FiscalDocuments.UnitTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   177, Ignorado:     0, Total:   177, Duração: 42 s - FiscalDocuments.IntegrationTests.dll (net10.0)
+
+# Antes do verde:
+# - revisão externa (intervenção 24) mudou FR-017; o teste de sanitização, ainda não commitado, passou a esperar só GUID e só DocumentReceived.
+# - caso meu errado: '01.5' não é JSON válido (json_invalido é o certo); trocado por um número de 17 dígitos.
+# - a referência do Worker no projeto de unidade copiava o appsettings.json do Worker sobre o da Api e quebrou um teste da 002 (sem alterar o teste): a referência saiu, e as opções do Worker vão para a Infrastructure.

@@ -76,5 +76,12 @@ internal sealed class OutboxMessageRowConfiguration : IEntityTypeConfiguration<O
         builder.Property(row => row.Payload).HasColumnName("payload").HasColumnType("jsonb").IsRequired();
         builder.Property(row => row.CreatedAt).HasColumnName("created_at");
         builder.Property(row => row.SentAt).HasColumnName("sent_at");
+
+        builder.HasIndex(row => new { row.CreatedAt, row.Id })
+            .HasFilter("sent_at IS NULL")
+            .HasDatabaseName("ix_outbox_pending");
+        builder.HasIndex(row => row.SentAt)
+            .HasFilter("sent_at IS NOT NULL")
+            .HasDatabaseName("ix_outbox_sent_at");
     }
 }

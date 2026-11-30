@@ -3,7 +3,6 @@ using FiscalDocuments.Api.Configuration;
 using FiscalDocuments.Api.Documents;
 using FiscalDocuments.Api.Endpoints;
 using FiscalDocuments.Api.Errors;
-using FiscalDocuments.Api.Health;
 using FiscalDocuments.Api.OpenApi;
 using FiscalDocuments.Api.RateLimiting;
 using FiscalDocuments.Application;

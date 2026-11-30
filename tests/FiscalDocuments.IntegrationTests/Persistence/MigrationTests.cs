@@ -5,7 +5,7 @@ namespace FiscalDocuments.IntegrationTests.Persistence;
 
 public sealed class MigrationTests
 {
-    private static readonly string[] ExpectedMigrations = ["Fundacao", "Ingestao", "Gerenciamento"];
+    private static readonly string[] ExpectedMigrations = ["Fundacao", "Ingestao", "Gerenciamento", "ProcessamentoAssincrono"];
 
     private static void AssertExpected(List<string> applied, string because = "")
     {

@@ -112,7 +112,7 @@ src/
 │   ├── Summaries/GetSummary/           # consulta do resumo de um dia
 │   └── Documents/Ports/                # + IOutboxStore, IEventPublisher, ISummaryStore, IDaySummaryQueries
 ├── FiscalDocuments.Infrastructure/
-│   ├── Messaging/                      # conexão resiliente, topologia, publicador, consumidor, reprocessamento, saúde do broker
+│   ├── Messaging/                      # conexão resiliente, topologia, publicador, consumidor, reprocessamento, saúde do broker, opções e validadores do Worker
 │   ├── Health/                         # + HealthEndpoints (movido da Api)
 │   └── Persistence/                    # OutboxStore, SummaryStore, DaySummaryQueries, migration ProcessamentoAssincrono
 ├── FiscalDocuments.Api/
