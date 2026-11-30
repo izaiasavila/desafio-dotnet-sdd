@@ -16,4 +16,16 @@ public static class DependencyInjection
 
         return services;
     }
+
+    /// <summary>
+    /// Aplica as migrations pendentes. O EF Core pega um lock do banco antes de migrar, então
+    /// dois processos subindo juntos aplicam cada migration uma vez só.
+    /// </summary>
+    public static async Task ApplyMigrationsAsync(this IServiceProvider services)
+    {
+        await using var scope = services.CreateAsyncScope();
+        var context = scope.ServiceProvider.GetRequiredService<FiscalDocumentsDbContext>();
+
+        await context.Database.MigrateAsync();
+    }
 }

@@ -1,21 +1,33 @@
 using FiscalDocuments.Api.Authentication;
+using FiscalDocuments.Api.Configuration;
 using FiscalDocuments.Api.Endpoints;
 using FiscalDocuments.Api.Errors;
+using FiscalDocuments.Api.Health;
 using FiscalDocuments.Application;
+using FiscalDocuments.Infrastructure;
+using FiscalDocuments.Infrastructure.Health;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddFiscalConfiguration();
 builder.Services.AddApplication();
+builder.Services.AddPersistence(builder.Configuration);
 builder.Services.AddFiscalAuthentication();
 builder.Services.AddFiscalErrors();
+builder.Services.AddFiscalHealth<DatabaseHealthCheck>();
 
 var app = builder.Build();
+
+// Configuração inválida derruba a subida aqui, antes de tocar no banco e de atender qualquer chamada.
+app.Services.ValidateFiscalConfiguration();
+await app.Services.ApplyMigrationsAsync();
 
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 app.UseAuthentication();
 app.UseAuthorization();
 
+app.MapHealth();
 app.MapApiEndpoints();
 
 // Rota que não existe responde 404 em ProblemDetails, mesmo sem token. Sem isto, a política padrão
