@@ -1,0 +1,12 @@
+# Vermelho da US2 (T028)    Data: 2026-11-30
+# 1) Unidade: não compila, o comando AddToSummary não existe.
+tests/FiscalDocuments.UnitTests/Messaging/AddToSummaryHandlerTests.cs(2,35): error CS0234: O nome de tipo ou namespace "Summaries" não existe no namespace "FiscalDocuments.Application" (você está sem uma referência de assembly?)
+
+# 2) Integração (o Worker ainda não consome):
+  Com falha Eventos_simultaneos_do_mesmo_dia_somam_exato_e_repetidos_somam_uma_vez [21 s]
+  Com falha Eventos_de_dias_tipos_e_ufs_diferentes_somam_a_quantidade_e_o_valor_exatos [20 s]
+  Com falha Falha_ao_gravar_a_soma_desfaz_o_registro_do_documento_e_a_mensagem_e_somada_depois_que_a_causa_some [21 s]
+  Com falha O_mesmo_documento_com_identificadores_de_mensagem_diferentes_soma_uma_vez_so [20 s]
+  Com falha Um_documento_excluido_depois_continua_contado [20 s]
+  Com falha Valores_grandes_somam_exatos_sem_estourar [20 s]
+Com falha! – Com falha:     6, Aprovado:     0, Ignorado:     0, Total:     6, Duração: 2 m 4 s - FiscalDocuments.IntegrationTests.dll (net10.0)

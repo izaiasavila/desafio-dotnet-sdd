@@ -44,7 +44,7 @@ public sealed class IngestionMigrationTests
             second.CreateClient().Dispose();
         }
 
-        (await ColumnAsync(database.ConnectionString, "SELECT \"MigrationId\" FROM \"__EFMigrationsHistory\"")).Should().HaveCount(3);
+        (await ColumnAsync(database.ConnectionString, "SELECT \"MigrationId\" FROM \"__EFMigrationsHistory\"")).Should().HaveCount(4);
         (await ColumnAsync(database.ConnectionString, "SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' ORDER BY 1")).Should().Equal(tables);
     }
 }

@@ -1,0 +1,39 @@
+# Quickstart da 004 executado em 2026-11-30 contra a API, o Worker, o PostgreSQL e o RabbitMQ do docker compose.
+# Primeira tentativa: o Worker não subiu com 'dotnet run --project src/FiscalDocuments.Worker' (ambiente de produção sem launchSettings, então sem as conexões do appsettings.Development.json; a validação recusou citando as duas chaves). Correção: perfil de desenvolvimento em Properties/launchSettings.json. Esta é a segunda tentativa, completa.
+
+## 1. Enviar com o Worker parado
+uma NF-e nova: 201
+eventos pendentes no outbox (inclusive os das validações anteriores, sem Worker): 10
+
+## 2. Ligar o Worker
+live: Healthy 200
+ready: Healthy 200
+eventos pendentes depois do Worker: 0
+documentos somados: 10
+GET /api/summaries?date=2026-05-10: {"date":"2026-05-10","totalCount":7,"totalAmount":5782.00,"items":[{"type":"Cte","issuerUf":"PE","documentCount":4,"totalAmount":1282.00},{"type":"Nfe","issuerUf":"PE","documentCount":3,"totalAmount":4500.00}]}
+
+## 3. Idempotência: o mesmo evento publicado de novo pelo painel do broker
+publicação: {"routed":true}
+documentos no resumo antes: 10, depois: 10
+
+## 4. Mensagem fora do contrato, com um CPF no corpo, no identificador e um nome no tipo
+publicação: {"routed":true}
+rejeitada: corpo='' message_id=c50cd5b8-462b-4ad3-967d-afd1f90565a3 type=unknown motivo=campo_a_mais
+CPF no log do Worker: 0 ocorrências
+
+## 5. Broker fora do ar
+ready sem broker: Unhealthy 503
+live sem broker: Healthy 200
+envio pela API sem broker: 409 (o XML do teste trocou só o número, não a chave, e colidiu com a NF-e do passo 1 com outro conteúdo; o que o passo prova é a API respondendo com o broker parado)
+ready depois que o broker voltou: Healthy, 6s depois do start do contêiner
+eventos pendentes depois da volta: 0
+
+## 6. Reprocessar (falha provocada com o resumo bloqueado no banco)
+publicação: {"routed":true}
+(esperas padrão de 10 s, 1 min e 5 min; aguardando a fila de erro)
+mensagens na fila de erro: 1 (depois de 359 s)
+reprocess-errors: Mensagens devolvidas da fila de erro: 1
+resumo de 2026-05-20: 1 documento(s)
+rejeitadas continuam na fila: 1
+
+# Tempo total: 412s

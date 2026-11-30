@@ -4,7 +4,7 @@ Data: 2026-11-30
 
 ## Status
 
-Aceito para a API na 001. A parte do Worker é ratificada na 004.
+Aceito para a API na 001 e para o Worker na 004. A porta do Worker é `Worker:Health:Port` (5090 por padrão). O pronto do Worker testa o banco, com o limite de 3 segundos, e se a conexão com o RabbitMQ está aberta, sem tentar conectar. O código dos endpoints é o mesmo da API, em `FiscalDocuments.Infrastructure.Health`.
 
 ## Contexto
 

@@ -1,0 +1,9 @@
+# Verde da US4 (T050)    Data: 2026-11-30
+Aprovado!  – Com falha:     0, Aprovado:   371, Ignorado:     0, Total:   371, Duração: 1 s - FiscalDocuments.UnitTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:    18, Ignorado:     0, Total:    18, Duração: 115 ms - FiscalDocuments.ArchitectureTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   211, Ignorado:     0, Total:   211, Duração: 1 m 29 s - FiscalDocuments.IntegrationTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   211, Ignorado:     0, Total:   211, Duração: 1 m 29 s - FiscalDocuments.IntegrationTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   211, Ignorado:     0, Total:   211, Duração: 1 m 29 s - FiscalDocuments.IntegrationTests.dll (net10.0)
+
+# Três rodadas seguidas da integração, depois do problema da US3.
+# Ajuste de contrato antes do verde: o RabbitMQ.Client acrescenta x-dotnet-pub-seq-no (número de sequência do acompanhamento de confirmações) a toda publicação com confirmação. Spec FR-014, contrato de mensageria e pesquisa passaram a citá-lo; os dois testes novos desta fase passaram a aceitá-lo e a exigir que seja número.

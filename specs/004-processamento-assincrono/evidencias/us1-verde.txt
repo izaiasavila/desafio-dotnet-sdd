@@ -1,0 +1,7 @@
+# Verde da US1 (T024)    Data: 2026-11-30
+Aprovado!  – Com falha:     0, Aprovado:    18, Ignorado:     0, Total:    18, Duração: 155 ms - FiscalDocuments.ArchitectureTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   356, Ignorado:     0, Total:   356, Duração: 2 s - FiscalDocuments.UnitTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   182, Ignorado:     0, Total:   182, Duração: 50 s - FiscalDocuments.IntegrationTests.dll (net10.0)
+
+# Achado na implementação: a validação dos serviços na subida recusou a Api (exigia o publicador do broker) e o Worker (exigia o leitor de XML e a cifra), porque o MediatR registrava todos os casos de uso nos dois processos.
+# Correção: AddApplication com filtro; a Api registra os seus casos de uso e o Worker só os de Outbox e AddToSummary.

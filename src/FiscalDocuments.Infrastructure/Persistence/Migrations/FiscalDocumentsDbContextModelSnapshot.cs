@@ -22,6 +22,33 @@ namespace FiscalDocuments.Infrastructure.Persistence.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("FiscalDocuments.Infrastructure.Persistence.Rows.DailySummaryRow", b =>
+                {
+                    b.Property<DateOnly>("Day")
+                        .HasColumnType("date")
+                        .HasColumnName("day");
+
+                    b.Property<string>("Type")
+                        .HasColumnType("text")
+                        .HasColumnName("type");
+
+                    b.Property<string>("IssuerUf")
+                        .HasColumnType("char(2)")
+                        .HasColumnName("issuer_uf");
+
+                    b.Property<long>("DocumentCount")
+                        .HasColumnType("bigint")
+                        .HasColumnName("document_count");
+
+                    b.Property<decimal>("TotalAmount")
+                        .HasColumnType("numeric(28,2)")
+                        .HasColumnName("total_amount");
+
+                    b.HasKey("Day", "Type", "IssuerUf");
+
+                    b.ToTable("daily_summaries", (string)null);
+                });
+
             modelBuilder.Entity("FiscalDocuments.Infrastructure.Persistence.Rows.DocumentContentRow", b =>
                 {
                     b.Property<Guid>("DocumentId")
@@ -199,7 +226,26 @@ namespace FiscalDocuments.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("SentAt")
+                        .HasDatabaseName("ix_outbox_sent_at")
+                        .HasFilter("sent_at IS NOT NULL");
+
+                    b.HasIndex("CreatedAt", "Id")
+                        .HasDatabaseName("ix_outbox_pending")
+                        .HasFilter("sent_at IS NULL");
+
                     b.ToTable("outbox_messages", (string)null);
+                });
+
+            modelBuilder.Entity("FiscalDocuments.Infrastructure.Persistence.Rows.SummarizedDocumentRow", b =>
+                {
+                    b.Property<Guid>("DocumentId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("document_id");
+
+                    b.HasKey("DocumentId");
+
+                    b.ToTable("summarized_documents", (string)null);
                 });
 
             modelBuilder.Entity("FiscalDocuments.Infrastructure.Persistence.Rows.DocumentContentRow", b =>

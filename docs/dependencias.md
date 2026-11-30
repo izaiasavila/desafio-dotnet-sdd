@@ -27,7 +27,7 @@ Atualizar um pacote é uma mudança explícita: mude a versão no `Directory.Pac
 | Testcontainers | 4.17.0 | MIT | IntegrationTests |
 | Testcontainers.PostgreSql | 4.17.0 | MIT | IntegrationTests |
 | Testcontainers.RabbitMq | 4.17.0 | MIT | IntegrationTests |
-| RabbitMQ.Client | 7.2.2 | Apache-2.0 OR MPL-2.0 | IntegrationTests, só para provar o broker |
+| RabbitMQ.Client | 7.2.2 | Apache-2.0 OR MPL-2.0 | Infrastructure e IntegrationTests |
 | NetArchTest.Rules | 1.3.2 | MIT | ArchitectureTests |
 
 O `MediatR` 12.5.0 e o `FluentAssertions` 7.2.2 são as últimas versões com licença Apache-2.0. As versões seguintes passaram a licença comercial (ADR 5, ADR 21).

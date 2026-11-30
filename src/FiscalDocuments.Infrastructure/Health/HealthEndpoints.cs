@@ -1,8 +1,13 @@
+using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Routing;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 
-namespace FiscalDocuments.Api.Health;
+namespace FiscalDocuments.Infrastructure.Health;
 
+/// <summary>A saúde da Api e do Worker, com o mesmo código: só o estado, em texto simples, sem detalhe (ADR 20).</summary>
 public static class HealthEndpoints
 {
     public const string ReadyTag = "ready";

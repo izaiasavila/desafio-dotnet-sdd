@@ -18,8 +18,8 @@ Cada feature passa pelo fluxo do [CLAUDE.md](CLAUDE.md): spec, plano, tarefas, i
 | 000 constitution, arquitetura, roadmap, ADRs e templates | todos, como desenho | | | feito (PR #1) |
 | 001-fundacao | R5, R9, O2 | 5, 18, 20 (API) | | feito (PR #2) |
 | 002-ingestao | R1, R2, R6, R7 | 6, 17 | segurança | feito (PR #3) |
-| 003-gerenciamento | R4, R6 | 14 | segurança | em revisão |
-| 004-processamento-assincrono | R3, R7, R8 | 11, 12, 20 (Worker) | confiabilidade | a fazer |
+| 003-gerenciamento | R4, R6 | 14 | segurança | feito (PR #4) |
+| 004-processamento-assincrono | R3, R7, R8 | 11, 12, 20 (Worker) | confiabilidade | em revisão |
 | 005-qualidade-e-performance | O1 | | | a fazer |
 | 006-entrega | E1 a E5 | | | a fazer |
 
@@ -79,6 +79,13 @@ O evento sai para o RabbitMQ e vira resumo diário, com falhas tratadas.
 - prova de integridade depois da carga com duas instâncias de cada processo (arquitetura: Limites de desempenho)
 - matriz requisito → teste
 - auditoria de vulnerabilidades e licenças
+- ajustes de contrato e de operação apontados pela revisão externa de 2026-11-30 (`docs/estudo-de-caso/intervencoes.md`, intervenção 24), cada um com teste:
+  - envio que não é `multipart/form-data`, inclusive `application/x-www-form-urlencoded`, responde 415, como manda a 002 (FR-018); hoje o formulário URL-encoded cai no 400
+  - o OpenAPI do `POST /api/documents` declara o arquivo multipart e as respostas 201, 200 e de erro, para o envio funcionar pela tela de navegação
+  - parâmetro de consulta desconhecido na lista e no resumo responde 400, em vez de ser ignorado com um 200 sem o filtro
+  - a chave de busca (`Encryption:IndexKey`) pertence ao banco: o README diz que trocá-la num banco existente quebra a deduplicação, e um teste prova o reenvio depois de reiniciar a API com a mesma chave
+  - o `docker-compose.yml` publica o PostgreSQL e o RabbitMQ só em `127.0.0.1`, porque usam a credencial padrão das imagens
+  - o README diz que só o Worker usa o RabbitMQ e traz a justificativa do PostgreSQL do ADR 4 (R2)
 
 ### 006-entrega
 

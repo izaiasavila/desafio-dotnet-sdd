@@ -1,0 +1,8 @@
+# Vermelho da fase Foundational (T008): testes T005 a T007 antes do código    Data: 2026-11-30
+# Resultado: a compilação falha porque o contrato, a sanitização e a política de espera ainda não existem.
+
+tests/FiscalDocuments.UnitTests/Messaging/DocumentReceivedContractTests.cs(13,20): error CS0246: O nome do tipo ou do namespace "ContractResult" não pode ser encontrado (está faltando uma diretiva using ou uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Messaging/DocumentReceivedContractTests.cs(2,35): error CS0234: O nome de tipo ou namespace "Events" não existe no namespace "FiscalDocuments.Application" (você está sem uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Messaging/MessageSanitizerTests.cs(1,35): error CS0234: O nome de tipo ou namespace "Events" não existe no namespace "FiscalDocuments.Application" (você está sem uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Messaging/RetryPolicyTests.cs(1,35): error CS0234: O nome de tipo ou namespace "Events" não existe no namespace "FiscalDocuments.Application" (você está sem uma referência de assembly?)
+    4 Erro(s)
