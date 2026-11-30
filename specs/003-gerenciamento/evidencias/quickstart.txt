@@ -1,0 +1,47 @@
+# Quickstart da 003 executado em 2026-11-30. Chaves por variável de ambiente (nada no user-secrets nem no repositório).
+
+## 1. Enviar os exemplos
+nfe: 201
+cte: 201
+nfse: 201
+
+## 2. Listar e filtrar
+lista: 6 itens, 1 página(s)
+filtro tipo+UF+data: 2 ['Nfe', 'Nfe']
+filtro por CPF: 2 itens; CPF mostrado: ***.654.321-**
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"detail":"Há parâmetros da consulta fora do formato.","errors":{"pageSize":["Parâmetro pageSize fora do formato (inteiro de 1 a 100)."]},"code":"consulta.parametro_invalido","traceId":"00-e66c2028532652f1ac37ecfd3816c4b1-8f1b017ffce7ff7a-00"}
+pageSize=0: 400
+
+## 3. Detalhe e versão
+HTTP/1.1 200 OK
+Cache-Control: private
+ETag: "759"
+
+## 4. Baixar o XML
+HTTP/1.1 200 OK
+Content-Type: application/xml
+Cache-Control: no-store
+XML idêntico a docs/exemplos/nfe.xml
+
+## 5. Alterar o status
+PATCH com versão certa: 200
+repetir com a versão velha: 412
+sem If-Match: 428
+com a versão nova (já revisado): 422
+
+## 6. Excluir
+DELETE: 204
+DELETE de novo: 204
+detalhe: 410
+xml: 410
+reenvio da NF-e: 409
+NF-e na lista depois de excluir: 1
+
+## Logs da API (só o que menciona o caso de uso, para conferir o registro de acesso)
+documento 01a22c26-2948-77c3-8e97-f4cd26ce9197 baixado por <sub do token de desenvolvimento>.
+documento 01a22c26-2948-77c3-8e97-f4cd26ce9197 revisado por <sub do token de desenvolvimento>.
+documento 01a22c26-2948-77c3-8e97-f4cd26ce9197 excluído por <sub do token de desenvolvimento>.
+CPF do exemplo no log da API: 0 ocorrências
+
+# Tempo total do quickstart: 5s
+# O sub do token de desenvolvimento é o usuário da máquina e foi trocado por um marcador neste arquivo.

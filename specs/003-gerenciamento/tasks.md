@@ -253,7 +253,7 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 - [X] T059 [P] Atualizar o `ROADMAP.md` e a tabela de situação do `README.md`, e acrescentar ao `README.md` exemplos de requisição e resposta da lista, do detalhe, do download, da alteração e da exclusão (FR-025)
 - [X] T060 [P] Acrescentar a linha da 003 em `docs/estudo-de-caso/metricas.md` e as intervenções e prompts da feature em `docs/estudo-de-caso/`
 - [X] T061 [P] Criar `specs/003-gerenciamento/verificacoes.txt` com a linha do FR-025 (o README traz os exemplos das cinco operações) e a do SC-008 (a tabela de limites de `docs/arquitetura.md` tem a lista e o `ROADMAP.md` põe a medição na 005), já que o desempenho é medido na 005
-- [ ] T062 Executar a validação de `quickstart.md` passo a passo contra a API e o PostgreSQL reais e guardar as saídas e os tempos em `specs/003-gerenciamento/evidencias/quickstart.txt`
+- [X] T062 Executar a validação de `quickstart.md` passo a passo contra a API e o PostgreSQL reais e guardar as saídas e os tempos em `specs/003-gerenciamento/evidencias/quickstart.txt`
 
 ---
 
