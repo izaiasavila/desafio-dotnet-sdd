@@ -203,9 +203,9 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 - [X] T058 [P] Emendar `.specify/memory/constitution.md` para a versão 1.1.0 (MINOR): princípio II aceita o comando de verificação declarado como terceira evidência, a verificação do princípio VII passa a dizer que o PR não sai de rascunho sem as saídas, e a data de última emenda; preparar o relatório de impacto para a descrição do PR
 - [X] T059 [P] Atualizar `docs/arquitetura.md`: estrutura com `tools/`, `docs/dependencias.md` e `docker-compose.yml`, e a convenção do grupo de endpoints, conforme a seção Descobertas do plano
 - [X] T060 [P] Ratificar os ADRs 5, 18 e 20 (parte da API): status "Aceito"; ADR 5 com o erro 429 e sem o behavior de log; ADR 18 com a exceção dos contêineres locais; ADR 20 com o limite de 3 segundos e o corpo em texto simples. Ajustar o ADR 21 para licença com `OR` e licença declarada em `docs/dependencias.md`
-- [ ] T061 [P] Atualizar o `ROADMAP.md` (situação da 001) e o `README.md` (tabela de situação)
-- [ ] T062 [P] Acrescentar a linha da 001 em `docs/estudo-de-caso/metricas.md` e as intervenções e prompts da feature em `docs/estudo-de-caso/`
-- [ ] T063 Executar a validação de `quickstart.md` passo a passo e registrar os tempos medidos de SC-007 (clone até a suíte rodando) e SC-008 (suíte inteira), sem Docker e com Docker
+- [X] T061 [P] Atualizar o `ROADMAP.md` (situação da 001) e o `README.md` (tabela de situação)
+- [X] T062 [P] Acrescentar a linha da 001 em `docs/estudo-de-caso/metricas.md` e as intervenções e prompts da feature em `docs/estudo-de-caso/`
+- [X] T063 Executar a validação de `quickstart.md` passo a passo e registrar os tempos medidos de SC-007 (clone até a suíte rodando) e SC-008 (suíte inteira), sem Docker e com Docker
 
 ---
 

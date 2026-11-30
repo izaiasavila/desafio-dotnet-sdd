@@ -82,13 +82,13 @@ Com essas duas variáveis definidas, os testes não usam o Docker.
 
 ## Situação
 
-Em construção. Ainda não há código da aplicação.
+Em construção. A fundação (001) está em revisão: a API sobe, autentica por escopo, informa a saúde e documenta-se em desenvolvimento, mas ainda não recebe documentos.
 
 | Etapa | Situação |
 |---|---|
 | Plano aprovado ([docs/estudo-de-caso/plano-aprovado.md](docs/estudo-de-caso/plano-aprovado.md)) | feito |
-| Constitution, [arquitetura](docs/arquitetura.md), [roadmap](ROADMAP.md) e [ADRs](docs/adr) | em revisão |
-| 001 Fundação | a fazer |
+| Constitution, [arquitetura](docs/arquitetura.md), [roadmap](ROADMAP.md) e [ADRs](docs/adr) | feito |
+| 001 Fundação | em revisão |
 | 002 Ingestão de documentos | a fazer |
 | 003 Gerenciamento de documentos | a fazer |
 | 004 Processamento assíncrono | a fazer |
