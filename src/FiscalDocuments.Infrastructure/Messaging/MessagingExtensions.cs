@@ -27,6 +27,7 @@ public static class MessagingExtensions
         services.AddScoped<IOutboxStore, Persistence.OutboxStore>();
         services.AddScoped<ISummaryStore, Persistence.SummaryStore>();
         services.AddSingleton<SummaryConsumer>();
+        services.AddSingleton<ReprocessErrorsRunner>();
 
         return services;
     }

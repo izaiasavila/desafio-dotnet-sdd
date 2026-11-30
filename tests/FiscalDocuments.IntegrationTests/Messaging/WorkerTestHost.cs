@@ -52,31 +52,44 @@ public sealed class WorkerTestHost : IAsyncDisposable
     {
         var port = FreePort();
 
-        return WorkerHost.Build(args ?? ["--environment=Development"], builder =>
-        {
-            var settings = new Dictionary<string, string?>
-            {
-                ["ConnectionStrings:FiscalDocuments"] = connectionString,
-                ["ConnectionStrings:RabbitMq"] = rabbitMqUri ?? TestEnvironment.RabbitMqUri,
-                ["Messaging:Prefix"] = prefix ?? NewPrefix(),
-                ["Worker:Health:Port"] = port.ToString(System.Globalization.CultureInfo.InvariantCulture),
-                ["Worker:Outbox:BatchSize"] = "20",
-                ["Worker:Outbox:PollIntervalMilliseconds"] = "100",
-                ["Worker:Outbox:RetentionDays"] = "7",
-                ["Worker:Consumer:Prefetch"] = "5",
-                ["Worker:Consumer:RetryDelaysMilliseconds"] = DefaultRetryDelays,
-            };
-
-            builder.Configuration.AddInMemoryCollection(settings);
-
-            if (overrides is not null)
-            {
-                builder.Configuration.AddInMemoryCollection(overrides);
-            }
-
-            configureServices?.Invoke(builder.Services);
-        });
+        return WorkerHost.Build(args ?? ["--environment=Development"], builder => Configure(builder, connectionString, prefix, rabbitMqUri, overrides, configureServices, port));
     }
+
+    private static void Configure(
+        WebApplicationBuilder builder,
+        string connectionString,
+        string? prefix,
+        string? rabbitMqUri,
+        IReadOnlyDictionary<string, string?>? overrides,
+        Action<IServiceCollection>? configureServices,
+        int port)
+    {
+        var settings = new Dictionary<string, string?>
+        {
+            ["ConnectionStrings:FiscalDocuments"] = connectionString,
+            ["ConnectionStrings:RabbitMq"] = rabbitMqUri ?? TestEnvironment.RabbitMqUri,
+            ["Messaging:Prefix"] = prefix ?? NewPrefix(),
+            ["Worker:Health:Port"] = port.ToString(System.Globalization.CultureInfo.InvariantCulture),
+            ["Worker:Outbox:BatchSize"] = "20",
+            ["Worker:Outbox:PollIntervalMilliseconds"] = "100",
+            ["Worker:Outbox:RetentionDays"] = "7",
+            ["Worker:Consumer:Prefetch"] = "5",
+            ["Worker:Consumer:RetryDelaysMilliseconds"] = DefaultRetryDelays,
+        };
+
+        builder.Configuration.AddInMemoryCollection(settings);
+
+        if (overrides is not null)
+        {
+            builder.Configuration.AddInMemoryCollection(overrides);
+        }
+
+        configureServices?.Invoke(builder.Services);
+    }
+
+    /// <summary>Roda o modo de reprocessamento da fila de erro com a configuração de teste e devolve quantas mensagens voltaram.</summary>
+    public static Task<int> ReprocessAsync(string connectionString, string prefix, CancellationToken cancellationToken = default) =>
+        WorkerHost.ReprocessErrorsAsync(["--environment=Development"], builder => Configure(builder, connectionString, prefix, null, null, null, FreePort()), cancellationToken);
 
     public static async Task<WorkerTestHost> StartAsync(
         string connectionString,

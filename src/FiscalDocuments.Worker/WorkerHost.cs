@@ -34,4 +34,15 @@ public static class WorkerHost
 
         return builder.Build();
     }
+
+    /// <summary>
+    /// O modo <c>reprocess-errors</c>: monta o host sem iniciar os serviços, devolve as mensagens da fila de erro e
+    /// termina. Não publica o outbox nem consome o resumo.
+    /// </summary>
+    public static async Task<int> ReprocessErrorsAsync(string[] args, Action<WebApplicationBuilder>? configure = null, CancellationToken cancellationToken = default)
+    {
+        await using var app = Build(args, configure);
+
+        return await app.Services.GetRequiredService<ReprocessErrorsRunner>().RunAsync(cancellationToken);
+    }
 }

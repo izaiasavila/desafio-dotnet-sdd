@@ -208,14 +208,14 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 > Escreva estes testes PRIMEIRO, rode e confirme que FALHAM antes de implementar.
 > Cada teste leva `[Property("Requisito", "004/FR-###")]` para cada requisito que cobre.
 
-- [ ] T051 [P] [US5] Teste de integração do reprocessamento em `tests/FiscalDocuments.IntegrationTests/Messaging/ReprocessErrorsTests.cs`: com eventos válidos na fila de erro e mensagens na de rejeitadas, o modo `reprocess-errors` devolve os da fila de erro, termina e imprime só a quantidade, a de rejeitadas fica intacta, o resumo soma uma vez só e um evento já somado não muda o resumo, rodar de novo não faz nada, e cancelar no meio não perde nenhuma mensagem; cobre FR-018, FR-019, SC-003
-- [ ] T052 [US5] Rodar o teste T051 e confirmar que falha, guardando a saída da falha em `specs/004-processamento-assincrono/evidencias/us5-vermelho.txt` (princípio II)
+- [X] T051 [P] [US5] Teste de integração do reprocessamento em `tests/FiscalDocuments.IntegrationTests/Messaging/ReprocessErrorsTests.cs`: com eventos válidos na fila de erro e mensagens na de rejeitadas, o modo `reprocess-errors` devolve os da fila de erro, termina e imprime só a quantidade, a de rejeitadas fica intacta, o resumo soma uma vez só e um evento já somado não muda o resumo, rodar de novo não faz nada, e cancelar no meio não perde nenhuma mensagem; cobre FR-018, FR-019, SC-003
+- [X] T052 [US5] Rodar o teste T051 e confirmar que falha, guardando a saída da falha em `specs/004-processamento-assincrono/evidencias/us5-vermelho.txt` (princípio II)
 
 ### Implementação da User Story 5
 
-- [ ] T053 [US5] Criar em `src/FiscalDocuments.Infrastructure/Messaging/` o `ReprocessErrorsRunner`, que consome só a fila de erro, publica cada mensagem na exchange dos eventos sem `x-attempt`, com confirmação e `mandatory`, confirma a original depois e termina quando a fila esvazia (depende de T022)
-- [ ] T054 [US5] Tratar o argumento `reprocess-errors` em `src/FiscalDocuments.Worker/Program.cs` e `WorkerHost.cs`: o modo não publica o outbox nem consome o resumo, imprime só a quantidade devolvida e termina com código 0 (depende de T053)
-- [ ] T055 [US5] Rodar o teste T051 e confirmar que passa sem alterar nenhum deles
+- [X] T053 [US5] Criar em `src/FiscalDocuments.Infrastructure/Messaging/` o `ReprocessErrorsRunner`, que consome só a fila de erro, publica cada mensagem na exchange dos eventos sem `x-attempt`, com confirmação e `mandatory`, confirma a original depois e termina quando a fila esvazia (depende de T022)
+- [X] T054 [US5] Tratar o argumento `reprocess-errors` em `src/FiscalDocuments.Worker/Program.cs` e `WorkerHost.cs`: o modo não publica o outbox nem consome o resumo, imprime só a quantidade devolvida e termina com código 0 (depende de T053)
+- [X] T055 [US5] Rodar o teste T051 e confirmar que passa sem alterar nenhum deles
 
 **Checkpoint**: as User Stories até a 5 funcionam, cada uma de forma independente
 

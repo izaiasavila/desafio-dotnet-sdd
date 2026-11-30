@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace FiscalDocuments.Worker;
 
 /// <summary>
@@ -6,10 +8,21 @@ namespace FiscalDocuments.Worker;
 /// </summary>
 internal static class WorkerEntryPoint
 {
-    public static async Task Main(string[] args)
-    {
-        var app = WorkerHost.Build(args);
+    public const string ReprocessErrors = "reprocess-errors";
 
+    public static async Task<int> Main(string[] args)
+    {
+        if (args.Contains(ReprocessErrors, StringComparer.Ordinal))
+        {
+            var moved = await WorkerHost.ReprocessErrorsAsync([.. args.Where(arg => arg != ReprocessErrors)]);
+            Console.WriteLine(string.Create(CultureInfo.InvariantCulture, $"Mensagens devolvidas da fila de erro: {moved}"));
+
+            return 0;
+        }
+
+        var app = WorkerHost.Build(args);
         await app.RunAsync();
+
+        return 0;
     }
 }

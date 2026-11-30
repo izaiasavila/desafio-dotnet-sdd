@@ -1,0 +1,7 @@
+# Verde da US5 (T055)    Data: 2026-11-30
+Aprovado!  – Com falha:     0, Aprovado:   371, Ignorado:     0, Total:   371, Duração: 1 s - FiscalDocuments.UnitTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:    18, Ignorado:     0, Total:    18, Duração: 111 ms - FiscalDocuments.ArchitectureTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   214, Ignorado:     0, Total:   214, Duração: 1 m 31 s - FiscalDocuments.IntegrationTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   214, Ignorado:     0, Total:   214, Duração: 1 m 37 s - FiscalDocuments.IntegrationTests.dll (net10.0)
+
+# Ressalva: o caso de cancelamento corta com 30 ms; não há como garantir que o corte caiu no meio das 60 mensagens. A asserção (nada se perde, cada uma soma uma vez) vale nos dois casos.
