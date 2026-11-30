@@ -1,6 +1,7 @@
 # Ambiente local de desenvolvimento: PostgreSQL e RabbitMQ.
 # As credenciais são as padrão das imagens e valem só para estes contêineres descartáveis.
 # O compose não roda a API e não guarda nenhuma chave da aplicação.
+# Se uma porta já estiver em uso, troque-a: POSTGRES_PORT, RABBITMQ_PORT e RABBITMQ_MANAGEMENT_PORT.
 services:
   postgres:
     image: postgres:17.12-alpine
@@ -9,7 +10,7 @@ services:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: fiscal_documents
     ports:
-      - "5432:5432"
+      - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       - postgres-data:/var/lib/postgresql/data
     healthcheck:
@@ -21,8 +22,8 @@ services:
   rabbitmq:
     image: rabbitmq:4.4.1-management-alpine
     ports:
-      - "5672:5672"
-      - "15672:15672"
+      - "${RABBITMQ_PORT:-5672}:5672"
+      - "${RABBITMQ_MANAGEMENT_PORT:-15672}:15672"
     volumes:
       - rabbitmq-data:/var/lib/rabbitmq
     healthcheck:

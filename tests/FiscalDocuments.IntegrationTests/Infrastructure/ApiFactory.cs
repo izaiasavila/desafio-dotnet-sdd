@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Configuration.Json;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace FiscalDocuments.IntegrationTests.Infrastructure;
@@ -42,6 +43,14 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
 
         builder.ConfigureAppConfiguration((_, configuration) =>
         {
+            // Os testes nunca leem o user-secrets de quem desenvolve (chave do dotnet user-jwts, por exemplo).
+            foreach (var source in configuration.Sources.OfType<JsonConfigurationSource>()
+                         .Where(source => source.Path?.EndsWith("secrets.json", StringComparison.OrdinalIgnoreCase) == true)
+                         .ToList())
+            {
+                configuration.Sources.Remove(source);
+            }
+
             var defaults = new Dictionary<string, string?>
             {
                 ["Authentication:Schemes:Bearer:ValidIssuer"] = TestTokens.Issuer,

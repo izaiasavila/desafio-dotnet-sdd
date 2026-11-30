@@ -1,0 +1,14 @@
+# Vermelho da US4 (T046): testes T043 a T045
+# Data: 2026-11-30
+
+## 1. Primeira execução, antes de qualquer ajuste
+Os testes de ambiente (BrokerSmokeTests e TestEnvironmentTests) passaram de imediato: verificam a infraestrutura das fases 1 e 2, que já existia.
+Nos testes de camada, um controle negativo falhou porque a premissa era falsa: o compilador não grava no assembly a referência a um projeto que o código não usa.
+Correção: as regras passaram a ler também os .csproj, e o controle inválido foi substituído.
+
+## 2. Violação de propósito: Application com EF Core e uma classe que o usa
+Com falha Application_nao_declara_pacote_de_aspnetcore_efcore_npgsql_nem_rabbitmq [27 ms]
+Expected ArchitectureRules.DeclaredForbiddenPackages(ArchitectureRules.Application) to be empty, but found at least one item {"Microsoft.EntityFrameworkCore"}.
+Com falha Application_nao_usa_aspnetcore_efcore_npgsql_nem_rabbitmq [23 ms]
+Expected ArchitectureRules.TypesWithForbiddenDependencies(application) to be empty, but found at least one item {"FiscalDocuments.Application.ViolacaoDeProposito"}.
+Com falha! – Com falha:     2, Aprovado:     9, Ignorado:     0, Total:    11, Duração: 60 ms - FiscalDocuments.ArchitectureTests.dll (net10.0)

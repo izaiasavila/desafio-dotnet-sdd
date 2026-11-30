@@ -1,0 +1,5 @@
+# Verificações declaradas dos requisitos que não cabem num teste automatizado.
+# Formato: requisito | comando. O comando roda na raiz do repositório e passa se sair com código 0.
+
+001/FR-015 | grep -q "^## Com Docker" README.md && grep -q "^## Sem Docker" README.md && grep -q "docker compose up" README.md && grep -q "FISCAL_TESTS_POSTGRES" README.md && grep -q "FISCAL_TESTS_RABBITMQ" README.md && grep -q "dotnet test" README.md
+001/FR-017 | grep -rq "\[Test" --include=*.cs tests/FiscalDocuments.UnitTests && grep -rq "\[Test" --include=*.cs tests/FiscalDocuments.IntegrationTests

@@ -157,16 +157,16 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 
 ### Testes da User Story 4 (obrigatórios, antes do código)
 
-- [ ] T043 [P] [US4] Teste de fumaça do broker em `tests/FiscalDocuments.IntegrationTests/Environment/BrokerSmokeTests.cs`: conecta ao RabbitMQ do ambiente de teste, abre e fecha um canal; cobre FR-015, FR-016
-- [ ] T044 [P] [US4] Teste do ambiente em `tests/FiscalDocuments.IntegrationTests/Environment/TestEnvironmentTests.cs`: o banco de cada classe é `fiscal_tests_*` e nunca o banco de desenvolvimento, a chave dos tokens muda a cada execução e nada vem de `user-secrets`; cobre FR-016
-- [ ] T045 [P] [US4] Teste de arquitetura em `tests/FiscalDocuments.ArchitectureTests/LayerRulesTests.cs`: referências entre projetos conforme a tabela "Referencia", Application sem ASP.NET Core, EF Core, Npgsql e RabbitMQ, Domain sem pacote externo, Api e Worker sem referência entre si; cada regra com um controle negativo que a aplica a um assembly que a viola e espera falha; cobre FR-018
-- [ ] T046 [US4] Rodar os testes T043 a T045 e confirmar que falham, guardando a saída da falha para o PR (princípio II)
+- [X] T043 [P] [US4] Teste de fumaça do broker em `tests/FiscalDocuments.IntegrationTests/Environment/BrokerSmokeTests.cs`: conecta ao RabbitMQ do ambiente de teste, abre e fecha um canal; cobre FR-015, FR-016
+- [X] T044 [P] [US4] Teste do ambiente em `tests/FiscalDocuments.IntegrationTests/Environment/TestEnvironmentTests.cs`: o banco de cada classe é `fiscal_tests_*` e nunca o banco de desenvolvimento, a chave dos tokens muda a cada execução e nada vem de `user-secrets`; cobre FR-016
+- [X] T045 [P] [US4] Teste de arquitetura em `tests/FiscalDocuments.ArchitectureTests/LayerRulesTests.cs`: referências entre projetos conforme a tabela "Referencia", Application sem ASP.NET Core, EF Core, Npgsql e RabbitMQ, Domain sem pacote externo, Api e Worker sem referência entre si; cada regra com um controle negativo que a aplica a um assembly que a viola e espera falha; cobre FR-018
+- [X] T046 [US4] Rodar os testes T043 a T045 e confirmar que falham, guardando a saída da falha para o PR (princípio II)
 
 ### Implementação da User Story 4
 
-- [ ] T047 [US4] Escrever a seção "Como rodar" do `README.md` com os títulos `## Com Docker` e `## Sem Docker`, os comandos de `quickstart.md`, o `user-secrets`, as duas variáveis de teste e o uso do `dotnet user-jwts`
-- [ ] T048 [US4] Criar `specs/001-fundacao/verificacoes.txt` com as linhas do FR-015 (confere os dois títulos e os comandos no README) e do FR-017 (confere ao menos um `[Test` nos projetos de unidade e de integração), conforme `contracts/rastreabilidade.md`
-- [ ] T049 [US4] Rodar os testes T043 a T045 com Docker e repetir T043 e T044 com as variáveis `FISCAL_TESTS_POSTGRES` e `FISCAL_TESTS_RABBITMQ` apontando para serviços locais, confirmando que passam sem alterá-los
+- [X] T047 [US4] Escrever a seção "Como rodar" do `README.md` com os títulos `## Com Docker` e `## Sem Docker`, os comandos de `quickstart.md`, o `user-secrets`, as duas variáveis de teste e o uso do `dotnet user-jwts`
+- [X] T048 [US4] Criar `specs/001-fundacao/verificacoes.txt` com as linhas do FR-015 (confere os dois títulos e os comandos no README) e do FR-017 (confere ao menos um `[Test` nos projetos de unidade e de integração), conforme `contracts/rastreabilidade.md`
+- [X] T049 [US4] Rodar os testes T043 a T045 com Docker e repetir T043 e T044 com as variáveis `FISCAL_TESTS_POSTGRES` e `FISCAL_TESTS_RABBITMQ` apontando para serviços locais, confirmando que passam sem alterá-los
 
 **Checkpoint**: as User Stories 1 a 4 funcionam, cada uma de forma independente
 

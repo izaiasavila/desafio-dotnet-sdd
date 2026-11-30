@@ -46,7 +46,7 @@ public static class TestEnvironment
 
     private static async Task StartPostgresAsync()
     {
-        var local = Environment.GetEnvironmentVariable(PostgresVariable);
+        var local = System.Environment.GetEnvironmentVariable(PostgresVariable);
         if (!string.IsNullOrWhiteSpace(local))
         {
             PostgresAdminConnectionString = new NpgsqlConnectionStringBuilder(local) { Database = "postgres" }
@@ -64,7 +64,7 @@ public static class TestEnvironment
 
     private static async Task StartRabbitMqAsync()
     {
-        var local = Environment.GetEnvironmentVariable(RabbitMqVariable);
+        var local = System.Environment.GetEnvironmentVariable(RabbitMqVariable);
         if (!string.IsNullOrWhiteSpace(local))
         {
             RabbitMqUri = local;
