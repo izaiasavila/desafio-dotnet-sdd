@@ -17,6 +17,20 @@ Cada pergunta tem um dono só. Se dois arquivos divergem, corrija primeiro o don
 
 Essas são as únicas fontes de uma feature. Não consulte outros repositórios. `docs/estudo-de-caso/` é o registro do estudo de caso (plano inicial, intervenções, prompts, métricas) e não é entrada de spec, plano nem código.
 
+## Spec ativa
+
+Antes de retomar uma feature, confira a branch com `git branch --show-current` e resolva a pasta da feature pelo Spec Kit:
+
+```bash
+SPECIFY_FEATURE_NO_PERSIST=1 bash .specify/scripts/bash/check-prerequisites.sh --paths-only
+```
+
+O Spec Kit resolve `FEATURE_DIR` pela variável `SPECIFY_FEATURE_DIRECTORY`, quando definida, ou pelo campo `feature_directory` de `.specify/feature.json`. Esse arquivo é local ao checkout e o `/speckit-specify` o preenche ao criar uma feature.
+
+Se o estado local estiver ausente ou apontar para outra feature, confirme a pasta pelo nome da branch e pelo `spec.md`. Use `SPECIFY_FEATURE_DIRECTORY` para informar explicitamente a pasta confirmada no próximo comando do Spec Kit. Ao iniciar uma feature nova, use `/speckit-specify`.
+
+Leia `spec.md` na pasta resolvida. Consulte `plan.md` e `tasks.md` quando existirem e confirme a aprovação do gate correspondente antes de avançar.
+
 ## Fluxo de cada feature
 
 ```
