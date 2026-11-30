@@ -1,0 +1,7 @@
+# Verde da US4    Data: 2026-11-30
+Aprovado!  – Com falha:     0, Aprovado:    38, Ignorado:     0, Total:    38, Duração: 454 ms - FiscalDocuments.ArchitectureTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   417, Ignorado:     0, Total:   417, Duração: 6 s - FiscalDocuments.UnitTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   257, Ignorado:     0, Total:   257, Duração: 1 m 55 s - FiscalDocuments.IntegrationTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   257, Ignorado:     0, Total:   257, Duração: 1 m 47 s - FiscalDocuments.IntegrationTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   257, Ignorado:     0, Total:   257, Duração: 1 m 49 s - FiscalDocuments.IntegrationTests.dll (net10.0)
+# Mesma rodada da validação final (validacao.txt): três vezes seguidas na integração, e os testes de documentação e de script dentro das suítes de arquitetura e de unidade.

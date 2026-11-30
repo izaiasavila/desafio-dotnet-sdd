@@ -154,12 +154,12 @@ Os arquivos de cada parte estão em `plan.md`, seção "Project Structure". Os t
 
 **Objetivo**: provar com a saída real dos comandos que a feature está pronta para o PR. Se o /speckit-converge acrescentar uma fase de Convergence, rode estas tarefas de novo depois dela.
 
-- [ ] T034 Rodar `dotnet build` e confirmar zero avisos e zero erros
-- [ ] T035 Rodar `dotnet test` e confirmar que todos os testes passam, três vezes seguidas na integração
-- [ ] T036 Regenerar `docs/matriz-requisitos.md` com `--matriz`, rodar `dotnet run tools/rastreabilidade.cs -- --executar-verificacoes` e confirmar que todo FR das specs tem evidência (constitution, princípio II)
-- [ ] T037 Rodar `dotnet format --verify-no-changes` e confirmar que não há mudança
-- [ ] T038 Rodar `dotnet list package --vulnerable --include-transitive` e confirmar que não há pacote vulnerável
-- [ ] T039 Guardar as saídas de T034 a T038 em `evidencias/validacao.txt`
+- [X] T034 Rodar `dotnet build` e confirmar zero avisos e zero erros
+- [X] T035 Rodar `dotnet test` e confirmar que todos os testes passam, três vezes seguidas na integração
+- [X] T036 Regenerar `docs/matriz-requisitos.md` com `--matriz`, rodar `dotnet run tools/rastreabilidade.cs -- --executar-verificacoes` e confirmar que todo FR das specs tem evidência (constitution, princípio II)
+- [X] T037 Rodar `dotnet format --verify-no-changes` e confirmar que não há mudança
+- [X] T038 Rodar `dotnet list package --vulnerable --include-transitive` e confirmar que não há pacote vulnerável
+- [X] T039 Guardar as saídas de T034 a T038 em `evidencias/validacao.txt`
 - [ ] T040 Abrir o PR da feature em rascunho, colar na descrição as saídas reais de T034 a T038, os FR atendidos, o que não pôde ser verificado (se houver) e a lista de testes existentes alterados (nenhum esperado), marcar o PR como pronto para revisão e avisar a pessoa, que faz o merge (gate 3)
 
 ---
@@ -205,6 +205,6 @@ Os arquivos de cada parte estão em `plan.md`, seção "Project Structure". Os t
 
 ## Phase 9: Convergence
 
-- [ ] T041 Acrescentar a 006 a `docs/estudo-de-caso/leitura.md` (o que entregou, o retrabalho e a intervenção, com os números da medição final e a nota de que a linha da 006 vale até a última execução do script), depois de rodar `dotnet run tools/metricas.cs -- --atualizar --commits` pela última vez, e rodar `CaseStudyNumbersTests` de novo para corrigir os números que mudarem, per FR-018 (partial)
-- [ ] T042 Atualizar em `specs/006-entrega/plan.md` a seção Project Structure com `tests/FiscalDocuments.ArchitectureTests/RoadmapAlignmentTests.cs`, per plan: Project Structure (partial)
-- [ ] T043 Rodar de novo o caminho com Docker do README num clone novo e registrar em `specs/006-entrega/evidencias/readme-com-docker.txt` o tempo, em segundos, do clone até o primeiro documento enviado, para conferir os 15 minutos, per SC-001 (partial)
+- [X] T041 Acrescentar a 006 a `docs/estudo-de-caso/leitura.md` (o que entregou, o retrabalho e a intervenção, com os números da medição final e a nota de que a linha da 006 vale até a última execução do script), depois de rodar `dotnet run tools/metricas.cs -- --atualizar --commits` pela última vez, e rodar `CaseStudyNumbersTests` de novo para corrigir os números que mudarem, per FR-018 (partial)
+- [X] T042 Atualizar em `specs/006-entrega/plan.md` a seção Project Structure com `tests/FiscalDocuments.ArchitectureTests/RoadmapAlignmentTests.cs`, per plan: Project Structure (partial)
+- [X] T043 Rodar de novo o caminho com Docker do README num clone novo e registrar em `specs/006-entrega/evidencias/readme-com-docker.txt` o tempo, em segundos, do clone até o primeiro documento enviado, para conferir os 15 minutos, per SC-001 (partial)

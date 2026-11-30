@@ -14,6 +14,7 @@ Uma pessoa definiu o desafio, aprovou as especificações e fez os merges. O age
 | 003 | lista, detalhe, XML, alteração e exclusão | `20` | `137` |
 | 004 | Worker, RabbitMQ, resumo diário, retries e fila de erro | `22` | `175` |
 | 005 | teste de carga, integridade, contrato corrigido, matriz | `17` | `43` |
+| 006 | script de métricas, README verificado com e sem Docker, leitura e status final | `10` | `19` |
 
 Interpretação: o volume de testes acompanha o risco de cada feature (a ingestão e a mensageria têm mais, a carga e a entrega têm menos, porque o que entregam é medição e documentação). Os números de testes novos são contagens de cada PR, feitas na hora, e não saem do script.
 
@@ -28,6 +29,7 @@ Retrabalho aqui é o que quebrou depois de o agente dar uma fase por pronta, e o
 | 003 | `3` | `1` |
 | 004 | `6` | `1` |
 | 005 | `4` | `2` |
+| 006 | `3` | `3` |
 
 - As tarefas do converge foram todas de gravidade baixa, e nas features 002 a 004 o converge rodou de novo e terminou em "Converged". Interpretação: o converge achou lacunas de documentação e de teste, e nenhum requisito sem implementação; isso depende de o agente também escrever as listas que o converge confere.
 - As falhas da validação foram de integração entre peças (duas migrations ao mesmo tempo, um arquivo de configuração sobrescrevendo outro, uma corrida de topologia nos testes) e premissas do ambiente. Nenhuma foi de regra fiscal.
@@ -47,19 +49,22 @@ O registro tem `34` intervenções, até a verificação do README da 006, e o `
 | revisão | `1` |
 | correção de documento | `1` |
 
-- As intervenções por feature caem da 000 e da 001 (`8` em cada) para a 002 e a 003 (`2` em cada) e sobem de novo na 004 (`4`) e na 005 (`3`). Interpretação: nas duas primeiras, a pessoa moldou as regras do jogo (instruções, fontes de verdade, estrutura); depois, delegou os gates 1 e 2 e passou a aprovar o merge, e as intervenções que sobraram foram decisões que o agente tomou para a pessoa vetar, uma revisão externa e correções do agente.
+- As intervenções por feature caem da 000 e da 001 (`8` em cada) para a 002 e a 003 (`2` em cada) e sobem de novo na 004 (`4`) e na 005 (`3`), e ficam em `3` na 006. Interpretação: nas duas primeiras, a pessoa moldou as regras do jogo (instruções, fontes de verdade, estrutura); depois, delegou os gates 1 e 2 e passou a aprovar o merge, e as intervenções que sobraram foram decisões que o agente tomou para a pessoa vetar, uma revisão externa e correções do agente.
 - Os `10` gates e as `13` decisões não são equivalentes a "revisão humana linha a linha": a partir da 002 os gates 1 e 2 foram delegados ao agente, e o que a pessoa fez foi o merge, o gate 3.
 - A espera humana é pequena perto do trabalho do agente: na 001, o agente trabalhou `53,8` minutos e esperou a pessoa `7,5`; na 004, `100,8` e `34,7`; na 005, `90,9` e `27,8`. Interpretação: o agente passou a maior parte do tempo trabalhando sem esperar, e a espera cresce nas features em que ele pediu mais decisões e fez mais verificação.
+- Na 006 a espera humana é `0,0` minuto e o tempo do agente `29,5`: a pessoa delegou os gates 1 e 2 e só voltou para autorizar uma instalação, e a medição conta a feature inteira como um turno só. Interpretação: o número diz mais sobre a delegação do que sobre o ritmo do trabalho.
 - O tempo ocioso (pausas acima de 30 minutos, em que ninguém trabalhava) fica fora das duas colunas: `260,1` minutos, acumulados no fim da 002.
 
 ## Quanto custou em tokens
 
 - Entre a 000 e a 005, a feature que mais consumiu foi a 001, com `131,1` milhões de tokens contando o cache, e a que menos consumiu foi a 000, com `25,9`.
 - O que o agente de fato leu como entrada nova e escreveu é uma fração pequena disso: `0,3` milhão na 001 e na 002, `0,2` na 000 e na 003. O resto é cache lido de novo a cada resposta. Interpretação: o custo de uma sessão longa é dominado pelo contexto relido, e não pelo texto novo.
+- A 006, com `43,0` milhões com cache e `0,1` de entrada e saída, é a mais curta em tokens novos entre as features com código, porque entrega medição e documentação.
 - A 000 usou agentes auxiliares em paralelo (a intervenção `1` pediu trabalho em paralelo); é a que tem mais tokens de auxiliares, e a medição mostra a coluna separada.
 
 ## O que este estudo não consegue dizer
 
+- **A linha da 006 vale até a última execução do script.** Os commits e a medição dela foram contados antes dos últimos commits do PR, e a linha não é atualizada depois.
 - **Uma máquina, um agente, uma pessoa.** Os números vêm de uma execução com um modelo, uma pessoa e uma máquina. Não dizem como outra equipe, outro modelo ou outra pessoa se sairia.
 - **Quem confere o agente é o próprio agente.** Os testes, a validação e a auditoria foram escritos pelo mesmo agente que escreveu o código. A única conferência independente registrada é a revisão externa de um segundo agente, e o gate 3, o merge, é uma pessoa.
 - **As definições mandam nos números.** O tempo do agente inclui uma aprovação pedida no meio de um turno, e a espera humana só conta pausas de até 30 minutos. Outras definições dariam outros minutos. A [medição](metricas-medicao.md) mostra as definições.

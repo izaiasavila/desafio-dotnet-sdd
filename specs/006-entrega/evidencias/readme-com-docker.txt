@@ -118,3 +118,9 @@ sys	2m46.017s
 
 === derrubar
  Network readme-check_default Removed 
+
+## Tempo até o primeiro documento (T043)
+Repetido o caminho com Docker num clone novo, sem a carga, com o Compose de desenvolvimento parado:
+tempo do clone até a API no ar: 18 s
+tempo do clone até o primeiro documento enviado: 18 s
+O tempo conta o clone, o token, as chaves, os contêineres do Compose já com as imagens baixadas, a compilação e a subida da API, com os pacotes NuGet já no cache da máquina. Sem o cache de pacotes e das imagens, o tempo cresce com o download; está dentro dos 15 minutos do SC-001 com folga.

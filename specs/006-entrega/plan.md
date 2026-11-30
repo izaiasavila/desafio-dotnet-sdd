@@ -108,6 +108,7 @@ tests/
 └── FiscalDocuments.ArchitectureTests/
     ├── DocumentationLinksTests.cs     # links relativos do README e de docs/estudo-de-caso
     ├── PublicRepositoryTests.cs       # segredo, caminho de máquina e e-mail pessoal nos arquivos versionados
+    ├── RoadmapAlignmentTests.cs       # melhorias do README iguais ao "Fora do escopo" do ROADMAP e status das seis etapas
     └── CaseStudyNumbersTests.cs       # números da leitura existem nas fontes
 ```
 
