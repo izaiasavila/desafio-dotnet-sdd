@@ -139,15 +139,15 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 
 ### Testes da história (obrigatórios, antes do código)
 
-- [ ] T036 [P] [US4] Teste de integração em `tests/FiscalDocuments.IntegrationTests/Documents/SearchKeyRestartTests.cs`: com dois `ApiFactory` seguidos sobre o mesmo banco e as mesmas chaves, uma NF-e com emitente CNPJ e outra com emitente CPF reenviadas depois do reinício respondem 200 com o mesmo `id`, e a lista por `issuer` e por `recipient` encontra cada uma; controle negativo: reiniciar com outra `IndexKey` faz o reenvio responder 201 com outro `id`, e a busca por `issuer` não encontra o documento antigo (cobre FR-018, SC-004)
-- [ ] T037 [US4] Rodar T036 e confirmar o que falha ou passa, guardando em `evidencias/us4-vermelho.txt`; o teste de reinício deve passar hoje (a regra já vale no código) e o controle negativo documenta o motivo do aviso; as verificações do Compose e do README (T053) falham antes das tarefas T038 a T040 (cobre FR-019, FR-020, FR-021)
+- [X] T036 [P] [US4] Teste de integração em `tests/FiscalDocuments.IntegrationTests/Documents/SearchKeyRestartTests.cs`: com dois `ApiFactory` seguidos sobre o mesmo banco e as mesmas chaves, uma NF-e com emitente CNPJ e outra com emitente CPF reenviadas depois do reinício respondem 200 com o mesmo `id`, e a lista por `issuer` e por `recipient` encontra cada uma; controle negativo: reiniciar com outra `IndexKey` faz o reenvio responder 201 com outro `id`, e a busca por `issuer` não encontra o documento antigo (cobre FR-018, SC-004)
+- [X] T037 [US4] Rodar T036 e confirmar o que falha ou passa, guardando em `evidencias/us4-vermelho.txt`; o teste de reinício deve passar hoje (a regra já vale no código) e o controle negativo documenta o motivo do aviso; as verificações do Compose e do README (T053) falham antes das tarefas T038 a T040 (cobre FR-019, FR-020, FR-021)
 
 ### Implementação da história
 
-- [ ] T038 [US4] Em `docker-compose.yml`, publicar o PostgreSQL, o RabbitMQ e o painel do RabbitMQ só em `127.0.0.1` (`"127.0.0.1:${POSTGRES_PORT:-5432}:5432"` e equivalentes), mantendo as portas configuráveis (cobre FR-020)
-- [ ] T039 [US4] No `README.md`: o aviso da chave de busca no banco (FR-019) já está no passo 2; acrescentar que só o Worker usa o RabbitMQ no começo de "Como rodar", repetir a justificativa do PostgreSQL com a referência ao ADR 4, e dizer que o Compose só escuta em `127.0.0.1` (cobre FR-019, FR-021)
-- [ ] T040 [US4] No `README.md`: seção "Teste de carga" com o comando `tests/load/rodar.sh`, as pré-condições, onde fica o resultado e o tempo esperado, e retirar da seção Situação o aviso de cada defeito que as tarefas T029 a T032 e T038 corrigiram (cobre FR-021, SC-003)
-- [ ] T041 [US4] Rodar T036 e a suíte inteira e guardar o verde em `evidencias/us4-verde.txt` (cobre FR-018)
+- [X] T038 [US4] Em `docker-compose.yml`, publicar o PostgreSQL, o RabbitMQ e o painel do RabbitMQ só em `127.0.0.1` (`"127.0.0.1:${POSTGRES_PORT:-5432}:5432"` e equivalentes), mantendo as portas configuráveis (cobre FR-020)
+- [X] T039 [US4] No `README.md`: o aviso da chave de busca no banco (FR-019) já está no passo 2; acrescentar que só o Worker usa o RabbitMQ no começo de "Como rodar", repetir a justificativa do PostgreSQL com a referência ao ADR 4, e dizer que o Compose só escuta em `127.0.0.1` (cobre FR-019, FR-021)
+- [X] T040 [US4] No `README.md`: seção "Teste de carga" com o comando `tests/load/rodar.sh`, as pré-condições, onde fica o resultado e o tempo esperado, e retirar da seção Situação o aviso de cada defeito que as tarefas T029 a T032 e T038 corrigiram (cobre FR-021, SC-003)
+- [X] T041 [US4] Rodar T036 e a suíte inteira e guardar o verde em `evidencias/us4-verde.txt` (cobre FR-018)
 
 ---
 

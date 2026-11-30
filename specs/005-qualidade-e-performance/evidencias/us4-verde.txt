@@ -1,0 +1,11 @@
+# Verde da US4 (T041)    Data: 2026-11-30
+Aprovado!  – Com falha:     0, Aprovado:   403, Ignorado:     0, Total:   403, Duração: 2 s - FiscalDocuments.UnitTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:    25, Ignorado:     0, Total:    25, Duração: 115 ms - FiscalDocuments.ArchitectureTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   256, Ignorado:     0, Total:   256, Duração: 1 m 48 s - FiscalDocuments.IntegrationTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   256, Ignorado:     0, Total:   256, Duração: 1 m 55 s - FiscalDocuments.IntegrationTests.dll (net10.0)
+# Verificações declaradas:
+005/FR-017: código 0
+005/FR-019: código 0
+005/FR-020: código 0
+005/FR-021: código 0
+# docker compose ps: portas publicadas só em 127.0.0.1 (5432, 5672 e 15672) e acessíveis por localhost.

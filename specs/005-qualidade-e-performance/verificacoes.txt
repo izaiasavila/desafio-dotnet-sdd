@@ -1,0 +1,12 @@
+# Verificações declaradas dos requisitos que não cabem num teste automatizado.
+# Formato: requisito | comando. O comando roda na raiz do repositório e passa se sair com código 0.
+
+005/FR-003 | grep -q "dotnet build -c Release" tests/load/rodar.sh && grep -q "QUANTIDADE=100000" tests/load/rodar.sh && grep -q "PORTA_API_2=5082" tests/load/rodar.sh && grep -q "PORTA_WORKER_2=5092" tests/load/rodar.sh && grep -c "^iniciar FiscalDocuments" tests/load/rodar.sh | grep -qx 4
+005/FR-008 | grep -q "^BANCO=fiscal_documents_carga" tests/load/rodar.sh && grep -q "^VHOST=carga" tests/load/rodar.sh && ! grep -q "Database=fiscal_documents;" tests/load/rodar.sh
+005/FR-009 | grep -q 'rm -rf "$TRABALHO"' tests/load/rodar.sh && grep -q 'openssl rand -base64 32' tests/load/rodar.sh && ! grep -q "eyJ" specs/005-qualidade-e-performance/evidencias/carga.txt
+005/FR-010 | grep -q "^## Máquina" specs/005-qualidade-e-performance/evidencias/carga.txt && grep -q "^## Cenários" specs/005-qualidade-e-performance/evidencias/carga.txt && grep -q "^## Integridade" specs/005-qualidade-e-performance/evidencias/carga.txt && ! grep -qF "$(whoami)" specs/005-qualidade-e-performance/evidencias/carga.txt && ! grep -qF "$(hostname -s)" specs/005-qualidade-e-performance/evidencias/carga.txt
+005/FR-012 | grep -q "outbox_messages WHERE sent_at IS NULL" tests/load/rodar.sh && grep -q "carga.summary.error" tests/load/rodar.sh && grep -q "carga.summary.rejected" tests/load/rodar.sh
+005/FR-017 | grep -q "Alterado pela 005" specs/002-ingestao/contracts/http.md && grep -q "Alterado pela 005" specs/003-gerenciamento/contracts/http.md && grep -q "Alterado pela 005" specs/004-processamento-assincrono/contracts/http.md
+005/FR-019 | grep -q "pertence ao banco" README.md && grep -q "quebra a detecção de reenvios" README.md
+005/FR-020 | test "$(grep -cE '^ *- "127\.0\.0\.1:' docker-compose.yml)" = 3 && ! grep -qE '^ *- "\$\{' docker-compose.yml
+005/FR-021 | grep -qi "só o Worker usa o RabbitMQ" README.md && grep -q "docs/adr/0004" README.md && grep -q "tests/load/rodar.sh" README.md
