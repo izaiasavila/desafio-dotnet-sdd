@@ -1,12 +1,12 @@
 # desafio-dotnet-sdd
 
-API em .NET que recebe XMLs de NF-e, CT-e e NFS-e do padrão nacional e permite consultar e gerenciar os documentos armazenados. Este repositório público é a implementação do desafio como estudo de caso de Spec-Driven Development (SDD). A publicação no RabbitMQ e o resumo diário fazem parte da etapa 004, em andamento. [Repositório no GitHub](https://github.com/izaiasavila/desafio-dotnet-sdd) · [Enunciado](docs/desafio.md)
+API em .NET que recebe XMLs de NF-e, CT-e e NFS-e do padrão nacional e permite consultar e gerenciar os documentos armazenados. Este repositório público é a implementação do desafio como estudo de caso de Spec-Driven Development (SDD). Um processo Worker publica no RabbitMQ um evento por documento e monta um resumo diário. [Repositório no GitHub](https://github.com/izaiasavila/desafio-dotnet-sdd) · [Enunciado](docs/desafio.md)
 
 O projeto é construído com Spec-Driven Development, usando o [GitHub Spec Kit](https://github.com/github/spec-kit) e o Claude Code. As especificações vêm antes do código, e o agente de IA escreve o código, os testes e a documentação. Uma pessoa define os requisitos, aprova as especificações e revisa cada pull request.
 
 ## Como rodar a aplicação e os testes
 
-A API precisa do SDK .NET indicado em [global.json](global.json) e de PostgreSQL 17. O RabbitMQ 4 é usado pela suíte de integração. A própria API grava os eventos no PostgreSQL e funciona com o broker desligado.
+A API precisa do SDK .NET indicado em [global.json](global.json) e de PostgreSQL 17. Só o Worker usa o RabbitMQ 4: a API grava os eventos no PostgreSQL e funciona com o broker e o Worker desligados. A suíte de integração usa os dois.
 
 ```bash
 git clone https://github.com/izaiasavila/desafio-dotnet-sdd.git
@@ -115,6 +115,51 @@ curl -i -X DELETE -H "Authorization: Bearer $TOKEN" http://localhost:5080/api/do
 # 204. Depois: detalhe, XML e alteração respondem 410, a lista não traz o documento e reenviar o mesmo XML responde 409.
 ```
 
+### Rodar o Worker
+
+O Worker publica os eventos que a API grava, consome cada um e soma o documento no resumo do dia. Ele não precisa das chaves de cifra. Com o PostgreSQL e o RabbitMQ no ar (`docker compose up -d --wait`), rode em outro terminal:
+
+```bash
+dotnet run --project src/FiscalDocuments.Worker
+curl -s -w " %{http_code}\n" http://localhost:5090/health/live    # Healthy 200 enquanto o processo roda
+curl -s -w " %{http_code}\n" http://localhost:5090/health/ready   # 200 com banco e broker; 503 sem um deles
+```
+
+Ele sobe mesmo sem o RabbitMQ e fica tentando até conectar; se a conexão cai, volta sozinho. Uma falha ao somar espera 10 segundos, 1 minuto e 5 minutos antes de ir para a fila `documents.summary.error`. Uma mensagem fora do contrato vai, sem o corpo, para `documents.summary.rejected`. As chaves do Worker estão em [specs/004-processamento-assincrono/contracts/configuracao.md](specs/004-processamento-assincrono/contracts/configuracao.md).
+
+### Consultar o resumo diário
+
+Com um token de escopo `documents:read`, consulte um dia, com o filtro opcional da UF do emitente:
+
+```bash
+curl -s -H "Authorization: Bearer $TOKEN" "http://localhost:5080/api/summaries?date=2026-05-10"
+```
+
+```json
+{
+  "date": "2026-05-10",
+  "totalCount": 3,
+  "totalAmount": 2620.50,
+  "items": [
+    { "type": "Cte", "issuerUf": "PE", "documentCount": 1, "totalAmount": 320.50 },
+    { "type": "Nfe", "issuerUf": "PE", "documentCount": 2, "totalAmount": 2300.00 }
+  ]
+}
+```
+
+O dia é a data local da emissão. Cada documento soma uma vez só, mesmo que o evento chegue mais de uma vez, e um documento excluído continua contado, porque foi recebido naquele dia.
+
+### Reprocessar a fila de erro
+
+Depois de corrigir a causa das falhas, devolva ao fluxo os eventos que esgotaram as tentativas:
+
+```bash
+dotnet run --project src/FiscalDocuments.Worker -- reprocess-errors
+# Mensagens devolvidas da fila de erro: 3
+```
+
+Só a fila `documents.summary.error` é reprocessada. As rejeitadas por contrato ficam onde estão, e um evento que já tinha sido somado não muda o resumo.
+
 ## Com Docker
 
 Suba o PostgreSQL e o RabbitMQ:
@@ -179,7 +224,7 @@ Com essas duas variáveis definidas, os testes não usam o Docker.
 
 - **PostgreSQL com EF Core.** As consultas filtram campos estruturados por data, UF e CPF/CNPJ. O PostgreSQL permite usar índices para esses filtros e um índice único para impedir duplicatas mesmo com uploads simultâneos. A gravação do documento, do XML cifrado e do evento usa uma única transação. No desenho avaliado com MongoDB, essa transação envolveria coleções distintas e exigiria um replica set também no ambiente local. [ADR da escolha do banco](docs/adr/0004-usar-postgresql.md)
 - **Camadas e persistência.** O domínio concentra as regras fiscais, a aplicação coordena os casos de uso, a infraestrutura implementa persistência e proteção de dados, e a API expõe o contrato HTTP. O banco separa os dados consultáveis (`documents`), o XML cifrado (`document_contents`) e os eventos a publicar (`outbox_messages`). A versão em `ETag` protege alterações concorrentes e a exclusão é lógica, preservando o histórico. [Arquitetura](docs/arquitetura.md) · [Modelo de dados da ingestão](specs/002-ingestao/data-model.md) · [ADR de alteração e exclusão](docs/adr/0014-manter-o-documento-imutavel-e-excluir-sem-apagar.md)
-- **Reenvio e mensageria.** A chave fiscal identifica o documento e o SHA-256 compara os bytes do XML. Um reenvio idêntico reutiliza o identificador e conteúdo diferente com a mesma chave gera conflito. O outbox já é gravado na mesma transação do upload. A etapa 004 implementa o Worker que publicará os eventos e consumirá as mensagens para compor o resumo diário. [ADR de reenvio](docs/adr/0006-tratar-reenvio-de-documentos.md) · [ADR do outbox](docs/adr/0009-publicar-eventos-com-outbox.md)
+- **Reenvio e mensageria.** A chave fiscal identifica o documento e o SHA-256 compara os bytes do XML. Um reenvio idêntico reutiliza o identificador e conteúdo diferente com a mesma chave gera conflito. O outbox é gravado na mesma transação do upload, e o Worker publica com confirmação do broker. O consumidor soma cada documento uma vez só, por uma tabela de documentos já somados, e trata falhas com esperas em filas do RabbitMQ, fila de erro e reprocessamento. [ADR de reenvio](docs/adr/0006-tratar-reenvio-de-documentos.md) · [ADR do outbox](docs/adr/0009-publicar-eventos-com-outbox.md) · [ADR do resumo](docs/adr/0011-montar-o-resumo-diario-no-worker.md) · [ADR das falhas no consumo](docs/adr/0012-tratar-falhas-no-consumo.md)
 
 ## Como tratamos dados sensíveis
 
@@ -195,7 +240,7 @@ Com essas duas variáveis definidas, os testes não usam o Docker.
 
 ## Situação
 
-As etapas 001 a 003 estão na `main`. A API recebe, lista, filtra, detalha, baixa, revisa e exclui documentos. O PostgreSQL já guarda o evento de cada documento novo. A integração com o RabbitMQ, o resumo diário e o tratamento de reprocessamentos estão em andamento na 004. [Validação da ingestão](specs/002-ingestao/evidencias/validacao.txt) · [Validação do gerenciamento](specs/003-gerenciamento/evidencias/validacao.txt)
+As etapas 001 a 003 estão na `main`, e a 004 está em revisão. A API recebe, lista, filtra, detalha, baixa, revisa e exclui documentos e consulta o resumo diário. O Worker publica os eventos, monta o resumo e trata falhas e reprocessamentos. [Validação da ingestão](specs/002-ingestao/evidencias/validacao.txt) · [Validação do gerenciamento](specs/003-gerenciamento/evidencias/validacao.txt) · [Validação do processamento assíncrono](specs/004-processamento-assincrono/evidencias/validacao.txt)
 
 | Etapa | Situação |
 |---|---|
@@ -204,6 +249,6 @@ As etapas 001 a 003 estão na `main`. A API recebe, lista, filtra, detalha, baix
 | 001 Fundação | feito |
 | 002 Ingestão de documentos | feito |
 | 003 Gerenciamento de documentos | feito |
-| 004 Processamento assíncrono | em andamento |
+| 004 Processamento assíncrono | em revisão |
 | 005 Qualidade e performance | a fazer |
 | 006 Entrega | a fazer |

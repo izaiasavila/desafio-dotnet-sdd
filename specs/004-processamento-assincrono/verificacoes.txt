@@ -1,0 +1,7 @@
+# Verificações declaradas dos requisitos que não cabem num teste automatizado.
+# Formato: requisito | comando. O comando roda na raiz do repositório e passa se sair com código 0.
+
+004/FR-027 | grep -q "src/FiscalDocuments.Worker/FiscalDocuments.Worker.csproj" FiscalDocuments.slnx && grep -q "src/FiscalDocuments.Api/FiscalDocuments.Api.csproj" FiscalDocuments.slnx
+004/FR-029 | grep -q "^### Rodar o Worker" README.md && grep -q "^### Consultar o resumo diário" README.md && grep -q "api/summaries?date=" README.md && grep -q "^### Reprocessar a fila de erro" README.md && grep -q -- "-- reprocess-errors" README.md
+# O desempenho do resumo é medido na 005 (docs/arquitetura.md, "Limites de desempenho"): aqui só se confere que o limite existe e que a medição está no ROADMAP da 005.
+004/SC-010 | grep -q "| Resumo | 50 ms |" docs/arquitetura.md && sed -n '/^### 005/,/^### 006/p' ROADMAP.md | grep -qi "carga"

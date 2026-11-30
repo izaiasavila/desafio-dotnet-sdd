@@ -258,10 +258,10 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 
 **Objetivo**: documentos e registros que acompanham a feature
 
-- [ ] T067 [P] Ratificar os ADRs 11 e 12 (status "Aceito", o 12 com o ajuste das duas filas de erro, dos cabeçalhos conhecidos e do motivo sem nome de campo) e a parte do Worker do ADR 20, em `docs/adr/`, e atualizar `docs/arquitetura.md` se a ratificação pedir
-- [ ] T068 [P] Atualizar o `ROADMAP.md` e a tabela de situação do `README.md`, e acrescentar ao `README.md` como subir e usar o Worker, a consulta do resumo com exemplo de requisição e resposta, e como reprocessar a fila de erro (FR-029)
-- [ ] T069 [P] Acrescentar a linha da 004 em `docs/estudo-de-caso/metricas.md` e as intervenções e prompts da feature em `docs/estudo-de-caso/`
-- [ ] T070 [P] Criar `specs/004-processamento-assincrono/verificacoes.txt` com a linha do FR-027 (o Worker e a Api estão na mesma solução), a do FR-029 (o README traz o Worker, o resumo e o reprocessamento) e a do SC-010 (a tabela de limites de `docs/arquitetura.md` tem o resumo e o `ROADMAP.md` põe a medição na 005)
+- [X] T067 [P] Ratificar os ADRs 11 e 12 (status "Aceito", o 12 com o ajuste das duas filas de erro, dos cabeçalhos conhecidos e do motivo sem nome de campo) e a parte do Worker do ADR 20, em `docs/adr/`, e atualizar `docs/arquitetura.md` se a ratificação pedir
+- [X] T068 [P] Atualizar o `ROADMAP.md` e a tabela de situação do `README.md`, e acrescentar ao `README.md` como subir e usar o Worker, a consulta do resumo com exemplo de requisição e resposta, e como reprocessar a fila de erro (FR-029)
+- [X] T069 [P] Acrescentar a linha da 004 em `docs/estudo-de-caso/metricas.md` e as intervenções e prompts da feature em `docs/estudo-de-caso/`
+- [X] T070 [P] Criar `specs/004-processamento-assincrono/verificacoes.txt` com a linha do FR-027 (o Worker e a Api estão na mesma solução), a do FR-029 (o README traz o Worker, o resumo e o reprocessamento) e a do SC-010 (a tabela de limites de `docs/arquitetura.md` tem o resumo e o `ROADMAP.md` põe a medição na 005)
 - [ ] T071 Executar a validação de `quickstart.md` passo a passo contra a API, o Worker, o PostgreSQL e o RabbitMQ reais e guardar as saídas e os tempos em `specs/004-processamento-assincrono/evidencias/quickstart.txt`
 
 ---

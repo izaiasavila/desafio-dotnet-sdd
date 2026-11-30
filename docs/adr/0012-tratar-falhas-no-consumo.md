@@ -4,7 +4,14 @@ Data: 2026-11-30
 
 ## Status
 
-Proposto. Direção aprovada no passo 000. O plano da 004 pode ajustar o detalhe, e o ADR passa a Aceito no PR dela.
+Aceito na 004, com ajustes do plano e de uma revisão externa (intervenção 24):
+
+- a fila de erro são duas filas: `error`, com as mensagens válidas que esgotaram as esperas, e `rejected`, com as fora do contrato, sem corpo. O RabbitMQ não deixa pular mensagens ao consumir, então o reprocessamento consome só a `error`;
+- a fila do resumo tem limite de entregas (20 por padrão) e dead-letter `at-least-once` para a fila de erro: uma mensagem entregue e não confirmada muitas vezes, por quedas do Worker, não é descartada. As filas de erro e de rejeitadas não têm limite de entregas;
+- as cópias levam só os cabeçalhos conhecidos: o identificador, só se for um GUID; o tipo, só se for `DocumentReceived`; o contador; e o número de sequência que o cliente acrescenta para casar a confirmação com a publicação. Um texto livre, mesmo só com dígitos, poderia ser um CPF;
+- o motivo da rejeição é um código de uma lista fechada, sem nome de campo nem valor;
+- o tempo da espera faz parte do nome da fila, para mudar a configuração sem colidir com a fila já declarada;
+- o reprocessamento é o modo `reprocess-errors` do Worker, sem plugin e sem endpoint.
 
 ## Contexto
 

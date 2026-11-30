@@ -4,7 +4,7 @@ Data: 2026-11-30
 
 ## Status
 
-Proposto. Direção aprovada no passo 000. O plano da 004 pode ajustar o detalhe, e o ADR passa a Aceito no PR dela.
+Aceito na 004, com dois ajustes. `GET /api/summaries` exige `date` (`AAAA-MM-DD`) e aceita o filtro opcional `issuerUf`. O valor do resumo é `numeric(28,2)`, exato até 26 inteiros e 2 decimais do banco ao JSON, porque o `decimal` do .NET tem 28 a 29 dígitos significativos; o ajuste veio de uma revisão externa (intervenção 24).
 
 ## Contexto
 
