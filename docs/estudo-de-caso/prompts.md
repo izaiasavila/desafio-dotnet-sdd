@@ -228,3 +228,18 @@ Resultado: spec com 30 FR e 10 SC, 2 decisões do clarify, plano sem pacote novo
 
 Anexo: a revisão do Codex das features 001 a 004, com quatro achados para a 004 (limite de entregas da fila quorum, sanitização, precisão do resumo e filtro `issuerUf`) e quatro ajustes para uma spec posterior (upload pelo Scalar e 415, chave de busca, compatibilidade de filtros e configuração local). O agente avaliou cada um no código e nas specs, corrigiu a 004 antes de implementá-la e levou o resto para a 005. Intervenção 24.
 
+### P26, 2026-11-30
+
+> faz o merge da PR 5 e vamos pra próxima
+
+Argumento passado ao `/speckit-specify`: o objetivo da 005 no ROADMAP (carga nos limites da arquitetura, prova de integridade com duas APIs e dois Workers, matriz requisito → teste, auditoria de vulnerabilidades e licenças e os ajustes da revisão externa) e as fontes permitidas. Intervenção 26.
+
+### P27, 2026-11-30
+
+> atualize nosso README tbm
+
+> faltou isso
+
+> analise ele todo, agente ajustou ele pq no desafio ele pediram [trecho ENTREGA do enunciado colado] e agente tem a situacao atual tbm , analise tudo veja se esta tudo correto e testavel pelo README igual o original
+
+Resultado: README seguido de ponta a ponta em dois clones novos, antes e depois da reescrita, e reorganizado nas quatro seções da entrega, com a situação atual e os defeitos conhecidos até a 005. Intervenção 27.
