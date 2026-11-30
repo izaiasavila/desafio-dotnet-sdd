@@ -15,7 +15,7 @@ public sealed class ConcurrentSummaryTests
         await using var first = await WorkerTestHost.StartAsync(database.ConnectionString, prefix);
         await using var second = await WorkerTestHost.StartAsync(database.ConnectionString, prefix);
         await using var probe = await BrokerProbe.ConnectAsync(TestEnvironment.RabbitMqUri, prefix);
-        await probe.WaitForQueueAsync(probe.SummaryQueue);
+        await probe.WaitForTopologyAsync();
 
         for (var repetition = 1; repetition <= 20; repetition++)
         {

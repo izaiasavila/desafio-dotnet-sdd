@@ -1,4 +1,16 @@
 # Verde da US3 (T041)    Data: 2026-11-30
-Aprovado!  – Com falha:     0, Aprovado:    18, Ignorado:     0, Total:    18, Duração: 199 ms - FiscalDocuments.ArchitectureTests.dll (net10.0)
-Aprovado!  – Com falha:     0, Aprovado:   370, Ignorado:     0, Total:   370, Duração: 2 s - FiscalDocuments.UnitTests.dll (net10.0)
-Com falha! – Com falha:     3, Aprovado:   198, Ignorado:     0, Total:   201, Duração: 17 m 41 s - FiscalDocuments.IntegrationTests.dll (net10.0)
+
+## Primeira rodada da suíte inteira, logo depois da implementação
+Unitários 370/370; integração com 3 falhas em 17 min 41 s. O comando encadeado commitou mesmo assim (0d39209), e a mensagem daquele commit diz verde por engano. Os nomes das 3 falhas não ficaram guardados.
+
+## Investigação
+Uma rodada seguinte: 201/201. Três rodadas: uma falha em Valores_grandes_somam_exatos_sem_estourar com 312 NO_ROUTE.
+Causa: o teste publicava assim que a fila do resumo existia, mas o Worker declara a fila antes de ligá-la à exchange dos eventos. A corrida é do apoio de teste, não do Worker. O teste do evento sem rota tinha a mesma corrida ao contrário.
+Correção: BrokerProbe.WaitForTopologyAsync espera a última fila de espera, a última coisa que o Worker declara. Nenhuma asserção mudou.
+
+## Depois da correção: cinco rodadas da integração
+Aprovado!  – Com falha:     0, Aprovado:   201, Ignorado:     0, Total:   201, Duração: 1 m 4 s - FiscalDocuments.IntegrationTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   201, Ignorado:     0, Total:   201, Duração: 1 m 2 s - FiscalDocuments.IntegrationTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   201, Ignorado:     0, Total:   201, Duração: 1 m 3 s - FiscalDocuments.IntegrationTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   201, Ignorado:     0, Total:   201, Duração: 1 m 2 s - FiscalDocuments.IntegrationTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   201, Ignorado:     0, Total:   201, Duração: 1 m 3 s - FiscalDocuments.IntegrationTests.dll (net10.0)

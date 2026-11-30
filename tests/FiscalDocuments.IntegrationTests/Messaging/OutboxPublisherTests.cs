@@ -66,7 +66,7 @@ public sealed class OutboxPublisherTests
     {
         await using var worker = await WorkerTestHost.StartAsync(_database.ConnectionString);
         await using var probe = await BrokerProbe.ConnectAsync(TestEnvironment.RabbitMqUri, worker.Prefix);
-        await probe.WaitForQueueAsync(probe.SummaryQueue);
+        await probe.WaitForTopologyAsync();
         await probe.UnbindSummaryAsync();
 
         var id = await OutboxTestData.InsertAsync(_database.ConnectionString);

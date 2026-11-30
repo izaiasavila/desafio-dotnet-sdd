@@ -59,6 +59,13 @@ public sealed class BrokerProbe : IAsyncDisposable
         throw new TimeoutException($"A fila {queue} não apareceu.");
     }
 
+    /// <summary>
+    /// Espera a topologia inteira do Worker: a fila do resumo já ligada à exchange dos eventos. A última coisa que o
+    /// Worker declara é a última fila de espera, então esperar por ela garante as ligações feitas antes.
+    /// </summary>
+    public Task WaitForTopologyAsync(int lastDelayMilliseconds = 900, TimeSpan? timeout = null) =>
+        WaitForQueueAsync(WaitQueue(lastDelayMilliseconds), timeout);
+
     public async Task<bool> ExistsAsync(string queue)
     {
         await using var channel = await _connection.CreateChannelAsync();
@@ -156,6 +163,27 @@ public sealed class BrokerProbe : IAsyncDisposable
     {
         await using var channel = await _connection.CreateChannelAsync();
         await channel.QueueBindAsync(SummaryQueue, EventsExchange, "document.received");
+    }
+
+    /// <summary>Pega uma mensagem sem confirmar e fecha o canal, como um Worker que cai com ela em mãos.</summary>
+    public async Task<bool> TakeWithoutAckAsync(string queue)
+    {
+        await using var channel = await _connection.CreateChannelAsync();
+        var result = await channel.BasicGetAsync(queue, autoAck: false);
+
+        return result is not null;
+    }
+
+    /// <summary>Declara de novo a fila de erro com os argumentos do Worker e a liga à exchange de mensagens mortas.</summary>
+    public async Task DeclareErrorQueueAsync()
+    {
+        await using var channel = await _connection.CreateChannelAsync();
+        await channel.QueueDeclareAsync(ErrorQueue, durable: true, exclusive: false, autoDelete: false, new Dictionary<string, object?>
+        {
+            ["x-queue-type"] = "quorum",
+            ["x-delivery-limit"] = -1,
+        });
+        await channel.QueueBindAsync(ErrorQueue, $"{_prefix}.dead", "error");
     }
 
     public async Task DeleteQueueAsync(string queue)

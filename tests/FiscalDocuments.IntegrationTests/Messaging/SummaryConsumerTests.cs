@@ -17,7 +17,7 @@ public sealed class SummaryConsumerTests
         _database = await TestDatabase.CreateAsync();
         _worker = await WorkerTestHost.StartAsync(_database.ConnectionString);
         _probe = await BrokerProbe.ConnectAsync(TestEnvironment.RabbitMqUri, _worker.Prefix);
-        await _probe.WaitForQueueAsync(_probe.SummaryQueue);
+        await _probe.WaitForTopologyAsync();
     }
 
     [TearDown]
