@@ -91,7 +91,7 @@ Quem roda o projeto segue o README. Ele precisa saber que a chave de busca perte
 1. **Dado** um documento gravado, **quando** a API reinicia com a mesma chave de busca e o mesmo arquivo é enviado de novo, **então** a resposta é 200 com o mesmo identificador, e a busca pelo CPF ou CNPJ do emitente continua encontrando o documento.
 2. **Dado** o README, **quando** se lê a seção das chaves, **então** ele avisa que trocar a chave de busca num banco existente quebra a deduplicação e a busca por CPF e CNPJ, e que todas as instâncias usam a mesma chave.
 3. **Dado** o arquivo do Docker Compose, **quando** os contêineres sobem, **então** o PostgreSQL, o RabbitMQ e o painel do RabbitMQ só aceitam conexão da própria máquina.
-4. **Dado** o README, **quando** se lê, **então** ele diz que só o Worker usa o RabbitMQ, traz a justificativa do PostgreSQL, explica como rodar o teste de carga e mostra a 004 como feita.
+4. **Dado** o README, **quando** se lê, **então** ele diz que só o Worker usa o RabbitMQ, traz a justificativa do PostgreSQL, explica como rodar o teste de carga e não avisa mais dos defeitos já corrigidos.
 
 ---
 
@@ -168,7 +168,7 @@ Requisitos funcionais.
 - **FR-018**: Depois de reiniciar a API com a mesma chave de busca e o mesmo banco, o reenvio do mesmo arquivo DEVE responder 200 com o mesmo identificador, e a busca pelo CPF e pelo CNPJ do emitente DEVE encontrar o documento, para chaves de acesso com CPF e com CNPJ (revisão externa, intervenção 24)
 - **FR-019**: O README DEVE avisar que a chave de busca pertence ao banco: trocá-la num banco existente quebra a deduplicação e a busca por CPF e CNPJ, e todas as instâncias da API usam a mesma chave
 - **FR-020**: O arquivo do Docker Compose DEVE publicar as portas do PostgreSQL, do RabbitMQ e do painel do RabbitMQ só no endereço da própria máquina (`127.0.0.1`), mantendo as portas configuráveis (revisão externa, intervenção 24)
-- **FR-021**: O README DEVE dizer que só o Worker usa o RabbitMQ, trazer a justificativa do PostgreSQL do ADR 4, explicar como rodar a carga e onde fica o resultado, e mostrar a 004 como feita; o ROADMAP DEVE mostrar a 004 como feita
+- **FR-021**: O README DEVE dizer que só o Worker usa o RabbitMQ, trazer a justificativa do PostgreSQL do ADR 4, explicar como rodar a carga e onde fica o resultado, e DEVE tirar da seção Situação o aviso de cada defeito que esta feature corrige
 
 **Matriz e auditoria**
 
