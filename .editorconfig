@@ -25,3 +25,6 @@ dotnet_style_qualification_for_property = false:warning
 dotnet_style_qualification_for_method = false:warning
 csharp_prefer_braces = true:warning
 dotnet_diagnostic.CA1707.severity = none
+
+# O nome Error vem do data-model.md. Nenhum consumidor deste sistema é VB, que reserva a palavra.
+dotnet_diagnostic.CA1716.severity = none
