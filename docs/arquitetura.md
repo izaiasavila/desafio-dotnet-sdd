@@ -50,6 +50,13 @@ tests/
   FiscalDocuments.ArchitectureTests/
   load/                              (k6, nasce na 005)
 FiscalDocuments.slnx
+global.json                          (SDK fixado)
+Directory.Build.props                (avisos como erro, auditoria de pacotes)
+Directory.Packages.props             (versões centrais, com pinagem transitiva)
+docker-compose.yml                   (PostgreSQL e RabbitMQ locais, sem a API)
+docs/dependencias.md                 (pacotes, versões e licenças aprovadas)
+tools/rastreabilidade.cs             (script do CI: todo FR tem evidência)
+.github/workflows/ci.yml             (o job `ci`)
 ```
 
 | Projeto | Contém | Referencia |
@@ -61,6 +68,8 @@ FiscalDocuments.slnx
 | Worker | serviços em segundo plano | Application, Infrastructure (só para registrar os serviços) |
 
 Regras conferidas por NetArchTest (O2): a coluna "Referencia" acima; Domain sem pacote externo; Application sem ASP.NET Core, EF Core, Npgsql e RabbitMQ; Api e Worker sem referência entre si. Cada processo registra só o que usa: a Api não registra o RabbitMQ.
+
+Cada recurso da Api é um grupo de endpoints que implementa `IEndpointGroup` e se registra na injeção de dependência. O `Program` mapeia todos sob `/api`, e cada endpoint declara o escopo que exige com `RequireScope`. É por esse ponto que os testes registram endpoints de prova que existem só neles.
 
 ## Dados guardados
 

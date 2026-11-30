@@ -31,15 +31,18 @@ Verificação: `/speckit-analyze` sem CRITICAL antes de implementar; `/speckit-c
   - teste NUnit com `[Property("Requisito", "002/FR-012")]`, um atributo por requisito
     coberto; ou
   - para FR verificado por carga, o comentário `Requisito: 005/FR-003` no script k6 que o
-    mede, com o limite que faz o script falhar.
+    mede, com o limite que faz o script falhar; ou
+  - para o que não cabe num teste, como a regra da `main` no GitHub, um comando de
+    verificação declarado em `specs/NNN-*/verificacoes.txt`, que o CI executa e que passa
+    com código de saída 0.
 - Os critérios de sucesso (SC) e os cenários de aceite DEVEM ser cobertos pelos testes que os
   citam na descrição da tarefa. O script de rastreabilidade confere só os FR.
 - Um teste existente NÃO DEVE ser alterado para fazer uma implementação passar. Se o teste
   está errado, a spec muda primeiro, e o PR lista cada teste existente alterado com a mudança
   de spec que o justifica.
 
-Verificação: script no CI que falha se algum FR de `specs/` não tiver evidência; revisão do PR
-pela lista de testes alterados.
+Verificação: script no CI que falha se algum FR de `specs/` não tiver evidência e que executa
+os comandos de verificação declarados; revisão do PR pela lista de testes alterados.
 
 Rationale: o estudo de caso mede retrabalho. Teste ajustado para passar esconde retrabalho e
 esconde defeito.
@@ -103,8 +106,8 @@ Verificação: os testes da seção citada, exigidos nas tarefas da feature indi
   substituir a execução.
 - O PR DEVE trazer a saída desses comandos ou o link do CI verde.
 
-Verificação: o PR não abre sem as saídas; o ruleset da `main` exige o check do CI a partir da
-001.
+Verificação: o PR não sai de rascunho sem as saídas; o ruleset da `main` exige o check do CI a
+partir da 001.
 
 ## Restrições de tecnologia
 
@@ -167,4 +170,4 @@ Emendas:
 Conformidade: todo `/speckit-plan` preenche a Constitution Check com uma linha por princípio,
 e todo PR é revisado contra esta constitution.
 
-**Versão**: 1.0.0 | **Ratificada**: 2026-11-30 | **Última emenda**: 2026-11-30
+**Versão**: 1.1.0 | **Ratificada**: 2026-11-30 | **Última emenda**: 2026-11-30
