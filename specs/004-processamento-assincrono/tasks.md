@@ -149,17 +149,17 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 > Escreva estes testes PRIMEIRO, rode e confirme que FALHAM antes de implementar.
 > Cada teste leva `[Property("Requisito", "004/FR-###")]` para cada requisito que cobre.
 
-- [ ] T034 [P] [US3] Teste de unidade em `tests/FiscalDocuments.UnitTests/Messaging/GetSummaryHandlerTests.cs` com portas falsas: a data obrigatória e válida, o 400 por parâmetro sem o valor, o total do dia somando as linhas, a ordem por tipo e UF e o filtro opcional `issuerUf` (UF desconhecida é 400), conforme `data-model.md` `Consulta do resumo.date`; cobre FR-011, FR-012
-- [ ] T035 [P] [US3] Teste de integração do endpoint em `tests/FiscalDocuments.IntegrationTests/Summaries/SummaryEndpointTests.cs`: 200 com as linhas, `totalCount` e `totalAmount`, dia sem documentos com lista vazia e totais zero, data muito antiga ou muito futura, o filtro `issuerUf`, o maior valor suportado (26 inteiros e 2 decimais) exato no JSON, 400 para data ausente e fora do formato e para UF desconhecida sem citar o valor, 401, 403, `Cache-Control: private` e nenhum dado pessoal no corpo; cobre FR-011, FR-012
-- [ ] T036 [P] [US3] Teste de integração de ponta a ponta em `tests/FiscalDocuments.IntegrationTests/Messaging/EndToEndSummaryTests.cs`: 200 documentos enviados pela API, com o Worker rodando, entram todos no resumo, cada um uma vez, com quantidade e valor exatos por dia, tipo e UF; cobre FR-011, SC-001
-- [ ] T037 [US3] Rodar os testes T034 a T036 e confirmar que falham, guardando a saída da falha em `specs/004-processamento-assincrono/evidencias/us3-vermelho.txt` (princípio II)
+- [X] T034 [P] [US3] Teste de unidade em `tests/FiscalDocuments.UnitTests/Messaging/GetSummaryHandlerTests.cs` com portas falsas: a data obrigatória e válida, o 400 por parâmetro sem o valor, o total do dia somando as linhas, a ordem por tipo e UF e o filtro opcional `issuerUf` (UF desconhecida é 400), conforme `data-model.md` `Consulta do resumo.date`; cobre FR-011, FR-012
+- [X] T035 [P] [US3] Teste de integração do endpoint em `tests/FiscalDocuments.IntegrationTests/Summaries/SummaryEndpointTests.cs`: 200 com as linhas, `totalCount` e `totalAmount`, dia sem documentos com lista vazia e totais zero, data muito antiga ou muito futura, o filtro `issuerUf`, o maior valor suportado (26 inteiros e 2 decimais) exato no JSON, 400 para data ausente e fora do formato e para UF desconhecida sem citar o valor, 401, 403, `Cache-Control: private` e nenhum dado pessoal no corpo; cobre FR-011, FR-012
+- [X] T036 [P] [US3] Teste de integração de ponta a ponta em `tests/FiscalDocuments.IntegrationTests/Messaging/EndToEndSummaryTests.cs`: 200 documentos enviados pela API, com o Worker rodando, entram todos no resumo, cada um uma vez, com quantidade e valor exatos por dia, tipo e UF; cobre FR-011, SC-001
+- [X] T037 [US3] Rodar os testes T034 a T036 e confirmar que falham, guardando a saída da falha em `specs/004-processamento-assincrono/evidencias/us3-vermelho.txt` (princípio II)
 
 ### Implementação da User Story 3
 
-- [ ] T038 [P] [US3] Criar o caso de uso `GetSummary` em `src/FiscalDocuments.Application/Summaries/GetSummary/`, conforme `data-model.md` `Consulta do resumo.date` e `Consulta do resumo.issuerUf` (depende de T010)
-- [ ] T039 [US3] Criar `DaySummaryQueries` em `src/FiscalDocuments.Infrastructure/Persistence/`, com a leitura sem rastreamento do dia, e registrá-lo (depende de T011)
-- [ ] T040 [US3] Criar o `GET /api/summaries` em `src/FiscalDocuments.Api/Summaries/SummaryEndpoints.cs`, com o escopo de leitura, o 400 com `errors` por parâmetro, `Cache-Control: private` e a descrição no OpenAPI, e registrar o grupo (depende de T038, T039)
-- [ ] T041 [US3] Rodar os testes T034 a T036 e confirmar que passam sem alterar nenhum deles
+- [X] T038 [P] [US3] Criar o caso de uso `GetSummary` em `src/FiscalDocuments.Application/Summaries/GetSummary/`, conforme `data-model.md` `Consulta do resumo.date` e `Consulta do resumo.issuerUf` (depende de T010)
+- [X] T039 [US3] Criar `DaySummaryQueries` em `src/FiscalDocuments.Infrastructure/Persistence/`, com a leitura sem rastreamento do dia, e registrá-lo (depende de T011)
+- [X] T040 [US3] Criar o `GET /api/summaries` em `src/FiscalDocuments.Api/Summaries/SummaryEndpoints.cs`, com o escopo de leitura, o 400 com `errors` por parâmetro, `Cache-Control: private` e a descrição no OpenAPI, e registrar o grupo (depende de T038, T039)
+- [X] T041 [US3] Rodar os testes T034 a T036 e confirmar que passam sem alterar nenhum deles
 
 **Checkpoint**: as User Stories até a 3 funcionam, cada uma de forma independente
 

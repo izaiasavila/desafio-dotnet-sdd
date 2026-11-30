@@ -5,6 +5,7 @@ using FiscalDocuments.Api.Endpoints;
 using FiscalDocuments.Api.Errors;
 using FiscalDocuments.Api.OpenApi;
 using FiscalDocuments.Api.RateLimiting;
+using FiscalDocuments.Api.Summaries;
 using FiscalDocuments.Application;
 using FiscalDocuments.Infrastructure;
 using FiscalDocuments.Infrastructure.Health;
@@ -16,6 +17,7 @@ builder.Services.AddApplication(FiscalDocuments.Application.DependencyInjection.
 builder.Services.AddPersistence(builder.Configuration);
 builder.Services.AddDocumentProtection(builder.Configuration);
 builder.Services.AddEndpointGroup<DocumentEndpoints>();
+builder.Services.AddEndpointGroup<SummaryEndpoints>();
 builder.Services.AddFiscalAuthentication();
 builder.Services.AddFiscalErrors();
 builder.Services.AddUploadRateLimiting();

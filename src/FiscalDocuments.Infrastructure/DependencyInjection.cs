@@ -21,6 +21,7 @@ public static class DependencyInjection
 
         services.AddScoped<IDocumentStore, DocumentStore>();
         services.AddScoped<IDocumentQueries, DocumentQueries>();
+        services.AddScoped<IDaySummaryQueries, DaySummaryQueries>();
         services.AddScoped<IDocumentCommands, DocumentCommands>();
         services.AddSingleton<IDocumentAuditLog, DocumentAuditLog>();
         services.AddSingleton<IFiscalXmlReader, FiscalXmlReader>();

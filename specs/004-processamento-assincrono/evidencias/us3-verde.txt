@@ -1,0 +1,4 @@
+# Verde da US3 (T041)    Data: 2026-11-30
+Aprovado!  – Com falha:     0, Aprovado:    18, Ignorado:     0, Total:    18, Duração: 199 ms - FiscalDocuments.ArchitectureTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   370, Ignorado:     0, Total:   370, Duração: 2 s - FiscalDocuments.UnitTests.dll (net10.0)
+Com falha! – Com falha:     3, Aprovado:   198, Ignorado:     0, Total:   201, Duração: 17 m 41 s - FiscalDocuments.IntegrationTests.dll (net10.0)
