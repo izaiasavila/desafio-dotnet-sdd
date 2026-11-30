@@ -55,11 +55,11 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 
 **CRÍTICO**: nenhuma user story começa antes do fim desta fase
 
-- [ ] T006 Criar a interface de grupo de endpoints e o mapeamento de todos os grupos registrados na DI sob `/api` em `src/FiscalDocuments.Api/Endpoints/IEndpointGroup.cs` e `EndpointExtensions.cs`, e `src/FiscalDocuments.Api/Program.cs` com `public partial class Program` (research.md R8)
-- [ ] T007 [P] Criar `src/FiscalDocuments.Infrastructure/Persistence/FiscalDocumentsDbContext.cs` sem entidades e `src/FiscalDocuments.Infrastructure/DependencyInjection.cs` com `AddPersistence`
-- [ ] T008 [P] Criar `tests/FiscalDocuments.IntegrationTests/Infrastructure/TestEnvironment.cs` (`SetUpFixture` que sobe PostgreSQL e RabbitMQ por Testcontainers ou usa `FISCAL_TESTS_POSTGRES` e `FISCAL_TESTS_RABBITMQ`, e falha com mensagem clara sem nenhum dos dois) e `TestDatabase.cs` (cria e remove um banco `fiscal_tests_<guid>` por classe) (research.md R9)
-- [ ] T009 [P] Criar `tests/FiscalDocuments.IntegrationTests/Infrastructure/TestTokens.cs`, que gera uma chave de assinatura por execução e emite tokens com escopos como texto separado por espaço, como várias claims, expirado, de outro emissor e de outra audiência
-- [ ] T010 Criar `tests/FiscalDocuments.IntegrationTests/Infrastructure/ApiFactory.cs` (`WebApplicationFactory<Program>`) com banco de teste, configuração em memória, chave dos tokens de teste e ponto para registrar grupos de endpoints de prova (depende de T006 a T009)
+- [X] T006 Criar a interface de grupo de endpoints e o mapeamento de todos os grupos registrados na DI sob `/api` em `src/FiscalDocuments.Api/Endpoints/IEndpointGroup.cs` e `EndpointExtensions.cs`, e `src/FiscalDocuments.Api/Program.cs` com `public partial class Program` (research.md R8)
+- [X] T007 [P] Criar `src/FiscalDocuments.Infrastructure/Persistence/FiscalDocumentsDbContext.cs` sem entidades e `src/FiscalDocuments.Infrastructure/DependencyInjection.cs` com `AddPersistence`
+- [X] T008 [P] Criar `tests/FiscalDocuments.IntegrationTests/Infrastructure/TestEnvironment.cs` (`SetUpFixture` que sobe PostgreSQL e RabbitMQ por Testcontainers ou usa `FISCAL_TESTS_POSTGRES` e `FISCAL_TESTS_RABBITMQ`, e falha com mensagem clara sem nenhum dos dois) e `TestDatabase.cs` (cria e remove um banco `fiscal_tests_<guid>` por classe) (research.md R9)
+- [X] T009 [P] Criar `tests/FiscalDocuments.IntegrationTests/Infrastructure/TestTokens.cs`, que gera uma chave de assinatura por execução e emite tokens com escopos como texto separado por espaço, como várias claims, expirado, de outro emissor e de outra audiência
+- [X] T010 Criar `tests/FiscalDocuments.IntegrationTests/Infrastructure/ApiFactory.cs` (`WebApplicationFactory<Program>`) com banco de teste, configuração em memória, chave dos tokens de teste e ponto para registrar grupos de endpoints de prova (depende de T006 a T009)
 
 **Checkpoint**: base pronta; a implementação das user stories pode começar
 
