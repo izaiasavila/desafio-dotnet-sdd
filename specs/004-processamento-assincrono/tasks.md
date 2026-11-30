@@ -346,3 +346,9 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 - Não altere um teste existente para fazer a implementação passar; se o teste está errado, mude a spec primeiro
 - Faça commit após cada tarefa ou grupo lógico, em português, com a atribuição de IA
 - O merge do PR é da pessoa
+
+---
+
+## Phase 11: Convergence
+
+- [X] T078 Acrescentar `src/FiscalDocuments.Worker/appsettings.Development.json` às isenções da verificação declarada `001/FR-013` em `specs/001-fundacao/verificacoes.txt`, porque o Worker tem a mesma credencial padrão do contêiner local que a arquitetura permite nesse arquivo e a verificação só isentava o da Api; sem isso a auditoria de rastreabilidade falha, per FR-027 e arquitetura: Segurança (partial)
