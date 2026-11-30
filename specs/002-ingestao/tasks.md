@@ -315,3 +315,10 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 - Não altere um teste existente para fazer a implementação passar; se o teste está errado, mude a spec primeiro
 - Faça commit após cada tarefa ou grupo lógico, em português, com a atribuição de IA
 - O merge do PR é da pessoa
+
+---
+
+## Phase 11: Convergence
+
+- [ ] T073 Acrescentar ao FR-018 de `specs/002-ingestao/spec.md` o 400 de corpo multipart quebrado (`envio.multipart_invalido`), que o código, o contrato `contracts/http.md` e o teste `Multipart_quebrado_responde_400_e_nao_500` já tratam, mas a spec não cita per FR-018 (partial)
+- [ ] T074 Remover o valor `Reviewed` de `DocumentStatus` em `src/FiscalDocuments.Domain/Documents/DocumentStatus.cs`, que nenhum requisito, plano ou tarefa da 002 usa (o modelo de dados só grava `Received`), per data-model `Documento.status` (unrequested)
