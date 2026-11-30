@@ -200,3 +200,11 @@ Os arquivos de cada parte estão em `plan.md`, seção "Project Structure". Os t
 - Confirme que os testes falham antes de implementar
 - Marque a tarefa como `[X]` ao concluí-la
 - A evidência é sempre a saída real do comando
+
+---
+
+## Phase 9: Convergence
+
+- [ ] T041 Acrescentar a 006 a `docs/estudo-de-caso/leitura.md` (o que entregou, o retrabalho e a intervenção, com os números da medição final e a nota de que a linha da 006 vale até a última execução do script), depois de rodar `dotnet run tools/metricas.cs -- --atualizar --commits` pela última vez, e rodar `CaseStudyNumbersTests` de novo para corrigir os números que mudarem, per FR-018 (partial)
+- [ ] T042 Atualizar em `specs/006-entrega/plan.md` a seção Project Structure com `tests/FiscalDocuments.ArchitectureTests/RoadmapAlignmentTests.cs`, per plan: Project Structure (partial)
+- [ ] T043 Rodar de novo o caminho com Docker do README num clone novo e registrar em `specs/006-entrega/evidencias/readme-com-docker.txt` o tempo, em segundos, do clone até o primeiro documento enviado, para conferir os 15 minutos, per SC-001 (partial)
