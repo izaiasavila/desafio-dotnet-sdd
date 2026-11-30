@@ -185,3 +185,9 @@ Resultado: intervenção 14.
 > vamos apagar isso entao
 
 Resultado: o agente confirmou que o erro do GitHub era de cobrança, localizou a origem do CI no plano aprovado e, sem tê-lo conferido contra o enunciado, o retirou da spec, do plano, das tarefas, da constitution e do ADR 21. Intervenção 15.
+
+### P21, 2026-11-30
+
+> tem uma pr aberta https://github.com/izaiasavila/desafio-dotnet-sdd/pull/2 analise pra agente fechar ela
+
+Resultado: o agente terminou a validação, rodou o `/speckit-converge` (Converged), atualizou a descrição do PR #2 com as saídas reais, marcou-o como pronto e entregou a análise de merge. O merge ficou com a pessoa.
