@@ -34,7 +34,7 @@ Com *k* = `x-attempt` + 1 e *n* o número de esperas:
 | *k* ≤ *n* | `{prefixo}.summary.wait.{ms da espera k}` | os originais mais `x-attempt` = *k* |
 | *k* > *n* | `{prefixo}.summary.error` | os originais mais `x-attempt` = *k* |
 
-A cópia leva o corpo original. A mensagem original só é confirmada depois da confirmação do broker da cópia e sem retorno por falta de rota; senão volta para a fila.
+A cópia leva o corpo original e só os cabeçalhos conhecidos: `message-id` e `type` (copiados só se no formato esperado, senão gerados pelo Worker), `content-type` e `x-attempt`. Qualquer outro cabeçalho que a mensagem tenha trazido é descartado. A mensagem original só é confirmada depois da confirmação do broker da cópia e sem retorno por falta de rota; senão volta para a fila.
 
 ## Rejeição por contrato
 
@@ -44,7 +44,7 @@ A cópia vai para `{prefixo}.summary.rejected` sem corpo, com:
 |---|---|
 | `message-id` | o original, só se casar com `^[A-Za-z0-9-]{1,64}$`; senão um identificador gerado pelo Worker |
 | `type` | o original, só se casar com `^[A-Za-z]{1,40}$`; senão `unknown` |
-| `x-reject-reason` | um de `json_invalido`, `nao_e_objeto`, `corpo_grande_demais`, `campo_ausente`, `campo_a_mais`, `campo_repetido`, `valor_invalido`, `tipo_desconhecido` |
+| `x-reject-reason` | só um código de uma lista fechada, nunca nome de campo nem valor: um de `json_invalido`, `nao_e_objeto`, `corpo_grande_demais`, `campo_ausente`, `campo_a_mais`, `campo_repetido`, `valor_invalido`, `tipo_desconhecido` |
 | `x-rejected-at` | o momento da rejeição, em UTC, ISO 8601 |
 
 Sem esperas: tentar de novo não muda o resultado.

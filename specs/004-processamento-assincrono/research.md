@@ -53,7 +53,7 @@ As esperas não têm consumidor. A cópia vai para a espera pela exchange padrã
 
 1. valida o contrato (R6). Se inválido: publica a cópia sanitizada em `rejected` (R7), com confirmação e `mandatory`, e só então confirma a original.
 2. se válido: envia o comando de soma. Sucesso ou "já somado": confirma a original.
-3. se o comando lançar exceção: lê `x-attempt` (0 se não existir), com *k* = `x-attempt` + 1. Se *k* ≤ número de esperas, publica a cópia, com os headers originais e `x-attempt` = *k*, na espera *k*. Senão, publica na `error` com `x-attempt` = *k*. A original só é confirmada depois da confirmação da cópia, sem retorno por falta de rota. Se a cópia falha, a original é devolvida à fila (`nack` com `requeue`).
+3. se o comando lançar exceção: lê `x-attempt` (0 se não existir), com *k* = `x-attempt` + 1. Se *k* ≤ número de esperas, publica a cópia, com os headers originais e `x-attempt` = *k*, na espera *k*. Senão, publica na `error` com `x-attempt` = *k*. A cópia leva o corpo original e só os cabeçalhos conhecidos (`message-id` e `type` no formato esperado, `content-type` e `x-attempt`); qualquer outro cabeçalho da mensagem é descartado, porque também vem de fora. A original só é confirmada depois da confirmação da cópia, sem retorno por falta de rota. Se a cópia falha, a original é devolvida à fila (`nack` com `requeue`).
 
 Com as três esperas padrão, um evento é tentado quatro vezes antes de ir para `error`.
 
@@ -69,7 +69,7 @@ Com as três esperas padrão, um evento é tentado quatro vezes antes de ir para
 
 ## R7. Mensagem rejeitada, sem o corpo
 
-**Decisão**: a cópia para `rejected` leva corpo vazio e os headers `x-reject-reason` (um código da lista fechada: `json_invalido`, `nao_e_objeto`, `corpo_grande_demais`, `campo_ausente`, `campo_a_mais`, `campo_repetido`, `valor_invalido`, `tipo_desconhecido`), `x-rejected-at` (UTC), `message-id` e `type`. O `message-id` só é copiado se casar com `^[A-Za-z0-9-]{1,64}$`; senão o Worker grava um identificador novo. O `type` só é copiado se casar com `^[A-Za-z]{1,40}$`; senão grava `unknown`. O motivo nunca cita o valor, só o código e, quando útil, o nome do campo.
+**Decisão**: a cópia para `rejected` leva corpo vazio e os headers `x-reject-reason` (um código da lista fechada: `json_invalido`, `nao_e_objeto`, `corpo_grande_demais`, `campo_ausente`, `campo_a_mais`, `campo_repetido`, `valor_invalido`, `tipo_desconhecido`), `x-rejected-at` (UTC), `message-id` e `type`. O `message-id` só é copiado se casar com `^[A-Za-z0-9-]{1,64}$`; senão o Worker grava um identificador novo. O `type` só é copiado se casar com `^[A-Za-z]{1,40}$`; senão grava `unknown`. O motivo é sempre um código da lista fechada e nunca cita valor nem nome de campo: o nome de um campo a mais também vem de fora e poderia carregar um dado pessoal.
 
 **Por quê**: ADR 12 e constitution III. O identificador e o tipo também vêm de fora, então só passam se tiverem o formato esperado.
 
