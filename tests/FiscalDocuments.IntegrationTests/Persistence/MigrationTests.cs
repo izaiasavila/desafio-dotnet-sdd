@@ -5,7 +5,13 @@ namespace FiscalDocuments.IntegrationTests.Persistence;
 
 public sealed class MigrationTests
 {
-    private const string Fundacao = "Fundacao";
+    private static readonly string[] ExpectedMigrations = ["Fundacao", "Ingestao"];
+
+    private static void AssertExpected(List<string> applied, string because = "")
+    {
+        applied.Should().HaveCount(ExpectedMigrations.Length, because);
+        applied.Zip(ExpectedMigrations).Should().OnlyContain(pair => pair.First.EndsWith("_" + pair.Second, StringComparison.Ordinal), because);
+    }
 
     private static async Task<List<string>> AppliedMigrationsAsync(string connectionString)
     {
@@ -33,7 +39,7 @@ public sealed class MigrationTests
         using var client = factory.CreateClient();
 
         var applied = await AppliedMigrationsAsync(database.ConnectionString);
-        applied.Should().ContainSingle().Which.Should().EndWith($"_{Fundacao}");
+        AssertExpected(applied);
     }
 
     [Test]
@@ -53,7 +59,7 @@ public sealed class MigrationTests
 
             starts.Should().OnlyContain(failure => failure == null, $"repetição {repetition}");
             var applied = await AppliedMigrationsAsync(database.ConnectionString);
-            applied.Should().ContainSingle($"repetição {repetition}").Which.Should().EndWith($"_{Fundacao}");
+            AssertExpected(applied, $"repetição {repetition}");
         }
     }
 

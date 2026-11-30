@@ -24,6 +24,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Include="..\Shared\XmlSamples.cs" Link="Shared\XmlSamples.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Using Include="NUnit.Framework" />
     <Using Include="FluentAssertions" />
   </ItemGroup>

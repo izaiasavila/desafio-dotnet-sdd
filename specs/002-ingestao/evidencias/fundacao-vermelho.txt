@@ -1,0 +1,14 @@
+# Vermelho da fase Foundational (T008): testes T003 a T007 antes da implementação
+# Comando: dotnet build    Data: 2026-11-30
+# Resultado: a compilação falha porque os objetos de valor, o protetor e o hasher ainda não existem.
+
+tests/FiscalDocuments.UnitTests/Documents/AccessKeyTests.cs(1,23): error CS0234: O nome de tipo ou namespace "Domain" não existe no namespace "FiscalDocuments" (você está sem uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Documents/CpfCnpjTests.cs(1,23): error CS0234: O nome de tipo ou namespace "Domain" não existe no namespace "FiscalDocuments" (você está sem uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Documents/IdentityHasherTests.cs(2,38): error CS0234: O nome de tipo ou namespace "Security" não existe no namespace "FiscalDocuments.Infrastructure" (você está sem uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Documents/IdentityHasherTests.cs(9,20): error CS0246: O nome do tipo ou do namespace "HmacIdentityHasher" não pode ser encontrado (está faltando uma diretiva using ou uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Documents/UfMoneyTests.cs(1,23): error CS0234: O nome de tipo ou namespace "Domain" não existe no namespace "FiscalDocuments" (você está sem uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Documents/XmlProtectorTests.cs(12,20): error CS0246: O nome do tipo ou do namespace "EncryptionSettings" não pode ser encontrado (está faltando uma diretiva using ou uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Documents/XmlProtectorTests.cs(3,35): error CS0234: O nome de tipo ou namespace "Documents" não existe no namespace "FiscalDocuments.Application" (você está sem uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Documents/XmlProtectorTests.cs(4,38): error CS0234: O nome de tipo ou namespace "Security" não existe no namespace "FiscalDocuments.Infrastructure" (você está sem uma referência de assembly?)
+
+    8 Erro(s)

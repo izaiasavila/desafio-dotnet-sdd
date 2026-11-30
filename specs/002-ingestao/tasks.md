@@ -41,8 +41,8 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 
 **Objetivo**: apoio de teste que todas as histórias usam
 
-- [ ] T001 Criar `tests/Shared/XmlSamples.cs`, com construtores de XML de NF-e, CT-e e NFS-e válidos (chave de acesso com composição e dígito verificador calculados, CPF e CNPJ com dígito válido) e métodos que alteram um campo, para os testes montarem os casos inválidos, e ligá-lo aos projetos `tests/FiscalDocuments.UnitTests` e `tests/FiscalDocuments.IntegrationTests` por `Compile Include` com `Link`
-- [ ] T002 Fazer a `ApiFactory` em `tests/FiscalDocuments.IntegrationTests/Infrastructure/ApiFactory.cs` gerar, a cada execução, as chaves de cifra e de busca de teste e o limite de envios alto, e injetá-los na configuração, sem alterar os testes da 001 (depende de T001)
+- [X] T001 Criar `tests/Shared/XmlSamples.cs`, com construtores de XML de NF-e, CT-e e NFS-e válidos (chave de acesso com composição e dígito verificador calculados, CPF e CNPJ com dígito válido) e métodos que alteram um campo, para os testes montarem os casos inválidos, e ligá-lo aos projetos `tests/FiscalDocuments.UnitTests` e `tests/FiscalDocuments.IntegrationTests` por `Compile Include` com `Link`
+- [X] T002 Fazer a `ApiFactory` em `tests/FiscalDocuments.IntegrationTests/Infrastructure/ApiFactory.cs` gerar, a cada execução, as chaves de cifra e de busca de teste e o limite de envios alto, e injetá-los na configuração, sem alterar os testes da 001 (depende de T001)
 
 ---
 
@@ -54,23 +54,23 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 
 ### Testes da fase (obrigatórios, antes do código)
 
-- [ ] T003 [P] Teste de unidade de `CpfCnpj` em `tests/FiscalDocuments.UnitTests/Documents/CpfCnpjTests.cs`: normalização sem pontuação, CNPJ alfanumérico em maiúsculas aceito e em minúsculas recusado, CPF de 11 dígitos, forma de exibição `***.456.789-**` e CNPJ em claro; cobre FR-013, FR-021, FR-023
-- [ ] T004 [P] Teste de unidade de `AccessKey` em `tests/FiscalDocuments.UnitTests/Documents/AccessKeyTests.cs`: formatos de 44 e de 50 posições, e a máscara nas posições 7 a 20 (NF-e e CT-e com CPF ou `000`) e 10 a 23 (NFS-e com `1` na posição 9), chave com CNPJ em claro; cobre FR-022
-- [ ] T005 [P] Teste de unidade de `Uf` e `Money` em `tests/FiscalDocuments.UnitTests/Documents/UfMoneyTests.cs`: as 27 UFs, `EX` só para participante, valor até 13 e 15 inteiros e duas casas; cobre FR-011, FR-013
-- [ ] T006 [P] Teste de unidade do protetor em `tests/FiscalDocuments.UnitTests/Documents/XmlProtectorTests.cs`: ida e volta byte a byte, nonce novo a cada gravação, conteúdo copiado para outro documento não decifra, adulteração falha, `KeyId` guardado e chave antiga ainda decifra; cobre FR-019, SC-005
-- [ ] T007 [P] Teste de unidade do HMAC em `tests/FiscalDocuments.UnitTests/Documents/IdentityHasherTests.cs`: mesmo valor gera o mesmo hash, rótulos diferentes geram hashes diferentes, outra chave gera outro hash; cobre FR-021, FR-023
-- [ ] T008 Rodar os testes T003 a T007 e confirmar que falham, guardando a saída da falha em `specs/002-ingestao/evidencias/fundacao-vermelho.txt` (princípio II)
+- [X] T003 [P] Teste de unidade de `CpfCnpj` em `tests/FiscalDocuments.UnitTests/Documents/CpfCnpjTests.cs`: normalização sem pontuação, CNPJ alfanumérico em maiúsculas aceito e em minúsculas recusado, CPF de 11 dígitos, forma de exibição `***.456.789-**` e CNPJ em claro; cobre FR-013, FR-021, FR-023
+- [X] T004 [P] Teste de unidade de `AccessKey` em `tests/FiscalDocuments.UnitTests/Documents/AccessKeyTests.cs`: formatos de 44 e de 50 posições, e a máscara nas posições 7 a 20 (NF-e e CT-e com CPF ou `000`) e 10 a 23 (NFS-e com `1` na posição 9), chave com CNPJ em claro; cobre FR-022
+- [X] T005 [P] Teste de unidade de `Uf` e `Money` em `tests/FiscalDocuments.UnitTests/Documents/UfMoneyTests.cs`: as 27 UFs, `EX` só para participante, valor até 13 e 15 inteiros e duas casas; cobre FR-011, FR-013
+- [X] T006 [P] Teste de unidade do protetor em `tests/FiscalDocuments.UnitTests/Documents/XmlProtectorTests.cs`: ida e volta byte a byte, nonce novo a cada gravação, conteúdo copiado para outro documento não decifra, adulteração falha, `KeyId` guardado e chave antiga ainda decifra; cobre FR-019, SC-005
+- [X] T007 [P] Teste de unidade do HMAC em `tests/FiscalDocuments.UnitTests/Documents/IdentityHasherTests.cs`: mesmo valor gera o mesmo hash, rótulos diferentes geram hashes diferentes, outra chave gera outro hash; cobre FR-021, FR-023
+- [X] T008 Rodar os testes T003 a T007 e confirmar que falham, guardando a saída da falha em `specs/002-ingestao/evidencias/fundacao-vermelho.txt` (princípio II)
 
 ### Implementação da fase
 
-- [ ] T009 [P] Criar `CpfCnpj`, `Uf`, `Money` e `AccessKey` em `src/FiscalDocuments.Domain/Documents/` conforme `data-model.md` `CpfCnpj.valor`, `AccessKey.valor`, `Uf.valor` e `Money.valor`
-- [ ] T010 [P] Criar `DocumentType`, `DocumentStatus` e a entidade `Document` em `src/FiscalDocuments.Domain/Documents/` conforme `data-model.md` `Documento.id`, `Documento.type`, `Documento.number`, `Documento.series`, `Documento.issued_at`, `Documento.issue_date`, `Documento.issuer_uf`, `Documento.total_amount`, `Documento.status` e `Documento.received_at`
-- [ ] T011 [P] Criar as portas em `src/FiscalDocuments.Application/Documents/Ports/`: leitor de XML com o documento lido e o erro, protetor de conteúdo, gerador do valor de busca, armazenamento e o corpo do evento `DocumentReceived`, conforme `data-model.md` `Evento a publicar.payload`
-- [ ] T012 [P] Criar as opções de chave, `AesGcmXmlProtector` e `HmacIdentityHasher` em `src/FiscalDocuments.Infrastructure/Security/` conforme `data-model.md` `Conteúdo cifrado.key_id`, `Conteúdo cifrado.nonce`, `Conteúdo cifrado.ciphertext`, `Conteúdo cifrado.tag`, `Documento.access_key_hash`, `Documento.issuer_document_hash` e `Documento.recipient_document_hash` (depende de T011)
-- [ ] T013 Criar as configurações do EF e acrescentar os conjuntos ao `FiscalDocumentsDbContext` em `src/FiscalDocuments.Infrastructure/Persistence/` para o documento, o conteúdo cifrado e o evento, conforme `data-model.md` `Documento.access_key`, `Documento.issuer_document`, `Documento.recipient_document`, `Documento.content_sha256`, `Conteúdo cifrado.document_id`, `Evento a publicar.id`, `Evento a publicar.type`, `Evento a publicar.payload`, `Evento a publicar.created_at` e `Evento a publicar.sent_at`, com o índice único `(type, access_key_hash)` (depende de T010)
-- [ ] T014 Gerar a migration `Ingestao` com `dotnet ef migrations add Ingestao --project src/FiscalDocuments.Infrastructure --startup-project src/FiscalDocuments.Api --output-dir Persistence/Migrations` e conferir as três tabelas e o índice (depende de T013)
-- [ ] T015 Atualizar os dois testes da 001 em `tests/FiscalDocuments.IntegrationTests/Persistence/MigrationTests.cs` para esperar as migrations `Fundacao` e `Ingestao`, em vez de uma só, porque o FR-029 acrescenta a segunda (T014); registrar a justificativa na lista de testes alterados do PR (depende de T014)
-- [ ] T016 Rodar os testes T003 a T007 e confirmar que passam sem alterar nenhum deles
+- [X] T009 [P] Criar `CpfCnpj`, `Uf`, `Money` e `AccessKey` em `src/FiscalDocuments.Domain/Documents/` conforme `data-model.md` `CpfCnpj.valor`, `AccessKey.valor`, `Uf.valor` e `Money.valor`
+- [X] T010 [P] Criar `DocumentType`, `DocumentStatus` e a entidade `Document` em `src/FiscalDocuments.Domain/Documents/` conforme `data-model.md` `Documento.id`, `Documento.type`, `Documento.number`, `Documento.series`, `Documento.issued_at`, `Documento.issue_date`, `Documento.issuer_uf`, `Documento.total_amount`, `Documento.status` e `Documento.received_at`
+- [X] T011 [P] Criar as portas em `src/FiscalDocuments.Application/Documents/Ports/`: leitor de XML com o documento lido e o erro, protetor de conteúdo, gerador do valor de busca, armazenamento e o corpo do evento `DocumentReceived`, conforme `data-model.md` `Evento a publicar.payload`
+- [X] T012 [P] Criar as opções de chave, `AesGcmXmlProtector` e `HmacIdentityHasher` em `src/FiscalDocuments.Infrastructure/Security/` conforme `data-model.md` `Conteúdo cifrado.key_id`, `Conteúdo cifrado.nonce`, `Conteúdo cifrado.ciphertext`, `Conteúdo cifrado.tag`, `Documento.access_key_hash`, `Documento.issuer_document_hash` e `Documento.recipient_document_hash` (depende de T011)
+- [X] T013 Criar as configurações do EF e acrescentar os conjuntos ao `FiscalDocumentsDbContext` em `src/FiscalDocuments.Infrastructure/Persistence/` para o documento, o conteúdo cifrado e o evento, conforme `data-model.md` `Documento.access_key`, `Documento.issuer_document`, `Documento.recipient_document`, `Documento.content_sha256`, `Conteúdo cifrado.document_id`, `Evento a publicar.id`, `Evento a publicar.type`, `Evento a publicar.payload`, `Evento a publicar.created_at` e `Evento a publicar.sent_at`, com o índice único `(type, access_key_hash)` (depende de T010)
+- [X] T014 Gerar a migration `Ingestao` com `dotnet ef migrations add Ingestao --project src/FiscalDocuments.Infrastructure --startup-project src/FiscalDocuments.Api --output-dir Persistence/Migrations` e conferir as três tabelas e o índice (depende de T013)
+- [X] T015 Atualizar os dois testes da 001 em `tests/FiscalDocuments.IntegrationTests/Persistence/MigrationTests.cs` para esperar as migrations `Fundacao` e `Ingestao`, em vez de uma só, porque o FR-029 acrescenta a segunda (T014); registrar a justificativa na lista de testes alterados do PR (depende de T014)
+- [X] T016 Rodar os testes T003 a T007 e confirmar que passam sem alterar nenhum deles
 
 **Checkpoint**: base pronta; a implementação das user stories pode começar
 
