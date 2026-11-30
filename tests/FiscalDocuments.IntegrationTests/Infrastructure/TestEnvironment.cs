@@ -15,13 +15,17 @@ public static class TestEnvironment
     public const string RabbitMqVariable = "FISCAL_TESTS_RABBITMQ";
 
     private const string PostgresImage = "postgres:17.12-alpine";
-    private const string RabbitMqImage = "rabbitmq:4.4.1-management-alpine";
+    public const string RabbitMqImage = "rabbitmq:4.4.1-management-alpine";
 
     private static PostgreSqlContainer? _postgres;
     private static RabbitMqContainer? _rabbitMq;
 
     /// <summary>Conexão de administração (sem banco de teste) do PostgreSQL.</summary>
     public static string PostgresAdminConnectionString { get; private set; } = string.Empty;
+
+    /// <summary>Verdadeiro quando o RabbitMQ dos testes é um servidor local, indicado por variável de ambiente.</summary>
+    public static bool UsesLocalRabbitMq =>
+        !string.IsNullOrWhiteSpace(System.Environment.GetEnvironmentVariable(RabbitMqVariable));
 
     /// <summary>URI AMQP do RabbitMQ dos testes.</summary>
     public static string RabbitMqUri { get; private set; } = string.Empty;

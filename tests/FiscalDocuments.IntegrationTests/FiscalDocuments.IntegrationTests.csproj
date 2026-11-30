@@ -23,6 +23,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\FiscalDocuments.Api\FiscalDocuments.Api.csproj" />
+    <ProjectReference Include="..\..\src\FiscalDocuments.Worker\FiscalDocuments.Worker.csproj" />
     <ProjectReference Include="..\..\src\FiscalDocuments.Application\FiscalDocuments.Application.csproj" />
     <ProjectReference Include="..\..\src\FiscalDocuments.Infrastructure\FiscalDocuments.Infrastructure.csproj" />
   </ItemGroup>

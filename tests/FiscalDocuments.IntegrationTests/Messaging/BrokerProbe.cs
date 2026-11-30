@@ -1,0 +1,160 @@
+using System.Text;
+using RabbitMQ.Client;
+
+namespace FiscalDocuments.IntegrationTests.Messaging;
+
+/// <summary>Uma mensagem lida de uma fila, sem o corpo guardado em texto se não houver.</summary>
+public sealed record ProbedMessage(byte[] Body, IReadOnlyDictionary<string, object?> Headers, string? MessageId, string? Type, bool Persistent)
+{
+    public string BodyText => Encoding.UTF8.GetString(Body);
+}
+
+/// <summary>
+/// Olha e mexe no broker pelos olhos de quem testa: conta e lê mensagens das filas do Worker, publica uma
+/// mensagem crua na exchange dos eventos e desliga a fila do resumo da exchange.
+/// </summary>
+public sealed class BrokerProbe : IAsyncDisposable
+{
+    private readonly IConnection _connection;
+    private readonly string _prefix;
+
+    private BrokerProbe(IConnection connection, string prefix)
+    {
+        _connection = connection;
+        _prefix = prefix;
+    }
+
+    public string EventsExchange => $"{_prefix}.events";
+
+    public string SummaryQueue => $"{_prefix}.summary";
+
+    public string ErrorQueue => $"{_prefix}.summary.error";
+
+    public string RejectedQueue => $"{_prefix}.summary.rejected";
+
+    public string WaitQueue(int milliseconds) => $"{_prefix}.summary.wait.{milliseconds}";
+
+    public static async Task<BrokerProbe> ConnectAsync(string uri, string prefix)
+    {
+        var factory = new ConnectionFactory { Uri = new Uri(uri) };
+
+        return new BrokerProbe(await factory.CreateConnectionAsync(), prefix);
+    }
+
+    /// <summary>Espera até a fila existir, porque o Worker a declara na subida.</summary>
+    public async Task WaitForQueueAsync(string queue, TimeSpan? timeout = null)
+    {
+        var limit = DateTime.UtcNow + (timeout ?? TimeSpan.FromSeconds(30));
+
+        while (DateTime.UtcNow < limit)
+        {
+            if (await ExistsAsync(queue))
+            {
+                return;
+            }
+
+            await Task.Delay(100);
+        }
+
+        throw new TimeoutException($"A fila {queue} não apareceu.");
+    }
+
+    public async Task<bool> ExistsAsync(string queue)
+    {
+        await using var channel = await _connection.CreateChannelAsync();
+
+        try
+        {
+            await channel.QueueDeclarePassiveAsync(queue);
+
+            return true;
+        }
+        catch (RabbitMQ.Client.Exceptions.OperationInterruptedException)
+        {
+            return false;
+        }
+    }
+
+    public async Task<uint> CountAsync(string queue)
+    {
+        await using var channel = await _connection.CreateChannelAsync();
+
+        return (await channel.QueueDeclarePassiveAsync(queue)).MessageCount;
+    }
+
+    /// <summary>Lê todas as mensagens da fila e as devolve, sem consumi-las.</summary>
+    public async Task<IReadOnlyList<ProbedMessage>> PeekAsync(string queue)
+    {
+        await using var channel = await _connection.CreateChannelAsync();
+        var messages = new List<ProbedMessage>();
+        ulong lastTag = 0;
+
+        while (await channel.BasicGetAsync(queue, autoAck: false) is { } result)
+        {
+            lastTag = result.DeliveryTag;
+            var headers = result.BasicProperties.Headers?.ToDictionary(pair => pair.Key, pair => pair.Value) ?? [];
+            messages.Add(new ProbedMessage(
+                result.Body.ToArray(),
+                headers!,
+                result.BasicProperties.MessageId,
+                result.BasicProperties.Type,
+                result.BasicProperties.DeliveryMode == DeliveryModes.Persistent));
+        }
+
+        if (lastTag > 0)
+        {
+            await channel.BasicNackAsync(lastTag, multiple: true, requeue: true);
+        }
+
+        return messages;
+    }
+
+    public async Task PublishRawAsync(byte[] body, string? messageId = null, string? type = "DocumentReceived", IDictionary<string, object?>? headers = null)
+    {
+        await using var channel = await _connection.CreateChannelAsync(new CreateChannelOptions(true, true));
+        var properties = new BasicProperties
+        {
+            MessageId = messageId,
+            Type = type,
+            ContentType = "application/json",
+            DeliveryMode = DeliveryModes.Persistent,
+            Headers = headers,
+        };
+
+        await channel.BasicPublishAsync(EventsExchange, "document.received", mandatory: true, properties, body);
+    }
+
+    public Task PublishEventAsync(Guid documentId, string type, string issueDate, string issuerUf, decimal totalAmount, string? messageId = null) =>
+        PublishRawAsync(
+            Encoding.UTF8.GetBytes(string.Create(
+                System.Globalization.CultureInfo.InvariantCulture,
+                $"{{\"documentId\":\"{documentId}\",\"type\":\"{type}\",\"issueDate\":\"{issueDate}\",\"issuerUf\":\"{issuerUf}\",\"totalAmount\":{totalAmount}}}")),
+            messageId ?? Guid.NewGuid().ToString());
+
+    /// <summary>Desliga a fila do resumo da exchange: os eventos publicados depois não têm rota.</summary>
+    public async Task UnbindSummaryAsync()
+    {
+        await using var channel = await _connection.CreateChannelAsync();
+        await channel.QueueUnbindAsync(SummaryQueue, EventsExchange, "document.received");
+    }
+
+    public async Task BindSummaryAsync()
+    {
+        await using var channel = await _connection.CreateChannelAsync();
+        await channel.QueueBindAsync(SummaryQueue, EventsExchange, "document.received");
+    }
+
+    public async Task DeleteQueueAsync(string queue)
+    {
+        await using var channel = await _connection.CreateChannelAsync();
+        await channel.QueueDeleteAsync(queue);
+    }
+
+    public async Task PurgeAsync(string queue)
+    {
+        await using var channel = await _connection.CreateChannelAsync();
+        await channel.QueuePurgeAsync(queue);
+    }
+
+    public async ValueTask DisposeAsync() => await _connection.DisposeAsync();
+}
