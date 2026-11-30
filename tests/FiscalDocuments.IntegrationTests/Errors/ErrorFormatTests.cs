@@ -50,6 +50,18 @@ public sealed class ErrorFormatTests : ApiTestBase
 
     [Test]
     [Property("Requisito", "001/FR-006")]
+    [Property("Requisito", "001/FR-008")]
+    public async Task Erro_esperado_traz_o_codigo_e_o_erro_do_framework_nao()
+    {
+        var expected = await SendAsync("/api/probe/error/Conflict", ReadToken);
+        var framework = await SendAsync("/api/probe/read", token: null);
+
+        expected.Body.GetProperty("code").GetString().Should().Be("prova.Conflict");
+        framework.Body.TryGetProperty("code", out _).Should().BeFalse();
+    }
+
+    [Test]
+    [Property("Requisito", "001/FR-006")]
     public async Task Erro_de_campo_traz_errors_por_campo()
     {
         var (_, body, _) = await SendAsync("/api/probe/error/Validation", ReadToken);

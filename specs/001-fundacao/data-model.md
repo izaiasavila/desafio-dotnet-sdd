@@ -60,6 +60,7 @@ O mapeamento fica num lugar só da Api. Um valor de `ErrorType` sem linha no map
 | `detail` | só quando há motivo seguro de mostrar. No 500, ausente |
 | `traceId` | sempre presente |
 | `errors` | só no 400 de campos: nome do campo → lista de mensagens |
+| `code` | só nos erros esperados dos casos de uso: o `Error.Code`, um identificador estável que quem integra pode testar. Ausente nos erros do framework e no 500 |
 
 Nenhum campo traz token, senha, chave, valor de configuração ou pilha de execução.
 

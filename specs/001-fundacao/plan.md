@@ -118,7 +118,7 @@ src/
 │   ├── Results/                        # Result, Error, ErrorType
 │   └── DependencyInjection.cs
 ├── FiscalDocuments.Infrastructure/
-│   ├── Persistence/                    # DbContext, migration Fundacao
+│   ├── Persistence/                    # DbContext, migration Fundacao e a fábrica de design (as ferramentas do EF geram migrations sem subir a API)
 │   ├── Health/                         # verificação do banco
 │   └── DependencyInjection.cs
 └── FiscalDocuments.Api/

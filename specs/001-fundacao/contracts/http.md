@@ -45,9 +45,12 @@ Exemplo de 400 de campos:
   "title": "One or more validation errors occurred.",
   "status": 400,
   "errors": { "pageSize": ["Deve estar entre 1 e 100."] },
+  "code": "consulta.invalida",
   "traceId": "00-…-00"
 }
 ```
+
+O campo `code` existe só nos erros esperados dos casos de uso (ADR 5). Os erros do framework (401, 403, 404 do roteador) e o 500 não o trazem.
 
 Exemplo de 500, sem `detail`:
 

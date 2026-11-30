@@ -20,7 +20,4 @@ public static class ResultHttpMapping
 
     public static IResult ToHttpResult(this Result result) =>
         result.IsSuccess ? Results.Ok() : new ErrorResult(result.Error!);
-
-    public static IResult ToHttpResult<TValue>(this Result<TValue> result) =>
-        result.IsSuccess ? Results.Ok(result.Value) : new ErrorResult(result.Error!);
 }
