@@ -160,7 +160,7 @@ Os arquivos de cada parte estão em `plan.md`, seção "Project Structure". Os t
 - [X] T037 Rodar `dotnet format --verify-no-changes` e confirmar que não há mudança
 - [X] T038 Rodar `dotnet list package --vulnerable --include-transitive` e confirmar que não há pacote vulnerável
 - [X] T039 Guardar as saídas de T034 a T038 em `evidencias/validacao.txt`
-- [ ] T040 Abrir o PR da feature em rascunho, colar na descrição as saídas reais de T034 a T038, os FR atendidos, o que não pôde ser verificado (se houver) e a lista de testes existentes alterados (nenhum esperado), marcar o PR como pronto para revisão e avisar a pessoa, que faz o merge (gate 3)
+- [X] T040 Abrir o PR da feature em rascunho, colar na descrição as saídas reais de T034 a T038, os FR atendidos, o que não pôde ser verificado (se houver) e a lista de testes existentes alterados (nenhum esperado), marcar o PR como pronto para revisão e avisar a pessoa, que faz o merge (gate 3)
 
 ---
 
