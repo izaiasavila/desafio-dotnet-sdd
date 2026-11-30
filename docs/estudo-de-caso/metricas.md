@@ -5,7 +5,7 @@ Registro do estudo de caso. Cada feature acrescenta a sua linha no PR dela. As c
 | Feature | Commits | PRs | Testes novos | Tarefas do converge | Falhas pegas na validação | ADRs novos ou alterados | Intervenções | Tokens | Tempo do agente | Espera humana |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 000 | 10 | 1 | 0 | não se aplica | não se aplica | 21 criados | 8 (1 a 8 em `intervencoes.md`; o merge foi delegado ao agente) | a medir | a medir | a medir |
-| 001 | 22 | 1 | 119 | 3 (T070 a T072, todas de gravidade baixa) | 5 (404 anônimo com a política que nega, 404 de caminho com extensão, `user-secrets` entrando nos testes, controle negativo de camada com premissa falsa, e a premissa do CI, que a conta não suporta) | 4 (ADRs 5, 18 e 20 aceitos; 21 ajustado) e a constitution 1.1.0 | 8 (9 a 15 em `intervencoes.md`, mais o gate 3 pendente) | a medir | a medir | a medir |
+| 001 | 22 | 1 | 119 | 3 (T070 a T072, todas de gravidade baixa) | 5 (404 anônimo com a política que nega, 404 de caminho com extensão, `user-secrets` entrando nos testes, controle negativo de camada com premissa falsa, e a premissa do CI, que a conta não suporta) | 4 (ADRs 5, 18 e 20 aceitos; 21 ajustado) e a constitution 1.1.0 | 8 (9 a 16 em `intervencoes.md`; o merge foi delegado ao agente) | a medir | a medir | a medir |
 
 Definições:
 
