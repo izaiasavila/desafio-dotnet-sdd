@@ -41,9 +41,9 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 
 **Objetivo**: o projeto Worker e o apoio de teste que todas as histórias usam
 
-- [ ] T001 Criar o projeto `src/FiscalDocuments.Worker/FiscalDocuments.Worker.csproj` (SDK web, referências só a Application e Infrastructure), com `Program.cs` que só chama `WorkerHost.Build`, `WorkerHost.cs` que monta o host sem iniciá-lo, `appsettings.json` e `appsettings.Development.json` (conexões do `docker-compose.yml`, com a credencial padrão da imagem), e acrescentá-lo ao `FiscalDocuments.slnx` e às referências do projeto de testes de integração
+- [ ] T001 Criar o projeto `src/FiscalDocuments.Worker/FiscalDocuments.Worker.csproj` (SDK web, referências só a Application e Infrastructure), com `Program.cs` que só chama `WorkerHost.Build`, `WorkerHost.cs` que monta o host sem iniciá-lo, `appsettings.json` e `appsettings.Development.json` (conexões do `docker-compose.yml`, com a credencial padrão da imagem), e acrescentá-lo ao `FiscalDocuments.slnx` e às referências dos três projetos de teste (unidade, integração e arquitetura), porque os testes carregam tipos e o assembly do Worker
 - [ ] T002 Fazer a `Infrastructure` referenciar o `RabbitMQ.Client` (versão já central em `Directory.Packages.props`) e mudar a coluna "Projeto" da linha dele em `docs/dependencias.md` para `Infrastructure e IntegrationTests`, sem pacote novo (depende de T001)
-- [ ] T003 [P] Criar o apoio de teste do Worker em `tests/FiscalDocuments.IntegrationTests/Messaging/WorkerTestHost.cs` (sobe o `WorkerHost` com um banco só da classe, um prefixo de filas único, esperas de centenas de milissegundos e lote pequeno, e expõe o endereço de saúde) e em `tests/FiscalDocuments.IntegrationTests/Messaging/BrokerProbe.cs` (declara e inspeciona filas, conta e lê mensagens, publica uma mensagem crua na exchange dos eventos), sem alterar nenhum teste existente (depende de T001)
+- [ ] T003 [P] Criar o apoio de teste do Worker em `tests/FiscalDocuments.IntegrationTests/Messaging/WorkerTestHost.cs` (sobe o `WorkerHost` com um banco só da classe, um prefixo de filas único, esperas de centenas de milissegundos e lote pequeno, e expõe o endereço de saúde, numa porta livre que o teste escolhe, já que a configuração não aceita a porta zero) e em `tests/FiscalDocuments.IntegrationTests/Messaging/BrokerProbe.cs` (declara e inspeciona filas, conta e lê mensagens, publica uma mensagem crua na exchange dos eventos), sem alterar nenhum teste existente (depende de T001)
 - [ ] T004 [P] Criar `tests/FiscalDocuments.IntegrationTests/Messaging/DedicatedBroker.cs`, um contêiner RabbitMQ só do teste, com porta fixa, que o teste para e reinicia; sem Docker (servidor local por variável de ambiente), ele marca o teste como ignorado com a razão (depende de T001)
 
 ---
@@ -99,7 +99,7 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 - [ ] T020 [P] [US1] Criar os casos de uso `PublishPending` e `CleanSent` em `src/FiscalDocuments.Application/Outbox/` (depende de T010)
 - [ ] T021 [US1] Criar em `src/FiscalDocuments.Infrastructure/Persistence/` o `OutboxStore`, que seleciona o lote com `FOR UPDATE SKIP LOCKED` numa transação, marca os enviados e apaga os antigos, e registrá-lo (depende de T011)
 - [ ] T022 [US1] Criar em `src/FiscalDocuments.Infrastructure/Messaging/` a conexão com o RabbitMQ (laço de conexão na subida, recuperação automática ligada), a declaração da topologia de `contracts/mensageria.md` e o `RabbitMqEventPublisher` com confirmação e `mandatory`, e registrá-los (depende de T009, T010)
-- [ ] T023 [US1] Criar em `src/FiscalDocuments.Worker/` a configuração do outbox e da conexão, `OutboxPublisherService` e `OutboxCleanupService`, e ligá-los no `WorkerHost` (depende de T020, T021, T022)
+- [ ] T023 [US1] Criar em `src/FiscalDocuments.Worker/` a configuração do outbox e da conexão, `OutboxPublisherService` e `OutboxCleanupService`, e ligá-los no `WorkerHost`, e aplicar as migrations pendentes na subida do Worker com o lock que a `Infrastructure` já tem, para os testes das histórias seguintes terem as tabelas (depende de T020, T021, T022)
 - [ ] T024 [US1] Rodar os testes T015 a T018 e confirmar que passam sem alterar nenhum deles
 
 **Checkpoint**: as User Stories até a 1 funcionam, cada uma de forma independente
@@ -245,7 +245,7 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 ### Implementação da User Story 6
 
 - [ ] T063 [US6] Criar as opções do Worker e os validadores de `contracts/configuracao.md` em `src/FiscalDocuments.Worker/Configuration/`, ligá-los na subida com a mensagem sem o valor, e usar as opções validadas nos serviços (depende de T023, T032)
-- [ ] T064 [US6] Criar a verificação de saúde do broker em `src/FiscalDocuments.Infrastructure/Messaging/`, ligar `/health/live` e `/health/ready` no `WorkerHost` na porta configurada e aplicar as migrations na subida do Worker com o lock já existente (depende de T013, T022)
+- [ ] T064 [US6] Criar a verificação de saúde do broker em `src/FiscalDocuments.Infrastructure/Messaging/`, ligar `/health/live` e `/health/ready` no `WorkerHost` na porta configurada (depende de T013, T022)
 - [ ] T065 [US6] Corrigir o que os testes T056 a T061 ainda apontarem na conexão e na recuperação, sem alterar nenhum deles; se nenhum falhar além do que T063 e T064 fecham, a tarefa fecha sem alteração
 - [ ] T066 [US6] Rodar os testes T056 a T061 e confirmar que passam sem alterar nenhum deles
 
