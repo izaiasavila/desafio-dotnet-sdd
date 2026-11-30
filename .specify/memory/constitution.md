@@ -75,8 +75,9 @@ Verificação: testes de arquitetura com NetArchTest, que rodam com os demais te
 
 - A solução DEVE fazer o que o enunciado e a spec pedem, do jeito mais simples que cumpre os
   outros princípios (KISS e YAGNI).
-- Projeto, camada, padrão, pacote ou processo além de `docs/arquitetura.md` DEVE ser
-  justificado na tabela Complexity Tracking do plano e virar ADR.
+- Projeto, processo ou tecnologia fora de `docs/arquitetura.md`, e decisão que contrarie
+  a arquitetura ou um ADR, DEVEM ser justificados na tabela Complexity Tracking do plano e
+  virar ADR. O detalhe local de uma feature nasce no plano, sem ADR.
 - NÃO DEVEM ser adotados sem uma spec que peça: OpenTelemetry, Respawn, .NET Aspire,
   MassTransit, contador de tentativas ou fila de erro no outbox, health check de atraso do
   outbox, versionamento de API.
@@ -143,7 +144,8 @@ Regras do fluxo:
 Uma feature está concluída quando: todo FR tem evidência (princípio II) e ela passa; os
 cenários de aceite passam; `/speckit-analyze` não tem CRITICAL; `/speckit-converge` diz
 "Converged"; o build não tem avisos; o format está limpo; a auditoria não acha vulnerabilidade;
-o CI está verde; métricas e intervenções estão registradas; e os três gates foram cumpridos.
+o CI está verde; as intervenções estão registradas; a linha da feature está em
+`docs/estudo-de-caso/metricas.md`; e os três gates foram cumpridos.
 
 O passo 000 é documental e não tem código, build nem CI. O aceite dele é o merge do PR pela
 pessoa, que ratifica esta constitution, `docs/arquitetura.md`, o `ROADMAP.md` e os ADRs

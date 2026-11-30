@@ -12,7 +12,11 @@ Quem integra precisa de um formato de erro só, com o motivo. Sem cuidado, um va
 
 ## Decisão
 
-Toda resposta de erro usa ProblemDetails (RFC 9457), com `traceId`, inclusive 401, 403, 404, 410, 413, 415, 429 e 500, e inclusive as que o ASP.NET Core e o Kestrel geram sozinhos. O 500 não traz detalhe interno. O limite de tamanho do envio vale para o arquivo, e o corpo multipart tem folga para o envelope, para um arquivo no limite não receber 413.
+Toda resposta de erro que passa pelo pipeline da API usa ProblemDetails (RFC 9457), com `traceId`: 400, 401, 403, 404, 409, 410, 412, 413, 415, 422, 428, 429 e 500, inclusive as que o ASP.NET Core gera sozinho, como 401, 403 e 429. O 500 não traz detalhe interno.
+
+O Kestrel rejeita algumas requisições antes do pipeline (linha de requisição mal formada, cabeçalhos grandes demais) e responde sem passar pela aplicação. Essas ficam fora da garantia.
+
+O 413 do arquivo é conferido pela aplicação, no tamanho do campo `file`, e sai em ProblemDetails. O limite do corpo no servidor tem folga para o envelope multipart, para um arquivo dentro do limite nunca ser barrado antes.
 
 A fronteira entre 400 e 422:
 

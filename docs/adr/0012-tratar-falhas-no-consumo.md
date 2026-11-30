@@ -18,9 +18,9 @@ A garantia é entrega pelo menos uma vez, com efeito único no resumo (ADR 11).
 
 Esperas em filas do RabbitMQ, sem consumidor, com TTL e dead-letter de volta para a fila do resumo. As filas são quorum, e as de espera usam dead-letter `at-least-once`. As esperas são configuráveis, com 10 segundos, 1 minuto e 5 minutos como padrão. Depois da última espera, a mensagem vai para a fila de erro.
 
-Numa falha, o Worker publica a cópia na próxima fila de espera, ou na fila de erro, com os headers originais e o contador de tentativas. Ele espera a confirmação do broker e só então confirma a mensagem original. Sem confirmação, a original volta para a fila.
+Numa falha, o Worker publica a cópia na próxima fila de espera, ou na fila de erro, com os headers originais e o contador de tentativas. A publicação é `mandatory`. O Worker só confirma a mensagem original depois da confirmação do broker e sem retorno por falta de rota: o broker confirma também uma mensagem que não chegou a nenhuma fila. Sem essas duas condições, a original volta para a fila.
 
-Mensagem fora do contrato (JSON inválido, campo faltando, tipo desconhecido) vai direto para a fila de erro, sem esperas, porque tentar de novo não muda o resultado. O corpo vai junto, para diagnóstico, e nunca aparece em log. Só o Worker publica nesse broker e o contrato é testado (ADR 10), então uma mensagem inválida vem de defeito nosso ou de quem tem credencial do broker. Esse risco é aceito.
+Mensagem fora do contrato (JSON inválido, campo faltando, tipo desconhecido) vai direto para a fila de erro, sem esperas, porque tentar de novo não muda o resultado. Ela vai sem o corpo: só com o `message-id`, o `type`, o motivo da rejeição e o momento. O corpo de uma mensagem fora do contrato pode trazer qualquer coisa, e a constitution proíbe dado pessoal em fila. Uma mensagem dessas não é reprocessável, então o corpo não faz falta.
 
 Só o consumo tenta de novo. O acesso ao banco não repete por conta própria, para as tentativas não se multiplicarem.
 

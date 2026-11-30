@@ -32,7 +32,7 @@ Cada feature abaixo diz o escopo: o que passa a funcionar e onde está o desenho
 A solução sobe, autentica, responde erros no formato certo e tem testes e CI, ainda sem regra de negócio.
 
 - estrutura da solução, sem o Worker (arquitetura: Camadas; ADR 3)
-- versões fixadas, licenças e auditoria (ADR 21)
+- versões fixadas, licenças e auditoria, com `docs/dependencias.md` (ADR 21)
 - autenticação e autorização com os escopos (arquitetura: Segurança; ADR 13)
 - erros em ProblemDetails e modelo de resultado (arquitetura: Erros; ADR 5, ADR 16)
 - health checks da API (ADR 20)
@@ -84,6 +84,7 @@ O evento sai para o RabbitMQ e vira resumo diário, com falhas tratadas.
 ### 006-entrega
 
 - README com as quatro seções pedidas (E2 a E5) e instruções sem Docker obrigatório (E1)
+- script de métricas que soma, por branch, tokens, tempo do agente e tempo de espera humana a partir das transcrições do Claude Code, e completa `docs/estudo-de-caso/metricas.md` de todas as features
 - estudo de caso com as métricas e os dados brutos
 - teste em clone limpo, com e sem Docker
 

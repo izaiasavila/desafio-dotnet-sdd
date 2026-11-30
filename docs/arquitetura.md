@@ -117,7 +117,7 @@ JSON em `camelCase`. Tipos e status no contrato em inglês: `Nfe`, `Cte`, `Nfse`
 
 Nenhum outro campo (ADR 10). Propriedades AMQP: `message-id` único por mensagem, `type` = `DocumentReceived`, `content-type` = `application/json`, entrega persistente.
 
-Garantia: entrega pelo menos uma vez, com efeito único no resumo. Toda publicação, inclusive a cópia para espera ou para a fila de erro, espera a confirmação do broker antes do passo seguinte (ADR 9, ADR 12).
+Garantia: entrega pelo menos uma vez, com efeito único no resumo. Toda publicação, inclusive a cópia para espera ou para a fila de erro, é `mandatory` e só conta como feita com a confirmação do broker e sem retorno por falta de rota (ADR 9, ADR 12).
 
 ## Segurança
 
@@ -128,7 +128,7 @@ Garantia: entrega pelo menos uma vez, com efeito único no resumo. Toda publica�
 | XML guardado | AES-256-GCM, nonce aleatório, `KeyId`, id do documento como dado associado | 7 |
 | CPF no banco | só HMAC e forma mascarada, inclusive dentro da chave de acesso | 8 |
 | CPF nas respostas | listagem e detalhe mostram CPF e chave mascarados; o CPF inteiro sai só no XML, com `documents:xml` | 8, 13 |
-| Evento e filas | sem campo que possa trazer CPF, nome ou endereço | 10 |
+| Evento e filas | sem campo que possa trazer CPF, nome ou endereço; mensagem fora do contrato vai para a fila de erro sem o corpo | 10, 12 |
 | Logs | nunca XML, chave de acesso, CPF, CNPJ, nome ou corpo de mensagem; só ids, caso de uso, duração e `sub` | 13 |
 | Leitura de XML | sem DTD, sem resolução externa, tamanho conferido antes de ler | 19 |
 | Limite de envio | por `sub` | 17 |
@@ -241,7 +241,7 @@ Fictícios, um por tipo, em `docs/exemplos/`, criados na 002 a partir desta seç
 | acima do limite de envios | 429, com `Retry-After` |
 | erro inesperado | 500, sem detalhe interno |
 
-Todos em ProblemDetails, inclusive os gerados pelo ASP.NET Core e pelo Kestrel (ADR 16). O limite de 1 MiB vale para o arquivo; o corpo multipart tem folga para o envelope.
+Todos em ProblemDetails, inclusive os que o ASP.NET Core gera sozinho. Ficam de fora só as rejeições que o Kestrel faz antes do pipeline (ADR 16). O limite de 1 MiB vale para o arquivo e é conferido pela aplicação; o limite do corpo no servidor tem folga para o envelope.
 
 ## Concorrência e integridade
 

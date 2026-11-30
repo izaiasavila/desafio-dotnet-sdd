@@ -15,20 +15,25 @@
   "NEEDS CLARIFICATION", "Phase 0" e "Phase 1", que a skill usa.
 
   LEIA ANTES DE PLANEJAR, nesta ordem:
-  1. docs/arquitetura.md: forma final do sistema (camadas, modelo de dados, endpoints,
-     contrato do evento, segurança, regras fiscais, NFRs). O plano detalha só a fatia
-     desta feature e aponta para lá em vez de repetir.
-  2. .specify/memory/constitution.md: regras que valem sempre.
-  3. ROADMAP.md: lugar desta feature na ordem, dependências e requisitos que ela cobre.
-  4. Os ADRs de docs/adr/ citados em docs/arquitetura.md ou na spec para esta fatia.
+  1. A spec desta feature.
+  2. docs/desafio.md: o enunciado e os itens R1 a R9, O1, O2, E1 a E5.
+  3. .specify/memory/constitution.md: regras que valem sempre.
+  4. docs/arquitetura.md: decisões que valem para o sistema inteiro (processos, camadas,
+     dados guardados e proteção, contrato público, evento, segurança, regras fiscais,
+     erros, concorrência, desempenho). O plano aponta para lá em vez de repetir.
+  5. ROADMAP.md: lugar desta feature na ordem, dependências, requisitos e ADRs propostos
+     que ela ratifica.
+  6. Os ADRs de docs/adr/ citados na arquitetura, na spec ou no ROADMAP para esta fatia.
 
-  Fontes: só os arquivos acima e a spec. Não consulte outros repositórios nem
-  docs/estudo-de-caso/, que é registro do estudo de caso e não entrada de feature.
+  Fontes: só os arquivos acima. Não consulte outros repositórios nem docs/estudo-de-caso/,
+  que é registro do estudo de caso e não entrada de feature.
 
-  Se a feature exigir uma decisão que contradiz docs/arquitetura.md, ou que não está lá,
-  não decida em silêncio: registre na seção "Descobertas" e proponha um ADR novo.
+  O detalhe que a arquitetura não define nasce aqui, no plano: tabelas, colunas, tipos,
+  índices, interfaces, nomes de filas, chaves de configuração, migrations. Isso não pede ADR.
+  Vai para "Descobertas" só o que contraria docs/arquitetura.md ou um ADR, o que afeta outra
+  feature, e o ajuste de um ADR proposto que esta feature ratifica.
 
-  data-model.md e contracts/ cobrem só a fatia desta feature e apontam para
+  data-model.md e contracts/ cobrem a fatia desta feature e apontam para
   docs/arquitetura.md no que já estiver definido lá.
 -->
 
@@ -103,9 +108,11 @@ Verificação da constitution.
 ## Descobertas
 
 <!--
-  Decisões que esta feature exige e que contradizem docs/arquitetura.md ou não estão lá.
-  Cada linha propõe um ADR novo em docs/adr/. O ADR e a atualização de docs/arquitetura.md
-  são feitos antes de implementar, com aprovação da pessoa.
+  Só decisões que contrariam docs/arquitetura.md ou um ADR, que afetam outra feature, ou que
+  ajustam um ADR proposto ratificado por esta feature. Detalhe local da feature não entra
+  aqui: fica no plano, no research.md e no data-model.md.
+  Cada linha propõe um ADR novo ou a mudança de um existente. O ADR e a atualização de
+  docs/arquitetura.md são feitos antes de implementar, com aprovação da pessoa.
   Se não há descoberta, escreva "Nenhuma" e remova a tabela.
 -->
 
