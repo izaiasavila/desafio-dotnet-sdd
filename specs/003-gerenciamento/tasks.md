@@ -41,7 +41,7 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 
 **Objetivo**: apoio de teste que todas as histórias usam
 
-- [ ] T001 Acrescentar a `tests/FiscalDocuments.IntegrationTests/Documents/DocumentsApiTestBase.cs` os métodos para `GET`, `PATCH` e `DELETE` com token e cabeçalhos, e criar `tests/FiscalDocuments.IntegrationTests/Documents/CatalogSeed.cs`, que envia pela API um conjunto de pelo menos 30 documentos de três tipos, várias UFs, datas locais, participantes pessoa física e jurídica e sem participante, e devolve o que enviou, e fazer a `ApiFactory` em `tests/FiscalDocuments.IntegrationTests/Infrastructure/ApiFactory.cs` aceitar um conjunto próprio de chaves de cifra, para simular a chave que saiu da configuração, sem alterar nenhum teste existente
+- [X] T001 Acrescentar a `tests/FiscalDocuments.IntegrationTests/Documents/DocumentsApiTestBase.cs` os métodos para `GET`, `PATCH` e `DELETE` com token e cabeçalhos, e criar `tests/FiscalDocuments.IntegrationTests/Documents/CatalogSeed.cs`, que envia pela API um conjunto de pelo menos 30 documentos de três tipos, várias UFs, datas locais, participantes pessoa física e jurídica e sem participante, e devolve o que enviou, e fazer a `ApiFactory` em `tests/FiscalDocuments.IntegrationTests/Infrastructure/ApiFactory.cs` aceitar um conjunto próprio de chaves de cifra, para simular a chave que saiu da configuração, sem alterar nenhum teste existente
 
 ---
 

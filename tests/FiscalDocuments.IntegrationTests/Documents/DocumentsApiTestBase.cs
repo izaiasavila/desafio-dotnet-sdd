@@ -12,6 +12,14 @@ public abstract class DocumentsApiTestBase : ApiTestBase
 {
     protected static string WriteToken { get; } = TestTokens.WithScopes("documents:write");
 
+    protected static string ReadToken { get; } = TestTokens.WithScopes("documents:read");
+
+    protected static string XmlToken { get; } = TestTokens.WithScopes("documents:xml");
+
+    protected static string DeleteToken { get; } = TestTokens.WithScopes("documents:delete");
+
+    protected static string AllToken { get; } = TestTokens.WithScopes("documents:read", "documents:write", "documents:delete", "documents:xml");
+
     protected override void ConfigureServices(IServiceCollection services)
     {
     }
@@ -41,6 +49,53 @@ public abstract class DocumentsApiTestBase : ApiTestBase
         }
 
         return await (client ?? Client).SendAsync(request);
+    }
+
+    protected Task<HttpResponseMessage> GetAsync(string url, string? token = null, HttpClient? client = null) =>
+        RequestAsync(HttpMethod.Get, url, token ?? AllToken, content: null, ifMatch: null, client);
+
+    protected Task<HttpResponseMessage> PatchAsync(Guid id, string status, string? ifMatch, string? token = null, HttpClient? client = null) =>
+        RequestAsync(HttpMethod.Patch, $"/api/documents/{id}", token ?? AllToken, JsonBody($"{{\"status\":\"{status}\"}}"), ifMatch, client);
+
+    protected Task<HttpResponseMessage> PatchRawAsync(Guid id, string body, string? ifMatch, string? token = null) =>
+        RequestAsync(HttpMethod.Patch, $"/api/documents/{id}", token ?? AllToken, JsonBody(body), ifMatch, client: null);
+
+    protected Task<HttpResponseMessage> DeleteAsync(Guid id, string? ifMatch = null, string? token = null, HttpClient? client = null) =>
+        RequestAsync(HttpMethod.Delete, $"/api/documents/{id}", token ?? AllToken, content: null, ifMatch, client);
+
+    protected static StringContent JsonBody(string json) => new(json, Encoding.UTF8, "application/json");
+
+    protected static string? ETagOf(HttpResponseMessage response) => response.Headers.ETag?.ToString();
+
+    protected async Task<HttpResponseMessage> RequestAsync(HttpMethod method, string url, string? token, HttpContent? content, string? ifMatch, HttpClient? client)
+    {
+        using var request = new HttpRequestMessage(method, url) { Content = content };
+
+        if (token is not null)
+        {
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+        }
+
+        if (ifMatch is not null)
+        {
+            request.Headers.TryAddWithoutValidation("If-Match", ifMatch);
+        }
+
+        return await (client ?? Client).SendAsync(request);
+    }
+
+    protected async Task ExecuteAsync(string sql, params (string Name, object Value)[] parameters)
+    {
+        await using var connection = new NpgsqlConnection(Database.ConnectionString);
+        await connection.OpenAsync();
+        await using var command = new NpgsqlCommand(sql, connection);
+
+        foreach (var (name, value) in parameters)
+        {
+            command.Parameters.AddWithValue(name, value);
+        }
+
+        await command.ExecuteNonQueryAsync();
     }
 
     protected static async Task<JsonElement> JsonAsync(HttpResponseMessage response) =>
