@@ -15,6 +15,7 @@ internal static class ArchitectureRules
     public const string Infrastructure = "FiscalDocuments.Infrastructure";
     public const string Api = "FiscalDocuments.Api";
     public const string Worker = "FiscalDocuments.Worker";
+    public const string LoadSeed = "FiscalDocuments.LoadSeed";
 
     private static readonly string[] ForbiddenInApplication =
         ["Microsoft.AspNetCore", "Microsoft.EntityFrameworkCore", "Npgsql", "RabbitMQ"];
@@ -67,7 +68,9 @@ internal static class ArchitectureRules
 
     private static List<string> DeclaredItems(string project, string element)
     {
-        var path = Path.Combine(RepositoryRoot(), "src", project, $"{project}.csproj");
+        // O semeador da carga é um projeto de apoio em tests/; os demais ficam em src/.
+        var folder = project == LoadSeed ? "tests" : "src";
+        var path = Path.Combine(RepositoryRoot(), folder, project, $"{project}.csproj");
 
         return XDocument.Load(path).Descendants(element)
             .Select(item => item.Attribute("Include")!.Value)

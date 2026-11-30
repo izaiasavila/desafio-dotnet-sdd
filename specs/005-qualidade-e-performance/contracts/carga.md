@@ -73,6 +73,12 @@ APROVADO ou REPROVADO
 | 2 | pré-condição faltando ou falha de preparação |
 | 4 | a evidência traria dado que não pode aparecer (token, nome de usuário, nome da máquina) |
 
+Se um limite e a integridade falham na mesma execução, o código é 3. A evidência é gravada nos dois casos, com o resultado `REPROVADO`.
+
+## Variáveis só para os controles negativos
+
+`LIMITE_ENVIO`, `LIMITE_LISTAGEM`, `LIMITE_DETALHE`, `LIMITE_RESUMO` e `LIMITE_DOWNLOAD` baixam o limite do p95 de um cenário; `ESPERADO_EXTRA` soma documentos à contagem esperada da integridade; `EVIDENCIA` troca o arquivo da evidência; `DEPURAR=1` imprime cada resposta fora do esperado. Nenhuma altera arquivo versionado.
+
 ## Marcação de requisito
 
 `cenarios.js` e `integridade.js` carregam, cada um, os comentários `Requisito: 005/FR-xxx` dos requisitos que medem, com o limite que faz o script falhar (constitution, princípio II).

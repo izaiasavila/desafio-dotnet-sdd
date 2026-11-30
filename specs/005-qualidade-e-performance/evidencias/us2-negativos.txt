@@ -1,0 +1,8 @@
+# Controles negativos da integridade (T022)    Data: 2026-11-30
+
+## 1. ESPERADO_EXTRA=1 (soma um documento fantasma à contagem esperada); código de saída 3
+Integridade do resumo: esperado 601 documentos e 15854.70, encontrado 600 documentos e 15854.70 depois de 120 s
+
+## 2. Uma mensagem inválida publicada à mão em carga.events durante a carga; código de saída 3
+eventos pendentes no outbox: 0
+mensagens em carga.summary.rejected: 1

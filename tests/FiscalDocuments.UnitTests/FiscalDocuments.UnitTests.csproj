@@ -25,6 +25,7 @@
 
   <ItemGroup>
     <Compile Include="..\Shared\XmlSamples.cs" Link="Shared\XmlSamples.cs" />
+    <Compile Include="..\FiscalDocuments.LoadSeed\MassGenerator.cs" Link="Load\MassGenerator.cs" />
   </ItemGroup>
 
   <ItemGroup>

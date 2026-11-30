@@ -1,0 +1,9 @@
+# US2 (T018)    Data: 2026-11-30
+# Estado antes da etapa de integridade: a execução completa de T014 (100000 documentos) terminou com APROVADO sem conferir nada do resumo.
+# A evidência dela tem estas seções, e nenhuma delas é de integridade:
+## Máquina
+## Massa inicial
+## Cenários (20 usuários virtuais por 30 s, 2 APIs e 2 Workers)
+
+# A seção 'Integridade' e o script tests/load/integridade.js não existiam:
+ls tests/load/integridade.js (antes de T019): arquivo inexistente
