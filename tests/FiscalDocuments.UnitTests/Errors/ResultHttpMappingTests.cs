@@ -16,6 +16,8 @@ public sealed class ResultHttpMappingTests
         [ErrorType.Unprocessable] = 422,
         [ErrorType.PreconditionRequired] = 428,
         [ErrorType.TooManyRequests] = 429,
+        [ErrorType.PayloadTooLarge] = 413,
+        [ErrorType.UnsupportedMediaType] = 415,
     };
 
     [TestCaseSource(nameof(AllErrorTypes))]

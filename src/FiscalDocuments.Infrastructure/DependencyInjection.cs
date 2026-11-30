@@ -1,4 +1,7 @@
+using FiscalDocuments.Application.Documents.Ports;
 using FiscalDocuments.Infrastructure.Persistence;
+using FiscalDocuments.Infrastructure.Security;
+using FiscalDocuments.Infrastructure.Xml;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -14,6 +17,19 @@ public static class DependencyInjection
     {
         services.AddDbContext<FiscalDocumentsDbContext>(options =>
             options.UseNpgsql(configuration.GetConnectionString(ConnectionStringName)));
+
+        services.AddScoped<IDocumentStore, DocumentStore>();
+        services.AddSingleton<IFiscalXmlReader, FiscalXmlReader>();
+
+        return services;
+    }
+
+    /// <summary>Registra a cifra do XML e o valor de busca, com as chaves da seção <c>Encryption</c>.</summary>
+    public static IServiceCollection AddDocumentProtection(this IServiceCollection services, IConfiguration configuration)
+    {
+        services.Configure<EncryptionSettings>(configuration.GetSection(EncryptionSettings.Section));
+        services.AddSingleton<IXmlProtector, AesGcmXmlProtector>();
+        services.AddSingleton<IIdentityHasher, HmacIdentityHasher>();
 
         return services;
     }

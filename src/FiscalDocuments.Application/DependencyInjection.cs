@@ -9,6 +9,8 @@ public static class DependencyInjection
         services.AddMediatR(configuration =>
             configuration.RegisterServicesFromAssembly(typeof(DependencyInjection).Assembly));
 
+        services.AddSingleton(TimeProvider.System);
+
         return services;
     }
 }

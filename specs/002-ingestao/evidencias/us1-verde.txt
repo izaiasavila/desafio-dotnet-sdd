@@ -1,0 +1,7 @@
+# Verde da US1 (T027)    Data: 2026-11-30
+Aprovado!  – Com falha:     0, Aprovado:    18, Ignorado:     0, Total:    18, Duração: 173 ms - FiscalDocuments.ArchitectureTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   174, Ignorado:     0, Total:   174, Duração: 1 s - FiscalDocuments.UnitTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:    58, Ignorado:     0, Total:    58, Duração: 12 s - FiscalDocuments.IntegrationTests.dll (net10.0)
+
+# Mudança antecipada: ErrorType ganhou PayloadTooLarge e UnsupportedMediaType (T031) e o ResultHttpMappingTests da 001 ganhou as duas linhas (T032), porque o endpoint já usa 413 e 415.
+# Testes meus corrigidos antes do commit (nunca commitados): caso de CNPJ no CpfCnpjTests e SetUp do ReceiveDocumentHandlerTests (NUnit reaproveita a instância).
