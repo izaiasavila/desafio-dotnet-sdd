@@ -23,6 +23,16 @@
   com subtítulos `### Session YYYY-MM-DD`. Mantenha esses dois nomes em inglês.
 -->
 
+## Clarifications
+
+### Session 2026-11-30
+
+Decididas pelo agente por delegação da pessoa (gates 1 e 2), com a opção recomendada. A pessoa pode vetar.
+
+- Q: A partir de quanto tempo sem mensagem uma pausa deixa de ser espera humana? → A: 30 minutos. Uma pausa de até 30 minutos entre o fim de um turno do agente e a mensagem seguinte da pessoa conta como espera humana; acima disso, o tempo é "ocioso" e não entra em nenhum dos totais. O valor fica escrito junto do resultado e pode ser trocado por opção do script.
+- Q: O tempo dos agentes auxiliares (subagentes) entra no tempo do agente? → A: Não. Os tokens deles entram no total da branch e aparecem também separados, mas o tempo do agente é só o da sessão principal, porque os auxiliares rodam em paralelo e somariam tempo que a pessoa não esperou.
+- Q: Como se verifica o caminho "sem Docker" do README? → A: Com PostgreSQL 17 e RabbitMQ 4 instalados na máquina como processos nativos, e não como contêineres. Instalar pacotes na máquina de quem desenvolve só com a autorização explícita da pessoa; sem ela, o agente verifica o que dá e a evidência diz o que ficou sem verificação, sem dar o caminho por conferido.
+
 ## User Scenarios & Testing *(mandatory)*
 
 Cenários de usuário e testes. Seção obrigatória.
@@ -38,7 +48,7 @@ Quem recebe o link do repositório público precisa subir a API, o Worker e os t
 **Acceptance Scenarios** (cenários de aceite):
 
 1. **Dado** um clone novo e o Docker, **quando** se segue o README, **então** a API, o Worker, o envio, as consultas, o resumo, a carga reduzida e a suíte de testes funcionam sem nenhum passo que o README não diga.
-2. **Dado** um clone novo e um PostgreSQL e um RabbitMQ instalados por fora do Compose, **quando** se segue o caminho "sem Docker" do README, **então** a API, o Worker e a suíte de testes funcionam do mesmo jeito.
+2. **Dado** um clone novo e um PostgreSQL e um RabbitMQ instalados na máquina como processos nativos (e não como contêineres), **quando** se segue o caminho "sem Docker" do README, **então** a API, o Worker e a suíte de testes funcionam do mesmo jeito.
 3. **Dado** o README, **quando** se procuram as quatro seções do enunciado (como rodar a aplicação e os testes, decisões de arquitetura e modelagem, como tratou dados sensíveis, possíveis melhorias com mais tempo), **então** cada uma existe com esse nome, nessa ordem, e o README diz logo no começo que o Docker é opcional.
 4. **Dado** uma máquina sem os segredos de quem desenvolve, **quando** o README manda gerar as chaves e o token, **então** nenhum passo depende de arquivo, variável ou pasta que só existe na máquina de quem escreveu o projeto.
 
@@ -103,10 +113,10 @@ Casos de borda.
 
 - Mensagens repetidas no arquivo de transcrição (a mesma resposta gravada em mais de um bloco): contam uma vez.
 - Sessão retomada depois de compactação da conversa: o resumo gerado pela compactação não é uma mensagem nova e não soma tokens duas vezes.
-- Trabalho de agentes auxiliares (subagentes) e de fluxos em paralelo: o consumo deles entra no total da branch em que rodaram e aparece separado, para quem quiser ler só o agente principal.
+- Trabalho de agentes auxiliares (subagentes) e de fluxos em paralelo: os tokens deles entram no total da branch em que rodaram e aparecem separados, para quem quiser ler só o agente principal; o tempo deles não entra no tempo do agente.
 - Branch que não é de feature (a `main`, uma branch de documentação como a do README): entra numa linha "fora de feature", sem inflar nenhuma feature.
 - Mensagem sem branch registrada: pertence à branch da mensagem anterior da mesma sessão, e a regra está escrita junto do cálculo.
-- Pausa longa entre duas mensagens (a pessoa foi dormir): conta como espera humana até um limite definido; acima dele, o tempo é registrado como "ocioso" e não entra em nenhum dos dois totais.
+- Pausa longa entre duas mensagens (a pessoa foi dormir): conta como espera humana até 30 minutos; acima disso, o tempo é registrado como "ocioso" e não entra em nenhum dos dois totais.
 - Transcrição com linha ilegível ou de formato novo: o script a ignora, conta quantas ignorou e diz isso, sem parar.
 - Feature cuja branch já foi apagada ou renomeada: a branch é identificada pelas mensagens, e não pelo git.
 - Número de commits: vem do git (commits da branch da feature, sem o merge), e não das transcrições.
@@ -125,7 +135,7 @@ Requisitos funcionais.
 
 - **FR-001**: O README DEVE ter, nesta ordem, as quatro seções que o enunciado pede na entrega: "Como rodar a aplicação e os testes", "Decisões de arquitetura e modelagem", "Como tratamos dados sensíveis" e "Possíveis melhorias com mais tempo" (origem: E2 a E5)
 - **FR-002**: O README DEVE dizer, logo no começo, que o Docker é opcional, e DEVE trazer o caminho completo sem Docker (API, Worker e testes, com PostgreSQL e RabbitMQ instalados na máquina) e o caminho com Docker (origem: E1)
-- **FR-003**: Cada caminho do README (com Docker e sem Docker) DEVE ter sido seguido, comando por comando, num clone novo, sem os segredos da máquina de quem desenvolve, com a saída guardada em `evidencias/`; o caminho sem Docker usa serviços que não são os do Compose do projeto (origem: E1)
+- **FR-003**: Cada caminho do README (com Docker e sem Docker) DEVE ter sido seguido, comando por comando, num clone novo, sem os segredos da máquina de quem desenvolve, com a saída guardada em `evidencias/`; o caminho sem Docker usa PostgreSQL e RabbitMQ instalados como processos nativos, e não os contêineres do Compose; sem autorização para instalá-los, a evidência diz o que não pôde ser verificado (origem: E1)
 - **FR-004**: O README NÃO DEVE depender de arquivo, variável de ambiente, ferramenta ou pasta que só exista na máquina de quem escreveu o projeto, e cada pré-requisito (SDK, PostgreSQL, RabbitMQ, `openssl`, `curl`, `python3`) DEVE estar dito onde é preciso (origem: E1)
 - **FR-005**: Todo link relativo do README e de `docs/estudo-de-caso/` DEVE levar a um arquivo que existe e, quando traz âncora, a um título que existe
 
@@ -138,10 +148,10 @@ Requisitos funcionais.
 **Script de métricas**
 
 - **FR-009**: O script DEVE somar, por branch de feature (000 a 006), os tokens de entrada, de saída, de leitura de cache e de criação de cache, o total, o tempo do agente e a espera humana, a partir das transcrições do Claude Code de uma pasta indicada
-- **FR-010**: As definições de token, de tempo do agente, de espera humana e de tempo ocioso DEVEM estar escritas junto do resultado (com o limite de ociosidade e a regra de atribuição de mensagem à branch), para quem lê poder refazer a conta
+- **FR-010**: As definições de token, de tempo do agente, de espera humana e de tempo ocioso DEVEM estar escritas junto do resultado (com o limite de ociosidade de 30 minutos e a regra de atribuição de mensagem à branch), para quem lê poder refazer a conta
 - **FR-011**: A mesma pasta de transcrições DEVE dar o mesmo resultado, byte a byte, em qualquer execução e em qualquer máquina
 - **FR-012**: O script DEVE contar uma vez só a mensagem repetida e NÃO DEVE somar duas vezes o que a compactação de uma sessão resume
-- **FR-013**: O consumo de agentes auxiliares DEVE entrar no total da branch e aparecer separado; o que não é de feature (a `main`, branches de documentação) DEVE ficar numa linha "fora de feature"
+- **FR-013**: Os tokens de agentes auxiliares DEVEM entrar no total da branch e aparecer separados, e o tempo deles NÃO DEVE entrar no tempo do agente; o que não é de feature (a `main`, branches de documentação) DEVE ficar numa linha "fora de feature"
 - **FR-014**: O script DEVE ler só campos de estrutura (branch, tipo da mensagem, horário, contagem de tokens) e NUNCA DEVE gravar, mostrar nem registrar texto de mensagem, entrada de ferramenta, caminho de máquina, nome de usuário ou identificador de sessão, nem em mensagem de erro
 - **FR-015**: O script DEVE recusar uma pasta de transcrições que esteja dentro do repositório, DEVE sair com erro e sem alterar arquivo quando não encontra transcrição, e DEVE contar e informar as linhas que não conseguiu ler
 - **FR-016**: O script DEVE completar em `docs/estudo-de-caso/metricas.md` as colunas de tokens, tempo do agente e espera humana de cada feature sem alterar as outras colunas, e DEVE escrever "sem transcrição" onde não há mensagem, nunca zero
@@ -184,9 +194,9 @@ Premissas.
 
 - O README já tem as quatro seções e os dois caminhos desde as features anteriores; esta feature os confere num clone novo, fecha o que falta e dá o texto final. Não é uma reescrita.
 - As transcrições ficam na pasta do Claude Code da máquina de quem desenvolveu, uma sessão por arquivo, com a branch, o horário e a contagem de tokens em cada mensagem. O formato é o do Claude Code desta versão; um formato novo é tratado como linha ilegível.
-- Tempo do agente é o tempo entre uma mensagem da pessoa (ou o resultado de uma ferramenta) e a resposta do agente; espera humana é o tempo entre o fim de um turno do agente e a mensagem seguinte da pessoa. As definições exatas e o limite de ociosidade são fixados no plano e escritos junto do resultado.
+- Tempo do agente é o tempo entre uma mensagem da pessoa (ou o resultado de uma ferramenta) e a resposta do agente; espera humana é o tempo entre o fim de um turno do agente e a mensagem seguinte da pessoa. O limite de ociosidade é de 30 minutos, e as definições exatas são fixadas no plano e escritas junto do resultado.
 - As transcrições cobrem só as sessões que existem na máquina; o que não está nelas (trabalho feito antes de a transcrição existir, por exemplo) fica como "sem transcrição", e o estudo diz isso.
 - A medição é de uma pessoa, um agente e uma máquina. A leitura descreve o que aconteceu neste projeto e não promete que se repita.
 - O resultado do script é público; a entrada, não. O repositório só guarda números, nomes de branch e as definições.
-- O caminho sem Docker usa um PostgreSQL e um RabbitMQ que estejam na máquina (instalados por gerenciador de pacotes ou iniciados à mão) e que não sejam os do Compose do projeto.
+- O caminho sem Docker usa um PostgreSQL e um RabbitMQ que estejam na máquina como processos nativos (instalados por gerenciador de pacotes ou iniciados à mão). Esta máquina de desenvolvimento ainda não os tem, e instalá-los exige a autorização da pessoa.
 - Fora do escopo: reescrever o histórico, publicar transcrições ou trechos delas, medir custo em dinheiro, comparar com outro projeto e CI.
