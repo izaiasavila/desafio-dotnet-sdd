@@ -303,3 +303,10 @@ Task: "Criar escopos, requisito e handler em src/FiscalDocuments.Api/Authenticat
 - Não altere um teste existente para fazer a implementação passar; se o teste está errado, mude a spec primeiro
 - Faça commit após cada tarefa ou grupo lógico, em português, com a atribuição de IA
 - O merge do PR é da pessoa
+
+## Phase 10: Convergence
+
+- [ ] T070 Documentar o campo `code` do ProblemDetails de erro esperado em `specs/001-fundacao/data-model.md` e `specs/001-fundacao/contracts/http.md`, e conferi-lo em `tests/FiscalDocuments.IntegrationTests/Errors/ErrorFormatTests.cs`, ou remover a extensão de `src/FiscalDocuments.Api/Errors/ErrorResult.cs`, per data-model.md Erro de resposta (unrequested)
+- [ ] T071 Remover `ToHttpResult<TValue>` de `src/FiscalDocuments.Api/Errors/ResultHttpMapping.cs`, que nada usa, per Constitution V (unrequested)
+- [ ] T072 Acrescentar `DesignTimeDbContextFactory` à estrutura de `specs/001-fundacao/plan.md`, com o motivo (as ferramentas do EF geram migrations sem subir a API), per plan: Project Structure (unrequested)
+
