@@ -133,3 +133,19 @@ Sem argumento. O relatório teve 10 achados (nenhum CRITICAL) e perguntou se apl
 > sim
 
 Resultado: `tasks.md` passou de 68 para 74 tarefas, `data-model.md` ganhou nomes de campo citáveis e `research.md` foi alinhado. Intervenção 11.
+
+### P15, 2026-11-30
+
+> analise os hooks do speckit
+
+Em várias mensagens seguidas, a pessoa apontou que o Spec Kit não estava commitando nem criando branches, e pediu para analisar os hooks, o `CLAUDE.md` e os commits.
+
+Resultado: análise dos hooks, cinco commits da 001 e intervenção 12.
+
+### P16, 2026-11-30
+
+> pode começar a implementação das fases 1 e 2 e use o /speckit-implement
+
+Argumento passado ao `/speckit-implement`: só as fases 1 e 2, parar no checkpoint, conferir branch e diff antes do commit automático, mensagens em português com o trailer de IA.
+
+Resultado: T001 a T010 concluídas, `dotnet build` com 0 avisos e 0 erros.
