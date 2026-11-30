@@ -2,6 +2,7 @@ using FiscalDocuments.Api.Authentication;
 using FiscalDocuments.Api.Endpoints;
 using FiscalDocuments.Api.Errors;
 using FiscalDocuments.Api.RateLimiting;
+using FiscalDocuments.Application.Documents.ListDocuments;
 using FiscalDocuments.Application.Documents.ReceiveDocument;
 using FiscalDocuments.Application.Results;
 using MediatR;
@@ -15,10 +16,40 @@ public sealed class DocumentEndpoints : IEndpointGroup
     {
         var documents = api.MapGroup("/documents");
 
+        documents.MapGet("/", ListAsync)
+            .RequireScope(Scopes.Read);
+
         documents.MapPost("/", ReceiveAsync)
             .DisableAntiforgery()
             .RequireScope(Scopes.Write)
             .RequireRateLimiting(UploadRateLimiting.PolicyName);
+    }
+
+    private static async Task<IResult> ListAsync(HttpContext context, ISender sender, CancellationToken cancellationToken)
+    {
+        string? Parameter(string name) => context.Request.Query.TryGetValue(name, out var values) && values.Count > 0 ? values.ToString() : null;
+
+        var query = new ListDocumentsQuery(
+            Parameter("page"),
+            Parameter("pageSize"),
+            Parameter("type"),
+            Parameter("issuerUf"),
+            Parameter("issueDateFrom"),
+            Parameter("issueDateTo"),
+            Parameter("issuer"),
+            Parameter("recipient"),
+            Parameter("accessKey"));
+
+        var result = await sender.Send(query, cancellationToken);
+
+        if (result.IsFailure)
+        {
+            return new ErrorResult(result.Error!);
+        }
+
+        context.Response.Headers.CacheControl = "private";
+
+        return Results.Ok(result.Value);
     }
 
     private static async Task<IResult> ReceiveAsync(HttpRequest request, ISender sender, CancellationToken cancellationToken)

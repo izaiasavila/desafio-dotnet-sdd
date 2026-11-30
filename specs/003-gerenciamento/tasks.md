@@ -84,16 +84,16 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 > Escreva estes testes PRIMEIRO, rode e confirme que FALHAM antes de implementar.
 > Cada teste leva `[Property("Requisito", "003/FR-###")]` para cada requisito que cobre.
 
-- [ ] T011 [P] [US1] Teste de unidade do caso de uso em `tests/FiscalDocuments.UnitTests/Documents/ListDocumentsHandlerTests.cs` com portas falsas: CPF e CNPJ viram valor de busca com a normalização da gravação, a chave vira o hash, o valor do filtro nunca vai para o erro, e a consulta inválida não chega ao armazenamento; cobre FR-002, FR-004, FR-006
-- [ ] T012 [P] [US1] Teste de integração da lista em `tests/FiscalDocuments.IntegrationTests/Documents/DocumentListTests.cs`: cada filtro sozinho e combinado sobre o catálogo, ordem por emissão decrescente com desempate, página, tamanho e totais, página além da última, período pela data local (22h30 de 10/05 com `-03:00`), filtro do emitente que não acha o segundo participante, excluído fora da lista, 400 por parâmetro sem o valor, `Cache-Control: private`, e CPF e chave mascarados; cobre FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-007, FR-026, SC-001
-- [ ] T013 [US1] Rodar os testes T011 e T012 e confirmar que falham, guardando a saída da falha em `specs/003-gerenciamento/evidencias/us1-vermelho.txt` (princípio II)
+- [X] T011 [P] [US1] Teste de unidade do caso de uso em `tests/FiscalDocuments.UnitTests/Documents/ListDocumentsHandlerTests.cs` com portas falsas: CPF e CNPJ viram valor de busca com a normalização da gravação, a chave vira o hash, o valor do filtro nunca vai para o erro, e a consulta inválida não chega ao armazenamento; cobre FR-002, FR-004, FR-006
+- [X] T012 [P] [US1] Teste de integração da lista em `tests/FiscalDocuments.IntegrationTests/Documents/DocumentListTests.cs`: cada filtro sozinho e combinado sobre o catálogo, ordem por emissão decrescente com desempate, página, tamanho e totais, página além da última, período pela data local (22h30 de 10/05 com `-03:00`), filtro do emitente que não acha o segundo participante, excluído fora da lista, 400 por parâmetro sem o valor, `Cache-Control: private`, e CPF e chave mascarados; cobre FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-007, FR-026, SC-001
+- [X] T013 [US1] Rodar os testes T011 e T012 e confirmar que falham, guardando a saída da falha em `specs/003-gerenciamento/evidencias/us1-vermelho.txt` (princípio II)
 
 ### Implementação da User Story 1
 
-- [ ] T014 [P] [US1] Criar o caso de uso `ListDocuments` em `src/FiscalDocuments.Application/Documents/ListDocuments/`, com a validação dos filtros por parâmetro, a normalização para valor de busca e a página de resultado, conforme `data-model.md` `Consulta.page`, `Consulta.pageSize`, `Consulta.issuer`, `Consulta.recipient` e `Consulta.accessKey` (depende de T006, T007)
-- [ ] T015 [US1] Criar `DocumentQueries.ListAsync` em `src/FiscalDocuments.Infrastructure/Persistence/`, com o `WHERE` dos filtros, a ordem fixa, a projeção sem rastreamento e a consulta do total, e registrá-lo na injeção de dependência (depende de T008)
-- [ ] T016 [US1] Criar o `GET /api/documents` em `src/FiscalDocuments.Api/Documents/DocumentEndpoints.cs`, com o escopo de leitura, a leitura dos parâmetros, o 400 com `errors` por parâmetro e `Cache-Control: private` (depende de T014, T015)
-- [ ] T017 [US1] Rodar os testes T011 e T012 e confirmar que passam sem alterar nenhum deles
+- [X] T014 [P] [US1] Criar o caso de uso `ListDocuments` em `src/FiscalDocuments.Application/Documents/ListDocuments/`, com a validação dos filtros por parâmetro, a normalização para valor de busca e a página de resultado, conforme `data-model.md` `Consulta.page`, `Consulta.pageSize`, `Consulta.issuer`, `Consulta.recipient` e `Consulta.accessKey` (depende de T006, T007)
+- [X] T015 [US1] Criar `DocumentQueries.ListAsync` em `src/FiscalDocuments.Infrastructure/Persistence/`, com o `WHERE` dos filtros, a ordem fixa, a projeção sem rastreamento e a consulta do total, e registrá-lo na injeção de dependência (depende de T008)
+- [X] T016 [US1] Criar o `GET /api/documents` em `src/FiscalDocuments.Api/Documents/DocumentEndpoints.cs`, com o escopo de leitura, a leitura dos parâmetros, o 400 com `errors` por parâmetro e `Cache-Control: private` (depende de T014, T015)
+- [X] T017 [US1] Rodar os testes T011 e T012 e confirmar que passam sem alterar nenhum deles
 
 **Checkpoint**: as User Stories até a 1 funcionam, cada uma de forma independente
 

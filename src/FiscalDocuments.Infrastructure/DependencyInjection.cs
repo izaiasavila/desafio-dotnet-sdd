@@ -19,6 +19,7 @@ public static class DependencyInjection
             options.UseNpgsql(configuration.GetConnectionString(ConnectionStringName)));
 
         services.AddScoped<IDocumentStore, DocumentStore>();
+        services.AddScoped<IDocumentQueries, DocumentQueries>();
         services.AddSingleton<IFiscalXmlReader, FiscalXmlReader>();
 
         return services;
