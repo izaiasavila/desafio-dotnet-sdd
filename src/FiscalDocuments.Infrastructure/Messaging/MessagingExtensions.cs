@@ -1,6 +1,7 @@
 using FiscalDocuments.Application.Documents.Ports;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 
 namespace FiscalDocuments.Infrastructure.Messaging;
 
@@ -9,8 +10,19 @@ public static class MessagingExtensions
 {
     public static IServiceCollection AddMessaging(this IServiceCollection services, IConfiguration configuration)
     {
-        services.AddOptions<MessagingSettings>().BindConfiguration(MessagingSettings.Section);
-        services.AddOptions<WorkerSettings>().BindConfiguration(WorkerSettings.Section);
+        // Validadas na subida: configuração inválida derruba o Worker antes de qualquer serviço (ADR 18, FR-023).
+        services.AddOptions<MessagingSettings>().BindConfiguration(MessagingSettings.Section).ValidateOnStart();
+        services.AddOptions<WorkerSettings>().BindConfiguration(WorkerSettings.Section).ValidateOnStart();
+        services.AddOptions<BrokerSettings>()
+            .Configure<IConfiguration>((settings, config) => settings.ConnectionString = config.GetConnectionString(RabbitMqConnection.ConnectionStringName))
+            .ValidateOnStart();
+        services.AddOptions<WorkerDatabaseSettings>()
+            .Configure<IConfiguration>((settings, config) => settings.ConnectionString = config.GetConnectionString(DependencyInjection.ConnectionStringName))
+            .ValidateOnStart();
+        services.AddSingleton<IValidateOptions<MessagingSettings>, MessagingSettingsValidator>();
+        services.AddSingleton<IValidateOptions<WorkerSettings>, WorkerSettingsValidator>();
+        services.AddSingleton<IValidateOptions<BrokerSettings>, BrokerSettingsValidator>();
+        services.AddSingleton<IValidateOptions<WorkerDatabaseSettings>, WorkerDatabaseSettingsValidator>();
 
         services.AddSingleton(provider =>
         {
@@ -28,6 +40,7 @@ public static class MessagingExtensions
         services.AddScoped<ISummaryStore, Persistence.SummaryStore>();
         services.AddSingleton<SummaryConsumer>();
         services.AddSingleton<ReprocessErrorsRunner>();
+        services.AddHealthChecks().AddCheck<RabbitMqHealthCheck>("broker", tags: [Health.HealthEndpoints.ReadyTag]);
 
         return services;
     }

@@ -1,6 +1,7 @@
 using System.Globalization;
 using FiscalDocuments.Application;
 using FiscalDocuments.Infrastructure;
+using FiscalDocuments.Infrastructure.Health;
 using FiscalDocuments.Infrastructure.Messaging;
 using FiscalDocuments.Worker.Services;
 
@@ -25,6 +26,7 @@ public static class WorkerHost
         builder.Services.AddApplication(FiscalDocuments.Application.DependencyInjection.IsWorkerUseCase);
         builder.Services.AddPersistence(builder.Configuration);
         builder.Services.AddMessaging(builder.Configuration);
+        builder.Services.AddFiscalHealth<DatabaseHealthCheck>();
 
         // A ordem importa: as migrations terminam antes de os outros serviços começarem.
         builder.Services.AddHostedService<MigrationsHostedService>();
@@ -32,7 +34,12 @@ public static class WorkerHost
         builder.Services.AddHostedService<OutboxCleanupService>();
         builder.Services.AddHostedService<SummaryConsumerService>();
 
-        return builder.Build();
+        var app = builder.Build();
+
+        // O host web existe só para a saúde, numa porta própria (ADR 20).
+        app.MapHealth();
+
+        return app;
     }
 
     /// <summary>

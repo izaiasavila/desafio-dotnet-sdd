@@ -1,0 +1,25 @@
+# US6 (T062)    Data: 2026-11-30
+# 1) Unidade: não compila, os validadores do Worker não existem.
+tests/FiscalDocuments.UnitTests/Messaging/WorkerSettingsValidatorTests.cs(21,36): error CS0246: O nome do tipo ou do namespace "BrokerSettings" não pode ser encontrado (está faltando uma diretiva using ou uma referência de assembly?)
+
+# 2) Arquitetura:
+Aprovado!  – Com falha:     0, Aprovado:     4, Ignorado:     0, Total:     4, Duração: 29 ms - FiscalDocuments.ArchitectureTests.dll (net10.0)
+
+# 3) Integração:
+  Com falha Broker_reiniciado_no_meio_retoma_a_publicacao_e_o_consumo_sem_perder_evento [13 s]
+  Com falha Worker_que_sobe_sem_broker_conecta_publica_e_consome_quando_o_broker_volta [180 ms]
+  Com falha Com_tudo_no_ar_vivo_e_pronto_respondem_200_so_com_o_estado [20 s]
+  Com falha Sem_o_banco_vivo_responde_200_e_pronto_503_em_ate_5_segundos [20 s]
+  Com falha Sem_o_broker_vivo_responde_200_e_pronto_503_em_ate_5_segundos [207 ms]
+  Com falha Configuracao_invalida_derruba_a_subida_em_ate_10_segundos_citando_a_chave_sem_o_valor("ConnectionStrings:RabbitMq","http://usuario:segredo-de-teste@host/","Co
+  Com falha Configuracao_invalida_derruba_a_subida_em_ate_10_segundos_citando_a_chave_sem_o_valor("ConnectionStrings:RabbitMq","","ConnectionStrings:RabbitMq") [58 ms]
+  Com falha Configuracao_invalida_derruba_a_subida_em_ate_10_segundos_citando_a_chave_sem_o_valor("ConnectionStrings:FiscalDocuments","segredo-de-teste","ConnectionString
+  Com falha Configuracao_invalida_derruba_a_subida_em_ate_10_segundos_citando_a_chave_sem_o_valor("Messaging:Prefix","Segredo De Teste","Messaging:Prefix") [50 ms]
+  Com falha Configuracao_invalida_derruba_a_subida_em_ate_10_segundos_citando_a_chave_sem_o_valor("Messaging:DeliveryLimit","1","Messaging:DeliveryLimit") [53 ms]
+  Com falha Configuracao_invalida_derruba_a_subida_em_ate_10_segundos_citando_a_chave_sem_o_valor("Worker:Health:Port","0","Worker:Health:Port") [70 ms]
+  Com falha Configuracao_invalida_derruba_a_subida_em_ate_10_segundos_citando_a_chave_sem_o_valor("Worker:Outbox:BatchSize","0","Worker:Outbox:BatchSize") [54 ms]
+  Com falha Configuracao_invalida_derruba_a_subida_em_ate_10_segundos_citando_a_chave_sem_o_valor("Worker:Outbox:PollIntervalMilliseconds","1","Worker:Outbox:PollInterval
+  Com falha Configuracao_invalida_derruba_a_subida_em_ate_10_segundos_citando_a_chave_sem_o_valor("Worker:Outbox:RetentionDays","0","Worker:Outbox:RetentionDays") [53 ms]
+  Com falha Configuracao_invalida_derruba_a_subida_em_ate_10_segundos_citando_a_chave_sem_o_valor("Worker:Consumer:Prefetch","0","Worker:Consumer:Prefetch") [51 ms]
+  Com falha Configuracao_invalida_derruba_a_subida_em_ate_10_segundos_citando_a_chave_sem_o_valor("Worker:Consumer:RetryDelaysMilliseconds","900,300","Worker:Consumer:Ret
+Com falha! – Com falha:    16, Aprovado:     1, Ignorado:     0, Total:    17, Duração: 58 s - FiscalDocuments.IntegrationTests.dll (net10.0)
