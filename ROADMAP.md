@@ -20,7 +20,7 @@ Cada feature passa pelo fluxo do [CLAUDE.md](CLAUDE.md): spec, plano, tarefas, i
 | 002-ingestao | R1, R2, R6, R7 | 6, 17 | segurança | feito (PR #3) |
 | 003-gerenciamento | R4, R6 | 14 | segurança | feito (PR #4) |
 | 004-processamento-assincrono | R3, R7, R8 | 11, 12, 20 (Worker) | confiabilidade | feito (PR #5) |
-| 005-qualidade-e-performance | O1 | | | em andamento |
+| 005-qualidade-e-performance | O1 | 22 | qualidade | em revisão |
 | 006-entrega | E1 a E5 | | | a fazer |
 
 O `/speckit-checklist` roda além do `checklists/requirements.md` que o `/speckit-specify` já gera, só nas features marcadas.

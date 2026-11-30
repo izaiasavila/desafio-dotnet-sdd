@@ -243,3 +243,11 @@ Argumento passado ao `/speckit-specify`: o objetivo da 005 no ROADMAP (carga nos
 > analise ele todo, agente ajustou ele pq no desafio ele pediram [trecho ENTREGA do enunciado colado] e agente tem a situacao atual tbm , analise tudo veja se esta tudo correto e testavel pelo README igual o original
 
 Resultado: README seguido de ponta a ponta em dois clones novos, antes e depois da reescrita, e reorganizado nas quatro seções da entrega, com a situação atual e os defeitos conhecidos até a 005. Intervenção 27.
+
+### P28, 2026-11-30
+
+> faz o merge da PR 6 e continua a 005
+
+> e agora ?
+
+Argumento passado ao `/speckit-clarify`: gates 1 e 2 delegados, decidir com a opção recomendada e registrar para veto. O `/speckit-plan`, o `/speckit-checklist` (escopo de segurança e confiabilidade da medição), o `/speckit-tasks`, o `/speckit-analyze` e o `/speckit-implement` rodaram sem argumento novo, na ordem do fluxo. Resultado: spec com 25 FR e 7 SC, 3 decisões do clarify, checklist de segurança com 32 itens (5 achados), 62 tarefas e 7 correções do analyze. Intervenções 28 a 30.

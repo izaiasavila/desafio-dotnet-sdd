@@ -256,7 +256,7 @@ O comando usa um banco (`fiscal_documents_carga`) e um vhost (`carga`) só dele,
 
 ## Situação
 
-As etapas 001 a 004 estão na `main`. A API recebe, lista, filtra, detalha, baixa, revisa e exclui documentos e consulta o resumo diário. O Worker publica os eventos, monta o resumo e trata falhas e reprocessamentos. [Validação da ingestão](specs/002-ingestao/evidencias/validacao.txt) · [Validação do gerenciamento](specs/003-gerenciamento/evidencias/validacao.txt) · [Validação do processamento assíncrono](specs/004-processamento-assincrono/evidencias/validacao.txt)
+As etapas 001 a 004 estão na `main`, e a 005 está em revisão. A API recebe, lista, filtra, detalha, baixa, revisa e exclui documentos e consulta o resumo diário. O Worker publica os eventos, monta o resumo e trata falhas e reprocessamentos. [Validação da ingestão](specs/002-ingestao/evidencias/validacao.txt) · [Validação do gerenciamento](specs/003-gerenciamento/evidencias/validacao.txt) · [Validação do processamento assíncrono](specs/004-processamento-assincrono/evidencias/validacao.txt)
 
 A 005 mede o desempenho com o k6, prova a integridade do resumo com duas APIs e dois Workers, gera a matriz requisito → teste, audita as dependências e corrige os pontos que uma revisão externa achou na entrega da 004: o envio que não é `multipart/form-data` responde 415, o OpenAPI descreve o envio, a consulta com parâmetro desconhecido responde 400 e o Compose só escuta em `127.0.0.1`. [Resultado da carga](specs/005-qualidade-e-performance/evidencias/carga.txt)
 
@@ -268,5 +268,5 @@ A 005 mede o desempenho com o k6, prova a integridade do resumo com duas APIs e 
 | 002 Ingestão de documentos | feito |
 | 003 Gerenciamento de documentos | feito |
 | 004 Processamento assíncrono | feito |
-| 005 Qualidade e performance | em andamento |
+| 005 Qualidade e performance | em revisão |
 | 006 Entrega | a fazer |
