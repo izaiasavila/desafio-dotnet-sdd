@@ -2,6 +2,7 @@ using FiscalDocuments.Api.Authentication;
 using FiscalDocuments.Api.Endpoints;
 using FiscalDocuments.Api.Errors;
 using FiscalDocuments.Api.RateLimiting;
+using FiscalDocuments.Application.Documents.GetDocument;
 using FiscalDocuments.Application.Documents.ListDocuments;
 using FiscalDocuments.Application.Documents.ReceiveDocument;
 using FiscalDocuments.Application.Results;
@@ -17,6 +18,9 @@ public sealed class DocumentEndpoints : IEndpointGroup
         var documents = api.MapGroup("/documents");
 
         documents.MapGet("/", ListAsync)
+            .RequireScope(Scopes.Read);
+
+        documents.MapGet("/{id:guid}", GetAsync)
             .RequireScope(Scopes.Read);
 
         documents.MapPost("/", ReceiveAsync)
@@ -50,6 +54,21 @@ public sealed class DocumentEndpoints : IEndpointGroup
         context.Response.Headers.CacheControl = "private";
 
         return Results.Ok(result.Value);
+    }
+
+    private static async Task<IResult> GetAsync(Guid id, HttpContext context, ISender sender, CancellationToken cancellationToken)
+    {
+        var result = await sender.Send(new GetDocumentQuery(id), cancellationToken);
+
+        if (result.IsFailure)
+        {
+            return new ErrorResult(result.Error!);
+        }
+
+        context.Response.Headers.ETag = DocumentBody.ETagOf(result.Value);
+        context.Response.Headers.CacheControl = "private";
+
+        return Results.Ok(DocumentBody.From(result.Value));
     }
 
     private static async Task<IResult> ReceiveAsync(HttpRequest request, ISender sender, CancellationToken cancellationToken)

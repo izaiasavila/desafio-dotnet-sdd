@@ -112,16 +112,16 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 > Escreva estes testes PRIMEIRO, rode e confirme que FALHAM antes de implementar.
 > Cada teste leva `[Property("Requisito", "003/FR-###")]` para cada requisito que cobre.
 
-- [ ] T018 [P] [US2] Teste de unidade em `tests/FiscalDocuments.UnitTests/Documents/GetDocumentHandlerTests.cs` com portas falsas: encontrado, inexistente (404) e excluído (410); cobre FR-008
-- [ ] T019 [P] [US2] Teste de integração do detalhe em `tests/FiscalDocuments.IntegrationTests/Documents/DocumentDetailTests.cs`: 200 com o `ETag`, `updatedAt` nulo, CPF e chave mascarados, 404 para inexistente e para identificador inválido, 410 para excluído, `Cache-Control: private`, e o `Location` do 201 do `POST` seguido devolve 200; cobre FR-007, FR-008, FR-023, FR-026
-- [ ] T020 [US2] Rodar os testes T018 e T019 e confirmar que falham, guardando a saída da falha em `specs/003-gerenciamento/evidencias/us2-vermelho.txt` (princípio II)
+- [X] T018 [P] [US2] Teste de unidade em `tests/FiscalDocuments.UnitTests/Documents/GetDocumentHandlerTests.cs` com portas falsas: encontrado, inexistente (404) e excluído (410); cobre FR-008
+- [X] T019 [P] [US2] Teste de integração do detalhe em `tests/FiscalDocuments.IntegrationTests/Documents/DocumentDetailTests.cs`: 200 com o `ETag`, `updatedAt` nulo, CPF e chave mascarados, 404 para inexistente e para identificador inválido, 410 para excluído, `Cache-Control: private`, e o `Location` do 201 do `POST` seguido devolve 200; cobre FR-007, FR-008, FR-023, FR-026
+- [X] T020 [US2] Rodar os testes T018 e T019 e confirmar que falham, guardando a saída da falha em `specs/003-gerenciamento/evidencias/us2-vermelho.txt` (princípio II)
 
 ### Implementação da User Story 2
 
-- [ ] T021 [P] [US2] Criar o caso de uso `GetDocument` em `src/FiscalDocuments.Application/Documents/GetDocument/` (depende de T007)
-- [ ] T022 [US2] Criar `DocumentQueries.FindAsync` em `src/FiscalDocuments.Infrastructure/Persistence/`, devolvendo o detalhe e a versão lida do `xmin` (depende de T015)
-- [ ] T023 [US2] Criar o `GET /api/documents/{id}` em `DocumentEndpoints.cs`, com o `ETag` forte entre aspas, o 404 e o 410 em ProblemDetails e `Cache-Control: private` (depende de T021, T022, T016)
-- [ ] T024 [US2] Rodar os testes T018 e T019 e confirmar que passam sem alterar nenhum deles
+- [X] T021 [P] [US2] Criar o caso de uso `GetDocument` em `src/FiscalDocuments.Application/Documents/GetDocument/` (depende de T007)
+- [X] T022 [US2] Criar `DocumentQueries.FindAsync` em `src/FiscalDocuments.Infrastructure/Persistence/`, devolvendo o detalhe e a versão lida do `xmin` (depende de T015)
+- [X] T023 [US2] Criar o `GET /api/documents/{id}` em `DocumentEndpoints.cs`, com o `ETag` forte entre aspas, o 404 e o 410 em ProblemDetails e `Cache-Control: private` (depende de T021, T022, T016)
+- [X] T024 [US2] Rodar os testes T018 e T019 e confirmar que passam sem alterar nenhum deles
 
 **Checkpoint**: as User Stories até a 2 funcionam, cada uma de forma independente
 
