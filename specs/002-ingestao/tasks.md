@@ -224,11 +224,11 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 
 **Objetivo**: documentos e registros que acompanham a feature
 
-- [ ] T062 [P] Ratificar os ADRs 6 e 17 (status "Aceito" e os ajustes da seção Descobertas do plano) e acrescentar o 413 e o 415 à tabela do ADR 5, em `docs/adr/`
-- [ ] T063 [P] Mover "alterado em, excluído em e versão" para a 003 na tabela "Dados guardados" de `docs/arquitetura.md`, conforme a seção Descobertas do plano
-- [ ] T064 [P] Atualizar o `ROADMAP.md` (situação da 002) e o `README.md` (tabela de situação)
-- [ ] T065 [P] Acrescentar a linha da 002 em `docs/estudo-de-caso/metricas.md` e as intervenções e prompts da feature em `docs/estudo-de-caso/`
-- [ ] T066 Executar a validação de `quickstart.md` passo a passo e guardar as saídas e os tempos em `specs/002-ingestao/evidencias/quickstart.txt`
+- [X] T062 [P] Ratificar os ADRs 6 e 17 (status "Aceito" e os ajustes da seção Descobertas do plano) e acrescentar o 413 e o 415 à tabela do ADR 5, em `docs/adr/`
+- [X] T063 [P] Mover "alterado em, excluído em e versão" para a 003 na tabela "Dados guardados" de `docs/arquitetura.md`, conforme a seção Descobertas do plano
+- [X] T064 [P] Atualizar o `ROADMAP.md` (situação da 002) e o `README.md` (tabela de situação)
+- [X] T065 [P] Acrescentar a linha da 002 em `docs/estudo-de-caso/metricas.md` e as intervenções e prompts da feature em `docs/estudo-de-caso/`
+- [X] T066 Executar a validação de `quickstart.md` passo a passo e guardar as saídas e os tempos em `specs/002-ingestao/evidencias/quickstart.txt`
 
 ---
 

@@ -4,7 +4,7 @@ Data: 2026-11-30
 
 ## Status
 
-Proposto. Direção aprovada no passo 000. O plano da 002 pode ajustar o detalhe, e o ADR passa a Aceito no PR dela.
+Aceito na 002, com um ajuste: o limite fica depois da autorização, então 401 e 403 não contam. Um token sem a claim `sub` cai numa partição única compartilhada. Um envio recusado por conteúdo conta no limite.
 
 ## Contexto
 

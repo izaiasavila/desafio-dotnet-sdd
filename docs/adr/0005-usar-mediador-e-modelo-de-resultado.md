@@ -4,7 +4,7 @@ Data: 2026-11-30
 
 ## Status
 
-Aceito na 001, com dois ajustes: o erro de limite excedido (429) entra na tabela, e o log por caso de uso sai daqui. Ele volta numa feature que tenha um requisito de log.
+Aceito na 001, com dois ajustes: o erro de limite excedido (429) entra na tabela, e o log por caso de uso sai daqui. Ele volta numa feature que tenha um requisito de log. A 002 acrescentou arquivo grande demais (413) e tipo de pedido não aceito (415).
 
 ## Contexto
 
@@ -26,6 +26,8 @@ O handler devolve um resultado com o valor ou um erro tipado. Cada tipo de erro 
 | conteúdo não aceito | 422 |
 | precondição ausente | 428 |
 | limite excedido | 429 |
+| arquivo grande demais | 413 |
+| tipo de pedido não aceito | 415 |
 
 Exceção fica para o inesperado.
 

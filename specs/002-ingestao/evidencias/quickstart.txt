@@ -1,0 +1,66 @@
+# Quickstart da 002 executado em 2026-11-30. Chaves por variável de ambiente (nada no user-secrets nem no repositório).
+
+## 1. Sem a chave de busca a API não sobe
+Configuração inválida: Encryption:IndexKey: ausente
+tempo: 1s
+
+## 2. Os três exemplos
+--- nfe
+HTTP/1.1 201 Created
+Location: /api/documents/01a22bfe-7ad3-7540-ab3e-2f13cc099a5e
+{"id":"01a22bfe-7ad3-7540-ab3e-2f13cc099a5e","type":"Nfe","accessKey":"26260511222333000181550010000001231123456780","created":true}
+--- cte
+HTTP/1.1 201 Created
+Location: /api/documents/01a22bfe-7b3c-7315-8fca-c14d61bb198c
+{"id":"01a22bfe-7b3c-7315-8fca-c14d61bb198c","type":"Cte","accessKey":"26260511222333000181570010000000101112233443","created":true}
+--- nfse
+HTTP/1.1 201 Created
+Location: /api/documents/01a22bfe-7b4e-7e00-8c80-f98083dfa8c0
+{"id":"01a22bfe-7b4e-7e00-8c80-f98083dfa8c0","type":"Nfse","accessKey":"26116062211222333000181000000000012326050000000017","created":true}
+
+## 3. Reenvio da NF-e
+HTTP/1.1 200 OK
+{"id":"01a22bfe-7ad3-7540-ab3e-2f13cc099a5e","type":"Nfe","accessKey":"26260511222333000181550010000001231123456780","created":false}
+
+## 5. Erros
+README.md como arquivo: 422
+JSON em vez de multipart: 415
+campo com outro nome: 400
+sem token: 401
+
+## 4. O que foi gravado
+
+(consultas do passo 4, refeitas porque a primeira tentativa errou a chamada do shell, sem relação com a API)
+                 List of relations
+ Schema |         Name          | Type  |  Owner   
+--------+-----------------------+-------+----------
+ public | __EFMigrationsHistory | table | postgres
+ public | document_contents     | table | postgres
+ public | documents             | table | postgres
+ public | outbox_messages       | table | postgres
+(4 rows)
+
+ type |                     access_key                     | issuer_document | recipient_document |  status  
+------+----------------------------------------------------+-----------------+--------------------+----------
+ Nfe  | 26260511222333000181550010000001231123456780       | 11222333000181  | ***.654.321-**     | Received
+ Cte  | 26260511222333000181570010000000101112233443       | 11222333000181  | 12345678000195     | Received
+ Nfse | 26116062211222333000181000000000012326050000000017 | 11222333000181  | ***.654.321-**     | Received
+(3 rows)
+
+             document_id              | key_id | length 
+--------------------------------------+--------+--------
+ 01a22bfe-7ad3-7540-ab3e-2f13cc099a5e | k1     |    778
+ 01a22bfe-7b3c-7315-8fca-c14d61bb198c | k1     |    765
+ 01a22bfe-7b4e-7e00-8c80-f98083dfa8c0 | k1     |    793
+(3 rows)
+
+       type       |                                                                  payload                                                                   | sent_at 
+------------------+--------------------------------------------------------------------------------------------------------------------------------------------+---------
+ DocumentReceived | {"type": "Nfe", "issuerUf": "PE", "issueDate": "2026-05-10", "documentId": "01a22bfe-7ad3-7540-ab3e-2f13cc099a5e", "totalAmount": 1500.00} | 
+ DocumentReceived | {"type": "Cte", "issuerUf": "PE", "issueDate": "2026-05-10", "documentId": "01a22bfe-7b3c-7315-8fca-c14d61bb198c", "totalAmount": 320.50}  | 
+ DocumentReceived | {"type": "Nfse", "issuerUf": "PE", "issueDate": "2026-05-11", "documentId": "01a22bfe-7b4e-7e00-8c80-f98083dfa8c0", "totalAmount": 800.00} | 
+(3 rows)
+
+
+# Passos 6 e 7: o limite está nos testes (UploadRateLimitTests) e a validação final está na fase Validation.
+# Tempo total do quickstart: 5s
