@@ -10,7 +10,7 @@ O que a 004 acrescenta ao modelo das features anteriores. As decisões que valem
 | `type` | `text` | não | `Nfe`, `Cte` ou `Nfse`. Parte da chave primária |
 | `issuer_uf` | `char(2)` | não | uma das 27 UFs. Parte da chave primária |
 | `document_count` | `bigint` | não | quantidade de documentos somados. Começa em 1 na criação da linha |
-| `total_amount` | `numeric(38,2)` | não | soma dos valores, com duas casas. Comporta qualquer volume diário |
+| `total_amount` | `numeric(28,2)` | não | soma dos valores, com duas casas. Até 26 inteiros: cabe exato no `decimal` do .NET, que tem 28 a 29 dígitos significativos, então o valor é o mesmo no banco, na soma, na leitura e no JSON |
 
 Chave primária `(day, type, issuer_uf)`. Não há dado pessoal. O resumo nunca diminui.
 
@@ -55,3 +55,4 @@ As colunas e o corpo do evento são os da 002. O Worker só preenche `sent_at` e
 | Parâmetro | Regra |
 |---|---|
 | `date` | obrigatória, `AAAA-MM-DD`, data real |
+| `issuerUf` | opcional, uma das 27 UFs |

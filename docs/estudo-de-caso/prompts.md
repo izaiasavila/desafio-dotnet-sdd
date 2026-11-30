@@ -221,3 +221,10 @@ Resultado: spec com 27 FR e 8 SC, 2 decisões do clarify, plano sem pacote novo,
 Argumento passado ao `/speckit-specify`: o objetivo (o Worker publica o outbox no RabbitMQ, o consumidor soma no resumo diário de forma idempotente, falhas tratadas com esperas, fila de erro e reprocessamento, a consulta do resumo, a saúde do Worker e a API independente do broker) e as fontes permitidas, sem decisão de implementação. Os demais comandos (`clarify`, `plan`, `checklist`, `tasks`, `analyze` e `implement`) rodaram sem argumento novo, na ordem do fluxo, depois de "vamos ate o final pra ver se funciona".
 
 Resultado: spec com 30 FR e 10 SC, 2 decisões do clarify, plano sem pacote novo e com o Worker como único projeto novo, checklist de segurança com 35 itens (10 achados), 77 tarefas e 3 correções do analyze. Intervenções 22 e 23.
+
+### P25, 2026-11-30
+
+> eu pedir pro codex dar uma analsida, pra ver estsamos indo bem, como fizemos as coisas, muito no automatico, ele viu alguns problemas, consdgue analsiar e ver se podemos ja corrigir isso e docmentar, pra agente fianlziar melhor
+
+Anexo: a revisão do Codex das features 001 a 004, com quatro achados para a 004 (limite de entregas da fila quorum, sanitização, precisão do resumo e filtro `issuerUf`) e quatro ajustes para uma spec posterior (upload pelo Scalar e 415, chave de busca, compatibilidade de filtros e configuração local). O agente avaliou cada um no código e nas specs, corrigiu a 004 antes de implementá-la e levou o resto para a 005. Intervenção 24.
+

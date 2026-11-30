@@ -7,11 +7,12 @@ O que trafega no RabbitMQ. O corpo do evento é o do ADR 10 e da 002. O prefixo 
 | Item | Nome | Papel |
 |---|---|---|
 | exchange | `{prefixo}.events` | direta. O Worker publica aqui, com a chave `document.received`, e o reprocessamento também |
-| fila | `{prefixo}.summary` | quorum, ligada à exchange dos eventos. O consumidor lê daqui |
+| fila | `{prefixo}.summary` | quorum, ligada à exchange dos eventos, com limite de entregas (`Messaging:DeliveryLimit`, 20 por padrão) e dead-letter `at-least-once` para a fila de erro quando o limite estoura. O consumidor lê daqui |
 | exchange | `{prefixo}.retry` | direta. As esperas devolvem as mensagens por ela, com a chave `summary` |
 | filas de espera | `{prefixo}.summary.wait.{ms}` | uma por espera configurada, sem consumidor, com TTL de `{ms}` e dead-letter `at-least-once` para a exchange da volta |
-| fila de erro | `{prefixo}.summary.error` | mensagens válidas que esgotaram as esperas, com os dados originais |
-| fila de rejeitadas | `{prefixo}.summary.rejected` | mensagens fora do contrato, sem o corpo |
+| exchange | `{prefixo}.dead` | direta. A fila do resumo manda para ela, com a chave `error`, a mensagem que estourou o limite de entregas |
+| fila de erro | `{prefixo}.summary.error` | mensagens válidas que esgotaram as esperas, e as que estouraram o limite de entregas, com os dados originais. Sem limite de entregas |
+| fila de rejeitadas | `{prefixo}.summary.rejected` | mensagens fora do contrato, sem o corpo. Sem limite de entregas |
 
 Todas as filas são quorum e duráveis, e toda publicação é persistente, com confirmação do broker e `mandatory`.
 
@@ -34,7 +35,7 @@ Com *k* = `x-attempt` + 1 e *n* o número de esperas:
 | *k* ≤ *n* | `{prefixo}.summary.wait.{ms da espera k}` | os originais mais `x-attempt` = *k* |
 | *k* > *n* | `{prefixo}.summary.error` | os originais mais `x-attempt` = *k* |
 
-A cópia leva o corpo original e só os cabeçalhos conhecidos: `message-id` e `type` (copiados só se no formato esperado, senão gerados pelo Worker), `content-type` e `x-attempt`. Qualquer outro cabeçalho que a mensagem tenha trazido é descartado. A mensagem original só é confirmada depois da confirmação do broker da cópia e sem retorno por falta de rota; senão volta para a fila.
+A cópia leva o corpo original e só os cabeçalhos conhecidos: `message-id` e `type` (pelas mesmas regras da rejeição, abaixo), `content-type` e `x-attempt`. Qualquer outro cabeçalho que a mensagem tenha trazido é descartado. A mensagem original só é confirmada depois da confirmação do broker da cópia e sem retorno por falta de rota; senão volta para a fila.
 
 ## Rejeição por contrato
 
@@ -42,8 +43,8 @@ A cópia vai para `{prefixo}.summary.rejected` sem corpo, com:
 
 | Header ou propriedade | Conteúdo |
 |---|---|
-| `message-id` | o original, só se casar com `^[A-Za-z0-9-]{1,64}$`; senão um identificador gerado pelo Worker |
-| `type` | o original, só se casar com `^[A-Za-z]{1,40}$`; senão `unknown` |
+| `message-id` | o original só se for um GUID; senão um GUID gerado pelo Worker. Um identificador livre, mesmo só com dígitos, pode ser um CPF |
+| `type` | `DocumentReceived` se for esse o original; senão `unknown`. Um tipo livre pode ser um nome |
 | `x-reject-reason` | só um código de uma lista fechada, nunca nome de campo nem valor: um de `json_invalido`, `nao_e_objeto`, `corpo_grande_demais`, `campo_ausente`, `campo_a_mais`, `campo_repetido`, `valor_invalido`, `tipo_desconhecido` |
 | `x-rejected-at` | o momento da rejeição, em UTC, ISO 8601 |
 

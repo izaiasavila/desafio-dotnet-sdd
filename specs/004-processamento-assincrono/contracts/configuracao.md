@@ -7,6 +7,7 @@ Chaves do Worker, validadas na subida junto das da 001 e da 002 que ele usa. A m
 | `ConnectionStrings:FiscalDocuments` | `ConnectionStrings__FiscalDocuments` | a mesma da 001 | |
 | `ConnectionStrings:RabbitMq` | `ConnectionStrings__RabbitMq` | URI `amqp://` ou `amqps://` | `appsettings.Development.json`, com a credencial padrão da imagem local |
 | `Messaging:Prefix` | `Messaging__Prefix` | de 1 a 40 letras minúsculas, dígitos, pontos e hifens | `documents` |
+| `Messaging:DeliveryLimit` | `Messaging__DeliveryLimit` | inteiro de 2 a 1000. Entregas da fila do resumo antes de a mensagem ir para a fila de erro | `20` |
 | `Worker:Health:Port` | `Worker__Health__Port` | inteiro de 1 a 65535 | `5090` |
 | `Worker:Outbox:BatchSize` | `Worker__Outbox__BatchSize` | inteiro de 1 a 1000 | `100` |
 | `Worker:Outbox:PollIntervalMilliseconds` | `Worker__Outbox__PollIntervalMilliseconds` | inteiro de 100 a 600000 | `2000` |

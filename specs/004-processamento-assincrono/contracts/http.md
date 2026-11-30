@@ -9,6 +9,7 @@ Escopo: `documents:read`. Parâmetro de consulta:
 | Parâmetro | Regra |
 |---|---|
 | `date` | obrigatório, `AAAA-MM-DD`, data real. É a data local da emissão (ADR 15) |
+| `issuerUf` | opcional, uma das 27 UFs. Limita as linhas e o total a essa UF |
 
 ```json
 {
@@ -22,13 +23,15 @@ Escopo: `documents:read`. Parâmetro de consulta:
 }
 ```
 
-`items` vem ordenado por tipo e depois por UF. Um dia sem documentos responde 200 com `items` vazio e `totalCount` e `totalAmount` zero. Uma data muito antiga ou muito futura também. O resumo conta documentos recebidos naquele dia, inclusive os excluídos depois. A resposta não tem dado pessoal e leva `Cache-Control: private`.
+`items` vem ordenado por tipo e depois por UF. Um dia sem documentos responde 200 com `items` vazio e `totalCount` e `totalAmount` zero. Uma data muito antiga ou muito futura também. O resumo conta documentos recebidos naquele dia, inclusive os excluídos depois. A resposta não tem dado pessoal e leva `Cache-Control: private`. O valor de cada linha e do dia vai até 26 inteiros e 2 decimais, exato no JSON.
+
+Não há compromisso de compatibilidade com outra implementação do desafio: os nomes e o formato são estes.
 
 | Situação | Status | `code` |
 |---|---|---|
 | sem token | 401 | |
 | sem o escopo de leitura | 403 | |
-| `date` ausente ou fora do formato | 400, com `errors` por parâmetro, sem o valor | `consulta.parametro_invalido` |
+| `date` ausente ou fora do formato, ou `issuerUf` fora das 27 UFs | 400, com `errors` por parâmetro, sem o valor | `consulta.parametro_invalido` |
 
 ## `GET /health/live` e `GET /health/ready` (Worker)
 

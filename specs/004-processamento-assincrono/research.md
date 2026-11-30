@@ -43,7 +43,9 @@ Padrões: lote de 100, intervalo de 2 segundos entre consultas quando o lote vem
 
 As esperas não têm consumidor. A cópia vai para a espera pela exchange padrão, com a chave igual ao nome da fila. O tempo em milissegundos está no nome, então mudar a configuração cria filas novas sem colidir com as declaradas.
 
-**Por quê**: é o desenho do ADR 12. O `at-least-once` do dead-letter só existe em fila quorum e exige `reject-publish`.
+**Limite de entregas**: a fila quorum conta as entregas sem confirmação (por exemplo, quando o Worker cai com a mensagem em mãos) e, ao passar do limite, descarta a mensagem se não houver destino. Por isso a fila do resumo tem `x-delivery-limit` (`Messaging:DeliveryLimit`, 20) e dead-letter `at-least-once` para a exchange `{prefixo}.dead`, ligada à fila de erro pela chave `error`; a mensagem chega lá com o corpo e os cabeçalhos originais, e o reprocessamento a devolve. As filas de erro e de rejeitadas têm `x-delivery-limit` = -1, sem limite, para o reprocessamento interrompido nunca descartar nada.
+
+**Por quê**: é o desenho do ADR 12. O `at-least-once` do dead-letter só existe em fila quorum e exige `reject-publish`. O limite de entregas foi acrescentado depois de uma revisão externa do plano.
 
 **Descartado**: o plugin de mensagem atrasada (`delayed-message`) e o shovel (dependem de plugin que o teste não pode assumir).
 
@@ -69,7 +71,7 @@ Com as três esperas padrão, um evento é tentado quatro vezes antes de ir para
 
 ## R7. Mensagem rejeitada, sem o corpo
 
-**Decisão**: a cópia para `rejected` leva corpo vazio e os headers `x-reject-reason` (um código da lista fechada: `json_invalido`, `nao_e_objeto`, `corpo_grande_demais`, `campo_ausente`, `campo_a_mais`, `campo_repetido`, `valor_invalido`, `tipo_desconhecido`), `x-rejected-at` (UTC), `message-id` e `type`. O `message-id` só é copiado se casar com `^[A-Za-z0-9-]{1,64}$`; senão o Worker grava um identificador novo. O `type` só é copiado se casar com `^[A-Za-z]{1,40}$`; senão grava `unknown`. O motivo é sempre um código da lista fechada e nunca cita valor nem nome de campo: o nome de um campo a mais também vem de fora e poderia carregar um dado pessoal.
+**Decisão**: a cópia para `rejected` leva corpo vazio e os headers `x-reject-reason` (um código da lista fechada: `json_invalido`, `nao_e_objeto`, `corpo_grande_demais`, `campo_ausente`, `campo_a_mais`, `campo_repetido`, `valor_invalido`, `tipo_desconhecido`), `x-rejected-at` (UTC), `message-id` e `type`. O `message-id` só é copiado se for um GUID; senão o Worker grava um GUID novo. O `type` só é copiado se for `DocumentReceived`; senão grava `unknown`. A primeira versão desta decisão aceitava qualquer texto alfanumérico, e a revisão externa apontou que os 11 dígitos de um CPF passariam. O motivo é sempre um código da lista fechada e nunca cita valor nem nome de campo: o nome de um campo a mais também vem de fora e poderia carregar um dado pessoal.
 
 **Por quê**: ADR 12 e constitution III. O identificador e o tipo também vêm de fora, então só passam se tiverem o formato esperado.
 
@@ -77,13 +79,13 @@ Com as três esperas padrão, um evento é tentado quatro vezes antes de ir para
 
 **Decisão**: numa transação, `INSERT INTO summarized_documents (document_id) VALUES (@id) ON CONFLICT DO NOTHING`. Se nenhuma linha foi inserida, o evento é repetido e nada mais acontece. Se foi inserida, `INSERT INTO daily_summaries (...) VALUES (...) ON CONFLICT (day, type, issuer_uf) DO UPDATE SET document_count = daily_summaries.document_count + 1, total_amount = daily_summaries.total_amount + EXCLUDED.total_amount`, e commit. A unicidade é pelo documento, não pela mensagem.
 
-**Por quê**: o `ON CONFLICT DO UPDATE` com expressão soma de forma atômica, sem ler e regravar, então eventos simultâneos do mesmo dia não se sobrescrevem. A inbox e a soma na mesma transação fazem as duas mudanças ou nenhuma.
+**Por quê**: o `ON CONFLICT DO UPDATE` com expressão soma de forma atômica, sem ler e regravar, então eventos simultâneos do mesmo dia não se sobrescrevem. O valor é `numeric(28,2)`: até 26 inteiros e 2 decimais cabem exatos no `decimal` do .NET, então nada se arredonda entre o banco e o JSON. A inbox e a soma na mesma transação fazem as duas mudanças ou nenhuma.
 
 **Descartado**: ler e regravar com versão (conflitos e repetição); trigger no banco (esconde a regra); limpar a inbox (ADR 11 manda não limpar).
 
 ## R9. Consulta do resumo
 
-**Decisão**: `GET /api/summaries?date=AAAA-MM-DD`, com `documents:read`, devolve as linhas do dia ordenadas por tipo e UF, a quantidade e o valor total do dia. Dia sem documentos: 200 com lista vazia e totais zero. `date` ausente ou fora do formato: 400 com `errors` por parâmetro, sem o valor. A leitura usa projeção sem rastreamento.
+**Decisão**: `GET /api/summaries?date=AAAA-MM-DD`, com o filtro opcional `issuerUf`, com `documents:read`, devolve as linhas do dia ordenadas por tipo e UF, a quantidade e o valor total do dia. Dia sem documentos: 200 com lista vazia e totais zero. `date` ausente ou fora do formato: 400 com `errors` por parâmetro, sem o valor. A leitura usa projeção sem rastreamento.
 
 **Por quê**: ADR 11 e arquitetura. A linha do dia, tipo e UF é chave primária, então o dia inteiro é uma varredura de poucas linhas.
 

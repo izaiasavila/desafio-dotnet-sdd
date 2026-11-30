@@ -17,6 +17,7 @@
   - _Achado do agente: lacuna real. A cópia de uma mensagem válida repetia "os headers originais", e um cabeçalho de fora poderia carregar um dado pessoal. FR-014 e o contrato de mensageria passaram a copiar só os cabeçalhos conhecidos e a descartar o resto._
 - [ ] CHK003 A regra de copiar o identificador e o tipo só se estiverem no formato esperado vale para toda cópia (espera, erro e rejeitadas), e não só para a rejeitada? [Consistency, Spec §FR-017]
   - _Achado do agente: FR-017 falava só da rejeitada. Passou a valer para qualquer cópia._
+  - _Revisão externa (Codex): o formato livre (`^[A-Za-z0-9-]{1,64}$` e `^[A-Za-z]{1,40}$`) aceitava os dígitos de um CPF e um nome próprio. FR-017 passou a copiar só um GUID e só `DocumentReceived`._
 - [ ] CHK004 O motivo da rejeição é um código de uma lista fechada, sem nome de campo nem valor, mesmo quando o campo a mais vem de fora? [Clarity, Spec §FR-016]
   - _Achado do agente: a pesquisa dizia "o nome do campo, quando útil", e o nome de um campo a mais também vem de fora. Retirado: só o código._
 - [ ] CHK005 O tamanho máximo do corpo de uma mensagem está definido nos requisitos, e não só no plano? [Gap, Spec §FR-016]
@@ -72,6 +73,13 @@
 - [ ] CHK033 O resumo não traz dado pessoal, e isso é uma propriedade verificável do que se grava? [Measurability, Spec §FR-006, Key Entities]
 - [ ] CHK034 A independência da API do broker e do Worker é um requisito verificável, e não só uma intenção? [Measurability, Spec §FR-005]
 - [ ] CHK035 O requisito de a API e o Worker aplicarem cada migration uma vez, subindo juntos, é mensurável? [Measurability, Spec §FR-024]
+
+## Achados da revisão externa
+
+- [ ] CHK036 Está definido o destino de uma mensagem que estoura o limite de entregas do broker, para ela não ser descartada depois de quedas repetidas? [Gap, Spec §FR-030]
+  - _Revisão externa (Codex): lacuna real. Só as esperas tinham dead-letter. FR-030 manda a mensagem para a fila de erro e tira o limite das filas de erro e de rejeitadas._
+- [ ] CHK037 O valor do resumo tem um limite que cabe exato em todas as camadas (banco, soma, leitura e JSON)? [Gap, Spec §FR-010]
+  - _Revisão externa (Codex): lacuna real. `numeric(38,2)` não cabe no `decimal` do .NET. FR-010 fixa 26 inteiros e 2 decimais._
 
 ## Notas
 

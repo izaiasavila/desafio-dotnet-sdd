@@ -85,7 +85,8 @@ Quem tem o escopo de leitura consulta pela API o resumo de um dia: para cada tip
 
 1. **Dado** um dia com documentos somados, **quando** quem tem `documents:read` consulta esse dia, **então** a resposta é 200 com uma linha por tipo e UF, com a quantidade e o valor total de cada, e o total do dia.
 2. **Dado** um dia sem nenhum documento, **quando** é consultado, **então** a resposta é 200 com a lista vazia e totais zero.
-3. **Dado** uma data ausente ou fora do formato, **quando** a consulta chega, **então** a resposta é 400 com o motivo, sem citar o valor.
+3. **Dado** uma data ausente ou fora do formato, ou uma UF desconhecida, **quando** a consulta chega, **então** a resposta é 400 com o motivo, sem citar o valor.
+5. **Dado** o filtro opcional de UF do emitente, **quando** a consulta chega, **então** só as linhas daquela UF voltam, e o total do dia é o dessas linhas.
 4. **Dado** um pedido sem token ou sem o escopo de leitura, **quando** chega, **então** a resposta é 401 ou 403, e nada é lido.
 
 ---
@@ -178,14 +179,14 @@ Requisitos funcionais.
 - **FR-007**: A soma de um documento no resumo e o registro dele como somado DEVEM acontecer juntos ou nenhum dos dois, e a mensagem só DEVE ser confirmada ao broker depois disso (origem: ADR 11)
 - **FR-008**: O mesmo documento DEVE somar uma vez só, qualquer que seja o número de vezes que o evento chegue (repetição do broker, nova publicação do outbox ou volta da fila de erro), e o registro de documentos já somados DEVE guardar só o identificador do documento e NÃO DEVE ser limpo (origem: R7, ADR 11)
 - **FR-009**: Eventos do mesmo dia, tipo e UF processados ao mesmo tempo NÃO DEVEM perder nenhuma soma (origem: ADR 11, arquitetura: Concorrência e integridade)
-- **FR-010**: O resumo NÃO DEVE diminuir quando um documento é excluído, e o total do dia DEVE comportar a soma de qualquer volume que a API aceite num dia (origem: ADR 11, arquitetura: Dados guardados)
-- **FR-011**: A API DEVE responder o resumo de um dia a quem tem o escopo de leitura, com uma linha por tipo e UF (quantidade e valor total) e o total do dia, e 200 com a lista vazia e totais zero para um dia sem documentos (origem: R3, arquitetura: Contrato público)
-- **FR-012**: A consulta do resumo DEVE exigir a data no formato `AAAA-MM-DD`, e uma data ausente ou fora do formato DEVE responder 400 com o motivo, sem citar o valor; sem token DEVE responder 401 e sem o escopo, 403 (origem: ADR 13, ADR 16)
+- **FR-010**: O resumo NÃO DEVE diminuir quando um documento é excluído, e o valor total de cada linha e do dia DEVE ser exato de ponta a ponta (gravado, somado, lido e respondido) até 26 dígitos inteiros e 2 decimais; esse é o limite de negócio do resumo, que comporta a soma de qualquer volume diário que a API aceite (origem: ADR 11, arquitetura: Dados guardados)
+- **FR-011**: A API DEVE responder o resumo de um dia a quem tem o escopo de leitura, com uma linha por tipo e UF (quantidade e valor total) e o total do dia, e DEVE aceitar o filtro opcional da UF do emitente, que limita as linhas e o total a essa UF, e 200 com a lista vazia e totais zero para um dia sem documentos (origem: R3, arquitetura: Contrato público)
+- **FR-012**: A consulta do resumo DEVE exigir a data no formato `AAAA-MM-DD`, e uma data ausente ou fora do formato, ou uma UF fora das 27, DEVE responder 400 com o motivo, sem citar o valor; sem token DEVE responder 401 e sem o escopo, 403 (origem: ADR 13, ADR 16)
 - **FR-013**: Uma falha no processamento de um evento válido DEVE levá-lo a uma espera crescente (10 segundos, 1 minuto e 5 minutos por padrão, configuráveis) e depois de volta ao fluxo, sem descartá-lo e sem devolvê-lo à fila na hora; o evento é tentado uma vez e mais uma depois de cada espera (quatro tentativas com as esperas padrão) (origem: R8, ADR 12)
 - **FR-014**: Esgotadas as esperas, o evento DEVE ir para a fila de erro com o corpo original, o contador de tentativas e só os cabeçalhos conhecidos (identificador, tipo, tipo de conteúdo e contador), e toda cópia para espera ou erro DEVE descartar qualquer outro cabeçalho que a mensagem tenha trazido (origem: R8, R6, ADR 10, ADR 12)
 - **FR-015**: A mensagem original só DEVE ser confirmada depois que o broker confirmar a publicação da cópia, e sem retorno por falta de rota; sem as duas condições, a original DEVE voltar para a fila (origem: ADR 12)
 - **FR-016**: Uma mensagem fora do contrato (JSON inválido, campo faltando ou a mais, tipo desconhecido, valor fora do formato, corpo acima de 4 KiB) DEVE ir direto para a fila de erro, sem esperas e sem o corpo, só com o identificador, o tipo, o motivo (um código de uma lista fechada, sem nome de campo nem valor) e o momento (origem: R8, ADR 10, ADR 12)
-- **FR-017**: O Worker só DEVE copiar o identificador e o tipo de uma mensagem para qualquer cópia (rejeitada, espera ou erro) se estiverem no formato esperado; senão DEVE gravar os seus próprios valores (origem: ADR 12)
+- **FR-017**: Em qualquer cópia (rejeitada, espera ou erro), o Worker só DEVE copiar o identificador da mensagem se ele for um GUID, e o tipo só se for `DocumentReceived`; senão DEVE gravar um identificador próprio e o tipo `unknown`. Um identificador ou tipo livre, mesmo só com letras e dígitos, pode ser um CPF ou um nome (origem: ADR 10, ADR 12)
 - **FR-018**: O reprocessamento DEVE ser pedido por um modo de execução do Worker, que termina quando acaba, e não por um endpoint da API, e DEVE mover de volta para o fluxo do resumo só os eventos válidos que esgotaram as tentativas, e as mensagens rejeitadas por contrato DEVEM ficar na fila de erro (origem: ADR 12)
 - **FR-019**: O reprocessamento NÃO DEVE perder mensagem se for interrompido, e um evento reprocessado que já foi somado NÃO DEVE alterar o resumo (origem: ADR 11, ADR 12)
 - **FR-020**: Só o consumo DEVE tentar de novo: o acesso ao banco NÃO DEVE repetir por conta própria, para as tentativas não se multiplicarem (origem: ADR 12)
@@ -193,11 +194,12 @@ Requisitos funcionais.
 - **FR-022**: O Worker DEVE expor um endereço de vivo, que responde 200 enquanto o processo roda sem testar dependências, e um de pronto, que testa o banco e a conexão com o broker e responde 503 se qualquer um falhar, ambos anônimos, só com o estado e em texto simples (origem: ADR 20)
 - **FR-023**: O Worker DEVE validar a configuração na subida e terminar com a mensagem `Configuração inválida: <chave>: <regra>`, sem o valor, quando uma chave estiver ausente ou inválida; a falta do broker NÃO DEVE contar como configuração inválida (origem: ADR 18)
 - **FR-024**: A API e o Worker subindo juntos sobre um banco vazio DEVEM aplicar cada migration uma vez só, sem falha em nenhum dos dois (origem: ADR 4, arquitetura: Concorrência e integridade)
-- **FR-025**: Nenhuma fila, inclusive a de espera e a de erro, e nenhum log do Worker DEVEM conter CPF, CNPJ, chave de acesso, nome, endereço, chave de cifra, a URI de conexão com o broker ou corpo de mensagem rejeitada; o log só DEVE trazer identificadores, o motivo da rejeição, contadores e durações (origem: R6, ADR 10, ADR 12)
+- **FR-025**: Nada do que o Worker publica (esperas, erro e rejeitadas) e nada do que ele registra em log DEVE conter CPF, CNPJ, chave de acesso, nome, endereço, chave de cifra, a URI de conexão com o broker ou corpo de mensagem rejeitada; o log só DEVE trazer identificadores, o motivo da rejeição, contadores e durações (origem: R6, ADR 10, ADR 12)
 - **FR-026**: A mensagem DEVE sobreviver à reinicialização do Worker, tanto a que espera quanto a que está na fila de erro (origem: R8, ADR 12)
 - **FR-027**: O Worker DEVE ser um processo próprio, com a mesma versão e o mesmo contrato do evento que a API, publicados juntos (origem: arquitetura: Visão geral, ADR 11)
 - **FR-028**: As cinco camadas e a regra de que a API e o Worker não se referenciam DEVEM continuar valendo e conferidas por teste de arquitetura (origem: O2, arquitetura: Camadas)
 - **FR-029**: A documentação DEVE trazer como subir e usar o Worker, a consulta do resumo com exemplo de requisição e resposta, e como reprocessar a fila de erro (origem: R9)
+- **FR-030**: Uma mensagem que esgota o limite de entregas do broker na fila do resumo (por exemplo, depois de quedas repetidas do Worker com a mensagem sem confirmação) DEVE ir para a fila de erro, de onde o reprocessamento a devolve, e NÃO DEVE ser descartada; as filas de erro e de rejeitadas NÃO DEVEM ter limite de entregas (origem: R8, ADR 12)
 
 ### Key Entities *(include if feature involves data)*
 
@@ -226,7 +228,7 @@ Resultados mensuráveis.
 - **SC-005**: Com o broker fora do ar na subida, o Worker conecta e publica os eventos pendentes em até 30 segundos depois que o broker volta, sem intervenção.
 - **SC-006**: Um evento cuja falha não passa chega à fila de erro depois de esgotar as esperas configuradas, em 100% dos casos testados, com esperas encurtadas no teste.
 - **SC-007**: Todas as mensagens rejeitadas por contrato do catálogo de teste chegam à fila de erro sem o corpo, e nenhuma volta no reprocessamento.
-- **SC-008**: Nenhuma fila nem log do Worker, depois de um fluxo completo com documentos de pessoa física, contém o CPF, o CNPJ, a chave de acesso ou o corpo de uma mensagem rejeitada.
+- **SC-008**: Depois de um fluxo completo com documentos de pessoa física e mensagens inválidas, nada do que o Worker publicou (esperas, erro e rejeitadas) nem nada do que ele registrou contém o CPF, o CNPJ, a chave de acesso ou o corpo de uma mensagem rejeitada.
 - **SC-009**: Com o banco ou o broker fora do ar, o endereço de pronto responde 503 em até 5 segundos, e o de vivo continua em 200.
 - **SC-010**: O resumo de um dia responde dentro do limite de desempenho de `docs/arquitetura.md`, medido na 005.
 
@@ -241,6 +243,8 @@ Premissas.
 - O Worker publica e consome sempre juntos, no mesmo processo. Mais capacidade vem de rodar mais Workers.
 - A fila de erro não tem alarme nem painel próprio: quem opera a consulta pelo painel do broker. Um alarme fica como melhoria (ADR 12).
 - Uma falha que dura mais que a soma das esperas deixa o evento na fila de erro até alguém reprocessar.
+- Não há compromisso de compatibilidade com outra implementação do desafio: os nomes de parâmetros, o formato do resumo e as filas seguem esta spec e `docs/arquitetura.md`.
+- A garantia de não haver dado pessoal vale para o que o Worker publica e registra. O que chega à fila de entrada depende de quem tem acesso ao broker (premissa abaixo).
 - Esta feature não muda o contrato do evento, o upload nem a gerência de documentos da 002 e da 003.
 - Um documento excluído continua no resumo, porque o resumo conta documentos recebidos (ADR 11).
 - Não há retry no acesso ao banco, nem fila de erro para os eventos pendentes do outbox: o broker fora do ar é o único motivo esperado para um evento ficar pendente (ADR 9).
