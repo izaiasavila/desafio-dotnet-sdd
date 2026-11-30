@@ -131,6 +131,20 @@ public sealed class BrokerProbe : IAsyncDisposable
                 $"{{\"documentId\":\"{documentId}\",\"type\":\"{type}\",\"issueDate\":\"{issueDate}\",\"issuerUf\":\"{issuerUf}\",\"totalAmount\":{totalAmount}}}")),
             messageId ?? Guid.NewGuid().ToString());
 
+    public string ProbeQueue => $"{_prefix}.probe";
+
+    /// <summary>
+    /// Declara a exchange dos eventos (com os mesmos argumentos do Worker) e uma fila só do teste ligada a ela,
+    /// que recebe uma cópia de cada evento publicado, mesmo com o consumidor do resumo rodando.
+    /// </summary>
+    public async Task DeclareProbeAsync()
+    {
+        await using var channel = await _connection.CreateChannelAsync();
+        await channel.ExchangeDeclareAsync(EventsExchange, ExchangeType.Direct, durable: true);
+        await channel.QueueDeclareAsync(ProbeQueue, durable: true, exclusive: false, autoDelete: false);
+        await channel.QueueBindAsync(ProbeQueue, EventsExchange, "document.received");
+    }
+
     /// <summary>Desliga a fila do resumo da exchange: os eventos publicados depois não têm rota.</summary>
     public async Task UnbindSummaryAsync()
     {

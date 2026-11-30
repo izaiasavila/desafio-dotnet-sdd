@@ -1,3 +1,9 @@
+using System.Globalization;
+using FiscalDocuments.Application;
+using FiscalDocuments.Infrastructure;
+using FiscalDocuments.Infrastructure.Messaging;
+using FiscalDocuments.Worker.Services;
+
 namespace FiscalDocuments.Worker;
 
 /// <summary>
@@ -6,10 +12,24 @@ namespace FiscalDocuments.Worker;
 /// </summary>
 public static class WorkerHost
 {
+    public const int DefaultHealthPort = 5090;
+
     public static WebApplication Build(string[] args, Action<WebApplicationBuilder>? configure = null)
     {
         var builder = WebApplication.CreateBuilder(args);
         configure?.Invoke(builder);
+
+        var port = builder.Configuration.GetValue<int?>("Worker:Health:Port") ?? DefaultHealthPort;
+        builder.WebHost.UseUrls(string.Create(CultureInfo.InvariantCulture, $"http://0.0.0.0:{port}"));
+
+        builder.Services.AddApplication(FiscalDocuments.Application.DependencyInjection.IsWorkerUseCase);
+        builder.Services.AddPersistence(builder.Configuration);
+        builder.Services.AddMessaging(builder.Configuration);
+
+        // A ordem importa: as migrations terminam antes de os outros serviços começarem.
+        builder.Services.AddHostedService<MigrationsHostedService>();
+        builder.Services.AddHostedService<OutboxPublisherService>();
+        builder.Services.AddHostedService<OutboxCleanupService>();
 
         return builder.Build();
     }

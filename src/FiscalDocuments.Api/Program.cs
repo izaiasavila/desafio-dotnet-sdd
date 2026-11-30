@@ -12,7 +12,7 @@ using FiscalDocuments.Infrastructure.Health;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddFiscalConfiguration();
-builder.Services.AddApplication();
+builder.Services.AddApplication(FiscalDocuments.Application.DependencyInjection.IsApiUseCase);
 builder.Services.AddPersistence(builder.Configuration);
 builder.Services.AddDocumentProtection(builder.Configuration);
 builder.Services.AddEndpointGroup<DocumentEndpoints>();

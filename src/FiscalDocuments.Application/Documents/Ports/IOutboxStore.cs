@@ -30,3 +30,21 @@ public interface IEventPublisher
     /// <summary>Publica e só volta depois da confirmação do broker. Lança exceção se o broker recusar ou não tiver rota.</summary>
     Task PublishAsync(PendingEvent pending, CancellationToken cancellationToken);
 }
+
+/// <summary>O broker recusou, não confirmou ou não tinha rota para a publicação. O evento continua pendente.</summary>
+public sealed class PublishFailedException : Exception
+{
+    public PublishFailedException()
+    {
+    }
+
+    public PublishFailedException(string message)
+        : base(message)
+    {
+    }
+
+    public PublishFailedException(string message, Exception innerException)
+        : base(message, innerException)
+    {
+    }
+}
