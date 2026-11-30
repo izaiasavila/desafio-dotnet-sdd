@@ -10,3 +10,5 @@
 005/FR-019 | grep -q "pertence ao banco" README.md && grep -q "quebra a detecção de reenvios" README.md
 005/FR-020 | test "$(grep -cE '^ *- "127\.0\.0\.1:' docker-compose.yml)" = 3 && ! grep -qE '^ *- "\$\{' docker-compose.yml
 005/FR-021 | grep -qi "só o Worker usa o RabbitMQ" README.md && grep -q "docs/adr/0004" README.md && grep -q "tests/load/rodar.sh" README.md
+005/FR-024 | grep -q "grafana/k6:1.4.2" docs/dependencias.md && grep -q "postgres:17.12-alpine" docs/dependencias.md && grep -q "rabbitmq:4.4.1-management-alpine" docs/dependencias.md && grep -q "AGPL-3.0" docs/dependencias.md
+005/FR-025 | grep -q "Nenhum pacote vulnerável" specs/005-qualidade-e-performance/evidencias/auditoria.txt && grep -q "DependencyPolicyTests" specs/005-qualidade-e-performance/evidencias/auditoria.txt

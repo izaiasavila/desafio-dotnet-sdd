@@ -1,0 +1,8 @@
+# Verde da US5 (T049)    Data: 2026-11-30
+Aprovado!  – Com falha:     0, Aprovado:   408, Ignorado:     0, Total:   408, Duração: 3 s - FiscalDocuments.UnitTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:    28, Ignorado:     0, Total:    28, Duração: 124 ms - FiscalDocuments.ArchitectureTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   256, Ignorado:     0, Total:   256, Duração: 1 m 53 s - FiscalDocuments.IntegrationTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   256, Ignorado:     0, Total:   256, Duração: 1 m 47 s - FiscalDocuments.IntegrationTests.dll (net10.0)
+# Auditoria completa (dotnet run tools/rastreabilidade.cs -- --executar-verificacoes):
+134 requisitos, 134 com evidência
+# Três verificações antigas foram atualizadas para a estrutura nova do README (001/FR-015, 003/FR-025 e 004/FR-029): o PR #6 trocou os títulos que elas procuravam, e eu não tinha rodado a auditoria completa nele. Os requisitos não mudaram; o PR lista as três.

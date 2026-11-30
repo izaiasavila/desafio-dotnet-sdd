@@ -41,3 +41,7 @@ O comando roda na raiz do repositório e passa se sair com código 0.
 | identificador sem o número da feature | `FR-012: identificador sem feature` |
 
 Saída: uma linha por problema e um resumo `N requisitos, M com evidência`. Código de saída 0 se não houve problema.
+
+## Alterado pela 005: a matriz
+
+`--matriz` escreve `docs/matriz-requisitos.md`, a matriz requisito → prova (testes, scripts de carga e verificações declaradas que citam cada requisito), sem data nem nome de máquina e em ordem fixa. No modo normal, se esse arquivo existe e difere do que o código atual gera, a auditoria falha com `docs/matriz-requisitos.md desatualizada: rode "dotnet run tools/rastreabilidade.cs -- --matriz"`. O formato está em `specs/005-qualidade-e-performance/contracts/matriz.md`.
