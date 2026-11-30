@@ -75,7 +75,7 @@ O último turno de uma sessão não tem espera depois dele.
 **Decisão**: três testes em `tests/FiscalDocuments.ArchitectureTests`, que já leem arquivos do repositório:
 
 - `DocumentationLinksTests`: lê os links `[texto](caminho)` de `README.md` e de `docs/estudo-de-caso/*.md`, ignora `http(s)` e e-mail, confere o arquivo e, se há `#âncora`, o título (regra de âncora do GitHub: minúsculas, espaços viram hífen, pontuação sai);
-- `PublicRepositoryTests`: lista os arquivos versionados por `git ls-files` e procura `/Users/`, `/home/<nome>`, `C:\Users\` e endereço de e-mail, com uma lista fechada de permitidos (`noreply@anthropic.com`, `*@users.noreply.github.com`);
+- `PublicRepositoryTests`: lista os arquivos versionados por `git ls-files` e procura o prefixo de pasta pessoal do macOS, do Linux e do Windows e endereço de e-mail, com uma lista fechada de permitidos (`noreply@anthropic.com`, `*@users.noreply.github.com`);
 - `CaseStudyNumbersTests`: todo número entre crases em `leitura.md` existe em `metricas.md`, `metricas-medicao.md` ou nas contagens de `intervencoes.md`.
 
 **Por quê**: FR-005, FR-008, SC-005. A segurança do estudo depende de ninguém ter que lembrar de conferir.

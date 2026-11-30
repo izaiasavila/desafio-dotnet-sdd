@@ -9,7 +9,7 @@
 
 ## Repositório público (`PublicRepositoryTests`)
 
-- Lista os arquivos de `git ls-files` (texto, sem binários) e procura `/Users/`, `/home/` seguido de nome, `C:\Users\` e endereço de e-mail.
+- Lista os arquivos de `git ls-files` (texto, sem binários) e procura o prefixo de pasta pessoal do macOS, do Linux e do Windows e endereço de e-mail.
 - Permitidos: `noreply@anthropic.com` e `*@users.noreply.github.com`.
 - A mensagem da falha diz o arquivo e a linha, sem repetir o texto achado.
 - Os segredos continuam na verificação `001/FR-013`.

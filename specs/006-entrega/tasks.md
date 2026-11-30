@@ -88,13 +88,13 @@ Os arquivos de cada parte estão em `plan.md`, seção "Project Structure". Os t
 
 ### Testes da história (obrigatórios, antes do código)
 
-- [ ] T013 [P] [US1] Em `tests/FiscalDocuments.ArchitectureTests/DocumentationLinksTests.cs`, testes de links per `contracts/documentacao.md`: todo link relativo de `README.md` e de `docs/estudo-de-caso/*.md` leva a arquivo ou pasta que existe, e a âncora, a um título que existe (regra de âncora do GitHub); link `http`, `https` e `mailto` é ignorado; a falha lista arquivo e linha; um arquivo de exemplo com um link quebrado e uma âncora quebrada prova que o teste falha (cobre FR-005, SC-002)
-- [ ] T014 [US1] Rodar T013 e confirmar o que falha ou passa hoje, guardando em `evidencias/us1-vermelho.txt`; anotar os links quebrados que existirem
+- [X] T013 [P] [US1] Em `tests/FiscalDocuments.ArchitectureTests/DocumentationLinksTests.cs`, testes de links per `contracts/documentacao.md`: todo link relativo de `README.md` e de `docs/estudo-de-caso/*.md` leva a arquivo ou pasta que existe, e a âncora, a um título que existe (regra de âncora do GitHub); link `http`, `https` e `mailto` é ignorado; a falha lista arquivo e linha; um arquivo de exemplo com um link quebrado e uma âncora quebrada prova que o teste falha (cobre FR-005, SC-002)
+- [X] T014 [US1] Rodar T013 e confirmar o que falha ou passa hoje, guardando em `evidencias/us1-vermelho.txt`; anotar os links quebrados que existirem
 
 ### Implementação da história
 
-- [ ] T015 [US1] Corrigir os links e âncoras quebrados que T014 achar, sem alterar o teste, e fechar o README: as quatro seções com esses nomes e nessa ordem, o aviso de que o Docker é opcional no começo e a lista de pré-requisitos (`openssl`, `curl`, `python3`, SDK, PostgreSQL, RabbitMQ) num lugar só (cobre FR-001, FR-002, FR-004, FR-005)
-- [ ] T016 [US1] Perguntar à pessoa, por diálogo, se pode instalar na máquina o PostgreSQL 17 e o RabbitMQ 4 (por exemplo `brew install postgresql@17 rabbitmq`) para verificar o caminho sem Docker; sem a autorização, seguir para T018 e registrar o motivo (cobre FR-003)
+- [X] T015 [US1] Corrigir os links e âncoras quebrados que T014 achar, sem alterar o teste, e fechar o README: as quatro seções com esses nomes e nessa ordem, o aviso de que o Docker é opcional no começo e a lista de pré-requisitos (`openssl`, `curl`, `python3`, SDK, PostgreSQL, RabbitMQ) num lugar só (cobre FR-001, FR-002, FR-004, FR-005)
+- [X] T016 [US1] Perguntar à pessoa, por diálogo, se pode instalar na máquina o PostgreSQL 17 e o RabbitMQ 4 (por exemplo `brew install postgresql@17 rabbitmq`) para verificar o caminho sem Docker; sem a autorização, seguir para T018 e registrar o motivo (cobre FR-003)
 - [ ] T017 [US1] Com a autorização de T016, seguir o caminho "sem Docker" do README num clone novo sob `/Users` (sem os `user-secrets` da máquina), com os serviços nativos: criar o banco, subir a API e o Worker, enviar, consultar, ver o resumo e rodar `dotnet test` com as variáveis `FISCAL_TESTS_*`; guardar a saída em `evidencias/readme-sem-docker.txt` e parar e desinstalar o que foi instalado se a pessoa quiser (cobre FR-003, SC-001)
 - [ ] T018 [US1] Seguir o caminho "com Docker" do README num clone novo sob `/Users`, com o Compose de desenvolvimento parado, até a carga reduzida, e guardar a saída em `evidencias/readme-com-docker.txt`; se T017 não pôde ser feito, escrever em `evidencias/readme-sem-docker.txt` o que foi conferido (a suíte contra instâncias fora do Compose) e o que ficou sem verificação, sem dar o caminho por conferido (cobre FR-003, SC-001)
 - [ ] T019 [US1] Rodar T013 até passar e a suíte inteira, e guardar o verde em `evidencias/us1-verde.txt`, mais três rodadas seguidas
@@ -109,15 +109,15 @@ Os arquivos de cada parte estão em `plan.md`, seção "Project Structure". Os t
 
 ### Testes da história (obrigatórios, antes do código)
 
-- [ ] T020 [P] [US4] Em `tests/FiscalDocuments.ArchitectureTests/PublicRepositoryTests.cs`, a varredura de `git ls-files` (só texto) por `/Users/`, `/home/<nome>`, `C:\Users\` e endereço de e-mail, com `noreply@anthropic.com` e `*@users.noreply.github.com` permitidos, e a falha que diz arquivo e linha sem repetir o texto achado; um arquivo de exemplo com um caminho de máquina prova que a varredura acha (cobre FR-008, SC-006)
-- [ ] T021 [P] [US4] Em `tests/FiscalDocuments.ArchitectureTests/RoadmapAlignmentTests.cs`, conferir que cada item da tabela "Fora do escopo" do `ROADMAP.md` aparece na seção "Possíveis melhorias com mais tempo" do README com o ADR do ROADMAP, e que o README e o ROADMAP não têm etapa 001 a 006 fora de "feito" (esta parte fica vermelha até a T030) (cobre FR-006, FR-007, SC-007)
-- [ ] T022 [US4] Rodar T020 e T021 e confirmar o que falha, guardando em `evidencias/us4-vermelho.txt`; anotar os arquivos com caminho de máquina ou e-mail que a varredura achar
+- [X] T020 [P] [US4] Em `tests/FiscalDocuments.ArchitectureTests/PublicRepositoryTests.cs`, a varredura de `git ls-files` (só texto) pelo prefixo de pasta pessoal do macOS, do Linux e do Windows e por endereço de e-mail, com `noreply@anthropic.com` e `*@users.noreply.github.com` permitidos, e a falha que diz arquivo e linha sem repetir o texto achado; um arquivo de exemplo com um caminho de máquina prova que a varredura acha (cobre FR-008, SC-006)
+- [X] T021 [P] [US4] Em `tests/FiscalDocuments.ArchitectureTests/RoadmapAlignmentTests.cs`, conferir que cada item da tabela "Fora do escopo" do `ROADMAP.md` aparece na seção "Possíveis melhorias com mais tempo" do README com o ADR do ROADMAP, e que o README e o ROADMAP não têm etapa 001 a 006 fora de "feito" (esta parte fica vermelha até a T030) (cobre FR-006, FR-007, SC-007)
+- [X] T022 [US4] Rodar T020 e T021 e confirmar o que falha, guardando em `evidencias/us4-vermelho.txt`; anotar os arquivos com caminho de máquina ou e-mail que a varredura achar
 
 ### Implementação da história
 
-- [ ] T023 [US4] Corrigir cada arquivo versionado que T022 achar com caminho de máquina ou e-mail pessoal (substituir por um marcador genérico ou apagar a linha), sem alterar o teste e sem reescrever o histórico (cobre FR-008)
-- [ ] T024 [US4] Reescrever a seção "Possíveis melhorias com mais tempo" do README per `research.md` R9: cada item de "Fora do escopo" do ROADMAP com o ADR, mais os dois de continuidade (a API criar o banco que não existe e um provedor de identidade real), e nada que as etapas já entregaram (cobre FR-007)
-- [ ] T025 [US4] Rodar T020 e T021 até passarem e a suíte inteira, e guardar o verde em `evidencias/us4-verde.txt`, mais três rodadas seguidas
+- [X] T023 [US4] Corrigir cada arquivo versionado que T022 achar com caminho de máquina ou e-mail pessoal (substituir por um marcador genérico ou apagar a linha), sem alterar o teste e sem reescrever o histórico (cobre FR-008)
+- [X] T024 [US4] Reescrever a seção "Possíveis melhorias com mais tempo" do README per `research.md` R9: cada item de "Fora do escopo" do ROADMAP com o ADR, mais os dois de continuidade (a API criar o banco que não existe e um provedor de identidade real), e nada que as etapas já entregaram (cobre FR-007)
+- [X] T025 [US4] Rodar T020 e T021 até passarem e a suíte inteira, e guardar o verde em `evidencias/us4-verde.txt`, mais três rodadas seguidas
 
 ---
 
@@ -129,13 +129,13 @@ Os arquivos de cada parte estão em `plan.md`, seção "Project Structure". Os t
 
 ### Testes da história (obrigatórios, antes do código)
 
-- [ ] T026 [P] [US3] Em `tests/FiscalDocuments.ArchitectureTests/CaseStudyNumbersTests.cs`, conferir per `contracts/documentacao.md` que todo número entre crases em `docs/estudo-de-caso/leitura.md` existe em `metricas.md`, em `metricas-medicao.md` ou entre as contagens de `intervencoes.md` (linhas e linhas por tipo), que `leitura.md` traz a seção de limites do estudo, e que `metricas.md` não tem "a medir" nem "a contar no PR" (a 006 pode dizer "em andamento"); um arquivo de exemplo com um número inexistente prova que o teste falha (cobre FR-018, FR-019, SC-003, SC-005)
-- [ ] T027 [US3] Rodar T026 e confirmar que falha (a leitura ainda não existe), guardando em `evidencias/us3-vermelho.txt`
+- [X] T026 [P] [US3] Em `tests/FiscalDocuments.ArchitectureTests/CaseStudyNumbersTests.cs`, conferir per `contracts/documentacao.md` que todo número entre crases em `docs/estudo-de-caso/leitura.md` existe em `metricas.md`, em `metricas-medicao.md` ou entre as contagens de `intervencoes.md` (linhas e linhas por tipo), que `leitura.md` traz a seção de limites do estudo, e que `metricas.md` não tem "a medir" nem "a contar no PR" (a 006 pode dizer "em andamento"); um arquivo de exemplo com um número inexistente prova que o teste falha (cobre FR-018, FR-019, SC-003, SC-005)
+- [X] T027 [US3] Rodar T026 e confirmar que falha (a leitura ainda não existe), guardando em `evidencias/us3-vermelho.txt`
 
 ### Implementação da história
 
-- [ ] T028 [US3] Escrever `docs/estudo-de-caso/leitura.md`: por feature (000 a 006), o que o agente entregou (requisitos, testes, ADRs), o retrabalho (falhas pegas, tarefas do converge, erros do agente) e a intervenção humana (gates, correções de instrução, decisões, agrupadas por tipo como em `intervencoes.md`), com cada número entre crases e a fonte ao lado, mais a seção "O que este estudo não consegue dizer" (cobre FR-018, FR-019)
-- [ ] T029 [US3] Rodar T026 até passar e a suíte inteira, e guardar o verde em `evidencias/us3-verde.txt`, mais três rodadas seguidas
+- [X] T028 [US3] Escrever `docs/estudo-de-caso/leitura.md`: por feature (000 a 006), o que o agente entregou (requisitos, testes, ADRs), o retrabalho (falhas pegas, tarefas do converge, erros do agente) e a intervenção humana (gates, correções de instrução, decisões, agrupadas por tipo como em `intervencoes.md`), com cada número entre crases e a fonte ao lado, mais a seção "O que este estudo não consegue dizer" (cobre FR-018, FR-019)
+- [X] T029 [US3] Rodar T026 até passar e a suíte inteira, e guardar o verde em `evidencias/us3-verde.txt`, mais três rodadas seguidas
 
 ---
 
@@ -143,8 +143,8 @@ Os arquivos de cada parte estão em `plan.md`, seção "Project Structure". Os t
 
 **Objetivo**: status, registros e verificações declaradas
 
-- [ ] T030 [P] Atualizar o `ROADMAP.md` e a tabela e o texto da seção Situação do `README.md` para as etapas 001 a 006 como feitas, sem aviso de defeito corrigido, e acrescentar o link da leitura do estudo de caso e da medição (cobre FR-006)
-- [ ] T031 [P] Criar `specs/006-entrega/verificacoes.txt` com as linhas dos requisitos que não cabem num teste: FR-001 (as quatro seções do README na ordem), FR-002 (o aviso de Docker opcional no começo), FR-003 (as evidências do README com e sem Docker existem), FR-004 (os pré-requisitos no README), FR-006 (as seis etapas como feitas no ROADMAP e no README), FR-010 (as definições na medição), FR-013 e FR-015 (as opções do script no contrato), FR-020 (as intervenções e os prompts até a 006)
+- [X] T030 [P] Atualizar o `ROADMAP.md` e a tabela e o texto da seção Situação do `README.md` para as etapas 001 a 006 como feitas, sem aviso de defeito corrigido, e acrescentar o link da leitura do estudo de caso e da medição (cobre FR-006)
+- [X] T031 [P] Criar `specs/006-entrega/verificacoes.txt` com as linhas dos requisitos que não cabem num teste: FR-001 (as quatro seções do README na ordem), FR-002 (o aviso de Docker opcional no começo), FR-003 (as evidências do README com e sem Docker existem), FR-004 (os pré-requisitos no README), FR-006 (as seis etapas como feitas no ROADMAP e no README), FR-010 (as definições na medição), FR-013 e FR-015 (as opções do script no contrato), FR-020 (as intervenções e os prompts até a 006)
 - [ ] T032 [P] Registrar a 006 no estudo de caso: as intervenções e os prompts da feature, a linha da 006 em `metricas.md` e a atualização da leitura com a 006; como o registro muda as contagens de `intervencoes.md`, rodar T026 de novo e corrigir os números da leitura que mudaram, e repetir isso na validação (cobre FR-020, SC-005)
 - [ ] T033 Executar a validação de `quickstart.md` e guardar as saídas e os tempos em `evidencias/quickstart.txt`
 

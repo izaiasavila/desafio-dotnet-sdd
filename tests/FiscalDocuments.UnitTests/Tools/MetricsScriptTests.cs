@@ -299,7 +299,7 @@ public sealed class MetricsScriptTests
     private void InitializeGitRepository()
     {
         Git("init", "-q", "-b", "main");
-        Git("config", "user.email", "teste@exemplo.invalido");
+        Git("config", "user.email", "teste@users.noreply.github.com");
         Git("config", "user.name", "Teste");
         Git("config", "commit.gpgsign", "false");
         Git("commit", "-q", "--allow-empty", "-m", "inicio");

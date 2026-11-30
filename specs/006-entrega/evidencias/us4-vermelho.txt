@@ -1,0 +1,17 @@
+# US4 (T022)    Data: 2026-11-30
+  Com falha Nenhum_arquivo_versionado_traz_caminho_de_maquina_nem_email_pessoal [173 ms]
+  Com falha As_etapas_001_a_006_estao_feitas_no_ROADMAP_e_no_README [< 1 ms]
+  Com falha Cada_item_de_fora_do_escopo_do_ROADMAP_esta_nas_melhorias_do_README_com_o_adr [1 ms]
+Com falha! – Com falha:     3, Aprovado:     1, Ignorado:     0, Total:     4, Duração: 190 ms - FiscalDocuments.ArchitectureTests.dll (net10.0)
+
+# O que a varredura acha (arquivo e linha, sem o texto):
+specs/005-qualidade-e-performance/evidencias/us1-vermelho.txt:4: caminho da máquina de quem desenvolveu
+specs/005-qualidade-e-performance/evidencias/us1-vermelho.txt:5: caminho da máquina de quem desenvolveu
+specs/005-qualidade-e-performance/evidencias/us1-vermelho.txt:6: caminho da máquina de quem desenvolveu
+specs/005-qualidade-e-performance/evidencias/us1-vermelho.txt:7: caminho da máquina de quem desenvolveu
+specs/006-entrega/contracts/documentacao.md:12: caminho da máquina de quem desenvolveu
+specs/006-entrega/research.md:78: caminho da máquina de quem desenvolveu
+specs/006-entrega/tasks.md:112: caminho da máquina de quem desenvolveu
+tests/FiscalDocuments.UnitTests/Messaging/WorkerSettingsValidatorTests.cs:41: endereço de e-mail
+tests/FiscalDocuments.UnitTests/Messaging/WorkerSettingsValidatorTests.cs:42: endereço de e-mail
+tests/FiscalDocuments.UnitTests/Tools/MetricsScriptTests.cs:302: endereço de e-mail
