@@ -110,7 +110,7 @@ Os arquivos de cada parte estão em `plan.md`, seção "Project Structure". Os t
 ### Testes da história (obrigatórios, antes do código)
 
 - [ ] T020 [P] [US4] Em `tests/FiscalDocuments.ArchitectureTests/PublicRepositoryTests.cs`, a varredura de `git ls-files` (só texto) por `/Users/`, `/home/<nome>`, `C:\Users\` e endereço de e-mail, com `noreply@anthropic.com` e `*@users.noreply.github.com` permitidos, e a falha que diz arquivo e linha sem repetir o texto achado; um arquivo de exemplo com um caminho de máquina prova que a varredura acha (cobre FR-008, SC-006)
-- [ ] T021 [P] [US4] Em `tests/FiscalDocuments.ArchitectureTests/RoadmapAlignmentTests.cs`, conferir que cada item da tabela "Fora do escopo" do `ROADMAP.md` aparece na seção "Possíveis melhorias com mais tempo" do README com o ADR do ROADMAP, e que o README e o ROADMAP não têm etapa 001 a 006 fora de "feito" no fim (este último só na T026) (cobre FR-006, FR-007, SC-007)
+- [ ] T021 [P] [US4] Em `tests/FiscalDocuments.ArchitectureTests/RoadmapAlignmentTests.cs`, conferir que cada item da tabela "Fora do escopo" do `ROADMAP.md` aparece na seção "Possíveis melhorias com mais tempo" do README com o ADR do ROADMAP, e que o README e o ROADMAP não têm etapa 001 a 006 fora de "feito" (esta parte fica vermelha até a T030) (cobre FR-006, FR-007, SC-007)
 - [ ] T022 [US4] Rodar T020 e T021 e confirmar o que falha, guardando em `evidencias/us4-vermelho.txt`; anotar os arquivos com caminho de máquina ou e-mail que a varredura achar
 
 ### Implementação da história
@@ -145,7 +145,7 @@ Os arquivos de cada parte estão em `plan.md`, seção "Project Structure". Os t
 
 - [ ] T030 [P] Atualizar o `ROADMAP.md` e a tabela e o texto da seção Situação do `README.md` para as etapas 001 a 006 como feitas, sem aviso de defeito corrigido, e acrescentar o link da leitura do estudo de caso e da medição (cobre FR-006)
 - [ ] T031 [P] Criar `specs/006-entrega/verificacoes.txt` com as linhas dos requisitos que não cabem num teste: FR-001 (as quatro seções do README na ordem), FR-002 (o aviso de Docker opcional no começo), FR-003 (as evidências do README com e sem Docker existem), FR-004 (os pré-requisitos no README), FR-006 (as seis etapas como feitas no ROADMAP e no README), FR-010 (as definições na medição), FR-013 e FR-015 (as opções do script no contrato), FR-020 (as intervenções e os prompts até a 006)
-- [ ] T032 [P] Registrar a 006 no estudo de caso: as intervenções e os prompts da feature, a linha da 006 em `metricas.md` e a atualização da leitura com a 006 (cobre FR-020)
+- [ ] T032 [P] Registrar a 006 no estudo de caso: as intervenções e os prompts da feature, a linha da 006 em `metricas.md` e a atualização da leitura com a 006; como o registro muda as contagens de `intervencoes.md`, rodar T026 de novo e corrigir os números da leitura que mudaram, e repetir isso na validação (cobre FR-020, SC-005)
 - [ ] T033 Executar a validação de `quickstart.md` e guardar as saídas e os tempos em `evidencias/quickstart.txt`
 
 ---
