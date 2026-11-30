@@ -23,6 +23,16 @@
   com subtítulos `### Session YYYY-MM-DD`. Mantenha esses dois nomes em inglês.
 -->
 
+## Clarifications
+
+### Session 2026-11-30
+
+Decididas pelo agente por delegação da pessoa (gates 1 e 2), com a opção recomendada. A pessoa pode vetar.
+
+- Q: O que conta como erro na taxa de 1% da carga? → A: Toda resposta com status diferente do esperado no cenário (201 no envio, 200 nos demais), além de falha de conexão e tempo esgotado. Um 429 conta como erro, o que mantém verificável a regra de ritmo do envio.
+- Q: Os usuários virtuais das consultas fazem pausa entre um pedido e outro? → A: Não. Cada usuário manda o próximo pedido assim que recebe a resposta, que é o caso mais pesado para o p95. O envio é a exceção, com o ritmo abaixo do limite por cliente (FR-006).
+- Q: A carga passa a ser exigida em todo PR depois da 005? → A: Não. Ela roda na entrega da 005, com a evidência guardada, e depois por quem quiser medir. Não há CI no escopo, e o resultado depende da máquina.
+
 ## User Scenarios & Testing *(mandatory)*
 
 Cenários de usuário e testes. Seção obrigatória.
@@ -139,8 +149,8 @@ Requisitos funcionais.
 
 **Carga**
 
-- **FR-001**: A carga DEVE rodar os cinco cenários da arquitetura (envio, listagem, detalhe, resumo e download do XML), um depois do outro, cada um com 20 usuários virtuais por 30 segundos, com um comando (origem: O1; arquitetura: Limites de desempenho)
-- **FR-002**: A carga DEVE falhar, com código de saída diferente de zero, se o p95 de um cenário passar do limite da arquitetura (envio 100 ms, listagem 200 ms, detalhe 50 ms, resumo 50 ms, download 50 ms) ou se a taxa de erro de um cenário passar de 1%, e DEVE dizer qual cenário e qual limite (arquitetura: Limites de desempenho)
+- **FR-001**: A carga DEVE rodar os cinco cenários da arquitetura (envio, listagem, detalhe, resumo e download do XML), um depois do outro, cada um com 20 usuários virtuais por 30 segundos, com um comando; nas consultas, cada usuário manda o próximo pedido assim que recebe a resposta, sem pausa (origem: O1; arquitetura: Limites de desempenho)
+- **FR-002**: A carga DEVE falhar, com código de saída diferente de zero, se o p95 de um cenário passar do limite da arquitetura (envio 100 ms, listagem 200 ms, detalhe 50 ms, resumo 50 ms, download 50 ms) ou se a taxa de erro de um cenário passar de 1%, e DEVE dizer qual cenário e qual limite; erro é toda resposta com status diferente do esperado no cenário (201 no envio, 200 nos demais), além de falha de conexão e tempo esgotado (arquitetura: Limites de desempenho)
 - **FR-003**: A carga DEVE rodar com a API compilada em Release, o PostgreSQL e o RabbitMQ em contêineres na mesma máquina, duas instâncias da API e dois Workers no ar durante todos os cenários, e pelo menos 100 mil documentos no banco antes do primeiro cenário (arquitetura: Limites de desempenho)
 - **FR-004**: A massa inicial DEVE ser fictícia e reproduzível (a mesma semente gera os mesmos documentos), DEVE ter os três tipos, pelo menos 10 UFs, emitentes e destinatários com CPF e com CNPJ e emissões espalhadas por pelo menos 30 dias, DEVE ter o XML cifrado com as chaves do ambiente de carga para o download funcionar, e NÃO DEVE deixar evento pendente para os Workers
 - **FR-005**: Cada usuário virtual DEVE usar um token próprio, com `sub` próprio e os escopos do cenário, e DEVE ficar sempre na mesma instância da API, com metade dos usuários em cada uma
@@ -208,7 +218,7 @@ Premissas.
 
 - Os limites, as condições e a prova de integridade vêm de `docs/arquitetura.md` (Limites de desempenho). Esta feature define como a massa inicial é carregada e como a carga chega às duas APIs, como a arquitetura pede.
 - A máquina de referência é a de desenvolvimento da pessoa. O resultado vale para ela e é registrado com a descrição dela. Outra máquina pode dar outro número.
-- A carga não entra no `dotnet test`: ela roda por um comando próprio, documentado no README, e a evidência é a saída real dela. A ferramenta de rastreabilidade já reconhece os scripts de carga como prova (constitution, princípio II).
+- A carga não entra no `dotnet test` nem vira exigência dos PRs seguintes: ela roda por um comando próprio, documentado no README, na entrega da 005 e depois por quem quiser medir, e a evidência é a saída real dela. A ferramenta de rastreabilidade já reconhece os scripts de carga como prova (constitution, princípio II).
 - Os tokens da carga são de desenvolvimento, como os da 001. A carga não mede o custo de um provedor de identidade real.
 - O limite de envios é por instância da API (ADR 17). Com cada usuário preso a uma instância, o limite de cada usuário vale como em produção.
 - Os documentos que a carga envia vão para um dia próprio, ausente da massa inicial, para a verificação de integridade comparar o resumo desse dia com os envios aceitos sem contar a massa.
