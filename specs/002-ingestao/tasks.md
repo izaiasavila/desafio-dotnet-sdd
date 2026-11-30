@@ -138,14 +138,14 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 
 ### Testes da User Story 3 (obrigatórios, antes do código)
 
-- [ ] T036 [P] [US3] Teste de integração de proteção em `tests/FiscalDocuments.IntegrationTests/Documents/DataProtectionTests.cs`: nenhuma coluna das três tabelas contém o CPF (varredura de tudo como texto), o XML cifrado decifra idêntico ao enviado pela chave de `key_id`, o conteúdo copiado para outro documento não decifra, a chave com CPF vai mascarada no banco e na resposta e a com CNPJ em claro, e CPF e CNPJ com e sem pontuação geram o mesmo valor de busca; cobre FR-019, FR-021, FR-022, FR-023, SC-004, SC-005
-- [ ] T037 [P] [US3] Teste de integração de privacidade em `tests/FiscalDocuments.IntegrationTests/Documents/LogPrivacyTests.cs`: capturando todos os logs, nenhum envio aceito, recusado, reenviado ou com falha injetada deixa XML, chave de acesso, CPF, CNPJ, nome ou chave de cifra em log ou em corpo de erro; cobre FR-028
-- [ ] T038 [US3] Rodar os testes T036 e T037 e registrar em `specs/002-ingestao/evidencias/us3-vermelho.txt` quais falham e quais já passam, porque a proteção nasceu na fase Foundational e na US1 (princípio II)
+- [X] T036 [P] [US3] Teste de integração de proteção em `tests/FiscalDocuments.IntegrationTests/Documents/DataProtectionTests.cs`: nenhuma coluna das três tabelas contém o CPF (varredura de tudo como texto), o XML cifrado decifra idêntico ao enviado pela chave de `key_id`, o conteúdo copiado para outro documento não decifra, a chave com CPF vai mascarada no banco e na resposta e a com CNPJ em claro, e CPF e CNPJ com e sem pontuação geram o mesmo valor de busca; cobre FR-019, FR-021, FR-022, FR-023, SC-004, SC-005
+- [X] T037 [P] [US3] Teste de integração de privacidade em `tests/FiscalDocuments.IntegrationTests/Documents/LogPrivacyTests.cs`: capturando todos os logs, nenhum envio aceito, recusado, reenviado ou com falha injetada deixa XML, chave de acesso, CPF, CNPJ, nome ou chave de cifra em log ou em corpo de erro; cobre FR-028
+- [X] T038 [US3] Rodar os testes T036 e T037 e registrar em `specs/002-ingestao/evidencias/us3-vermelho.txt` quais falham e quais já passam, porque a proteção nasceu na fase Foundational e na US1 (princípio II)
 
 ### Implementação da User Story 3
 
-- [ ] T039 [US3] Corrigir o que os testes T036 e T037 apontarem em `src/FiscalDocuments.Application/Documents/ReceiveDocument/` e `src/FiscalDocuments.Infrastructure/`, sem acrescentar log que a spec não pede. Se nenhum teste falhar, a tarefa fecha sem alteração, e a saída da T038 é o registro
-- [ ] T040 [US3] Rodar os testes T036 e T037 e confirmar que passam sem alterar nenhum deles
+- [X] T039 [US3] Corrigir o que os testes T036 e T037 apontarem em `src/FiscalDocuments.Application/Documents/ReceiveDocument/` e `src/FiscalDocuments.Infrastructure/`, sem acrescentar log que a spec não pede. Se nenhum teste falhar, a tarefa fecha sem alteração, e a saída da T038 é o registro
+- [X] T040 [US3] Rodar os testes T036 e T037 e confirmar que passam sem alterar nenhum deles
 
 **Checkpoint**: as User Stories 1 a 3 funcionam, cada uma de forma independente
 
