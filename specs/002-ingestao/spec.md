@@ -172,6 +172,8 @@ Casos de borda.
 - Quem tem só o escopo de leitura recebe 403 no envio, e isso não conta no limite.
 - O tipo de conteúdo declarado na parte `file` não é conferido: um XML válido enviado como `application/octet-stream` é aceito, e um arquivo que não é XML responde 422 pelo conteúdo.
 - A codificação do XML é a que o leitor de XML aceitar. O sistema não acrescenta regra própria sobre ela.
+- Token válido sem a claim que identifica o cliente conta numa partição única, compartilhada pelos tokens nessa situação, no limite de envios.
+- Um conteúdo cifrado com uma chave que saiu da configuração não pode ser decifrado. Isso só aparece quando alguém decifra, na 003, que define a resposta.
 - Falta de uma chave que a feature seguinte usará (como a do evento publicado) não impede nada: nada é publicado aqui.
 
 ## Requirements *(mandatory)*
@@ -202,13 +204,13 @@ Requisitos funcionais.
 - **FR-018**: Um arquivo de mais de 1 MiB DEVE responder 413, um envio que não é multipart DEVE responder 415 e um multipart sem o campo `file`, vazio ou com mais de um `file` DEVE responder 400, todos em ProblemDetails (origem: ADR 16)
 - **FR-019**: O XML recebido DEVE ser guardado cifrado, numa estrutura separada dos dados do documento, com a identificação da chave que o cifrou, de modo que decifrado volte idêntico ao arquivo e não decifre se copiado para outro documento (origem: R6, ADR 7)
 - **FR-020**: Os dados do documento (tipo, número, série, UF do emitente, valor, datas, estado inicial `Received`) DEVEM ser guardados fora do XML cifrado, em claro (origem: R2)
-- **FR-021**: O CPF DEVE existir fora do XML cifrado só como valor de busca e forma mascarada, para o emitente, para o segundo participante e dentro da chave de acesso. O CNPJ fica em claro (origem: R6, ADR 8)
+- **FR-021**: O CPF DEVE existir fora do XML cifrado só como valor de busca e forma mascarada, para o emitente, para o segundo participante e dentro da chave de acesso. A forma mascarada mostra só os seis dígitos do meio, no formato `***.456.789-**`. O CNPJ fica em claro (origem: R6, ADR 8)
 - **FR-022**: A chave de acesso DEVE ser mascarada, no que é guardado para exibição e na resposta, nas posições do documento do emitente quando for NF-e ou CT-e com CPF ou `000` nas posições 7 a 9, ou NFS-e com `1` na posição 9. Caso contrário, em claro (origem: R6, ADR 8)
-- **FR-023**: O CPF e o CNPJ DEVEM ser normalizados na gravação (sem pontuação, letras maiúsculas), de modo que o mesmo número escrito de formas diferentes gere o mesmo valor de busca (origem: ADR 8)
+- **FR-023**: O CPF e o CNPJ DEVEM ser normalizados na gravação, retirando a pontuação (pontos, barra e traço), de modo que o mesmo número escrito com ou sem pontuação gere o mesmo valor de busca. A normalização não troca letras: o CNPJ alfanumérico só é aceito com letras maiúsculas (origem: ADR 8)
 - **FR-024**: Cada documento gravado DEVE gerar um evento `DocumentReceived` com os cinco campos exatos (identificador do documento, tipo, data local da emissão, UF do emitente e valor), sem nenhum campo que possa trazer dado pessoal (origem: R3, ADR 9, ADR 10)
 - **FR-025**: O envio recusado e o reenvio idêntico NÃO DEVEM gerar evento, e nada DEVE ser publicado nesta feature (origem: R3, ADR 9)
 - **FR-026**: O sistema DEVE limitar os envios por cliente, identificado pela claim `sub`, a 100 por minuto por padrão, ajustável por configuração, e responder 429 em ProblemDetails com `Retry-After` acima do limite. Só contam os envios de clientes autenticados com o escopo de escrita, e as consultas não têm limite (origem: ADR 17)
-- **FR-027**: A API DEVE exigir na subida a chave de cifra ativa, a lista de chaves de cifra e a chave de busca, nomear a que faltar ou estiver inválida (tamanho errado, ativa fora da lista) sem mostrar valor, e não subir sem elas (origem: R6, ADR 7, ADR 8, ADR 18)
+- **FR-027**: A API DEVE exigir na subida a chave de cifra ativa, a lista de chaves de cifra e a chave de busca, cada chave com exatamente 32 bytes, nomear a que faltar ou estiver inválida (tamanho errado, ativa fora da lista) sem mostrar valor, e não subir sem elas (origem: R6, ADR 7, ADR 8, ADR 18)
 - **FR-028**: Chaves e segredos NÃO DEVEM estar no repositório, e o XML, a chave de acesso, o CPF, o CNPJ, os nomes e as chaves NÃO DEVEM aparecer em log nem em mensagem de erro (origem: R6, constitution III)
 - **FR-029**: A migration desta feature DEVE criar o armazenamento do documento, do conteúdo cifrado e do evento a publicar (origem: ADR 4, ADR 9)
 - **FR-030**: O repositório DEVE trazer três XMLs de exemplo fictícios, um por tipo, em `docs/exemplos`, com chave de composição e dígito verificador corretos, CPF e CNPJ com dígito verificador válido, ao menos um com pessoa física, e a NFS-e com a data da nota em dia diferente da data da DPS (origem: R5, ADR 19)
@@ -247,9 +249,11 @@ Resultados mensuráveis.
 Premissas.
 
 - O cliente é um sistema com token que tem o escopo de escrita. A emissão do token e os escopos vêm da 001.
+- Quem tem o escopo de escrita pode descobrir, pelas respostas 200 e 409, que um documento já existe. É um risco aceito: o escopo é de sistemas autorizados a enviar.
 - A API envia um arquivo por vez. Mais de um campo `file` no mesmo envio é erro de pedido mal formado.
 - Contam no limite os envios de clientes autenticados com o escopo de escrita, inclusive os recusados por erro de conteúdo. O limite é por instância da API (ADR 17).
 - Documento excluído e a regra "reenviar documento excluído responde 409" nascem com a exclusão, na 003. Nesta feature nenhum documento é excluído.
+- A perda das chaves de cifra torna ilegíveis os XMLs gravados com elas, e o backup das chaves é de quem opera. O README avisa.
 - Rotacionar chaves e recifrar conteúdos antigos ficam fora do escopo (ADR 7). Só a chave ativa cifra os documentos novos, e cada conteúdo guarda qual chave o cifrou.
 - A listagem, o detalhe, o download, a alteração e a exclusão são da 003. A publicação do evento, o Worker e o resumo diário são da 004. Não há validação por XSD, assinatura nem consulta à SEFAZ.
 - O estado inicial do documento é `Received`. A mudança de estado é da 003.

@@ -65,7 +65,7 @@ Nenhum campo traz CPF, CNPJ, chave de acesso, nome ou endereço (ADR 10).
 
 | Objeto | Regra |
 |---|---|
-| `CpfCnpj` | normaliza (sem pontuação, letras em maiúsculas), aceita CPF `[0-9]{11}` e CNPJ `[A-Z0-9]{12}[0-9]{2}`, não confere dígito. Devolve a forma de exibição: CNPJ em claro, CPF `***.456.789-**` |
+| `CpfCnpj` | remove a pontuação (pontos, barra e traço) e não troca letras: o CNPJ alfanumérico só vale em maiúsculas. Aceita CPF `[0-9]{11}` e CNPJ `[A-Z0-9]{12}[0-9]{2}`, não confere dígito. Devolve a forma de exibição: CNPJ em claro, CPF `***.456.789-**` |
 | `AccessKey` | aceita 44 posições `[0-9]{6}[A-Z0-9]{12}[0-9]{26}` para NF-e e CT-e, e 50 posições `[0-9]{9}[A-Z0-9]{14}[0-9]{27}` para NFS-e. Diz se contém CPF e devolve a forma de exibição, com `*` nas posições do documento do emitente |
 | `Uf` | uma das 27 siglas |
 | `Money` | decimal não negativo, até 15 inteiros e 2 decimais |
