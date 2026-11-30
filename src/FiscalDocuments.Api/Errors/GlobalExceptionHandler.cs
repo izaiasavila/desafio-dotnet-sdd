@@ -16,6 +16,18 @@ public sealed partial class GlobalExceptionHandler(
         Exception exception,
         CancellationToken cancellationToken)
     {
+        // O pedido que o servidor recusou (corpo grande demais, por exemplo) mantém o status dele, sem detalhe interno.
+        if (exception is BadHttpRequestException badRequest)
+        {
+            httpContext.Response.StatusCode = badRequest.StatusCode;
+
+            return await problemDetails.TryWriteAsync(new ProblemDetailsContext
+            {
+                HttpContext = httpContext,
+                ProblemDetails = new ProblemDetails { Status = badRequest.StatusCode },
+            });
+        }
+
         LogUnexpectedFailure(logger, exception);
 
         httpContext.Response.StatusCode = StatusCodes.Status500InternalServerError;

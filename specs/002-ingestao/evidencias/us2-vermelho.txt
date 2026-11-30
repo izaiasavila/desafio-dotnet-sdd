@@ -1,0 +1,6 @@
+# Vermelho da US2 (T030)    Data: 2026-11-30
+# Os testes T028 e T029 já passavam: a leitura e os erros nasceram na US1 (T023 e T026).
+# Falhou apenas o caso novo de multipart quebrado, que respondia 500.
+  Com falha Multipart_quebrado_responde_400_e_nao_500 [91 ms]
+   Expected response.StatusCode to be HttpStatusCode.BadRequest {value: 400}, but found HttpStatusCode.InternalServerError {value: 500}.
+Com falha! – Com falha:     1, Aprovado:     0, Ignorado:     0, Total:     1, Duração: 91 ms - FiscalDocuments.IntegrationTests.dll (net10.0)

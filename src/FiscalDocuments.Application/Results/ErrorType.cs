@@ -11,4 +11,6 @@ public enum ErrorType
     Unprocessable,
     PreconditionRequired,
     TooManyRequests,
+    PayloadTooLarge,
+    UnsupportedMediaType,
 }

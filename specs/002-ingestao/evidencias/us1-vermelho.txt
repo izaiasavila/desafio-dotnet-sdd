@@ -1,0 +1,10 @@
+# Vermelho da US1 (T022): testes T017 a T021 antes da implementação
+# Comando: dotnet build    Data: 2026-11-30
+# Resultado: falha de compilação, porque o leitor, o handler e o endpoint ainda não existem.
+
+tests/FiscalDocuments.UnitTests/Documents/FiscalXmlReaderTests.cs(12,22): error CS0246: O nome do tipo ou do namespace "FiscalXmlReader" não pode ser encontrado (está faltando uma diretiva using ou uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Documents/FiscalXmlReaderTests.cs(5,38): error CS0234: O nome de tipo ou namespace "Xml" não existe no namespace "FiscalDocuments.Infrastructure" (você está sem uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Documents/ReceiveDocumentHandlerTests.cs(18,22): error CS0246: O nome do tipo ou do namespace "ReceiveDocumentHandler" não pode ser encontrado (está faltando uma diretiva using ou uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Documents/ReceiveDocumentHandlerTests.cs(39,25): error CS0246: O nome do tipo ou do namespace "ReceiveDocumentResult" não pode ser encontrado (está faltando uma diretiva using ou uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Documents/ReceiveDocumentHandlerTests.cs(4,45): error CS0234: O nome de tipo ou namespace "ReceiveDocument" não existe no namespace "FiscalDocuments.Application.Documents" (você está sem uma referência de assembly?)
+    5 Erro(s)

@@ -1,9 +1,11 @@
 using FiscalDocuments.Api.Authentication;
 using FiscalDocuments.Api.Configuration;
+using FiscalDocuments.Api.Documents;
 using FiscalDocuments.Api.Endpoints;
 using FiscalDocuments.Api.Errors;
 using FiscalDocuments.Api.Health;
 using FiscalDocuments.Api.OpenApi;
+using FiscalDocuments.Api.RateLimiting;
 using FiscalDocuments.Application;
 using FiscalDocuments.Infrastructure;
 using FiscalDocuments.Infrastructure.Health;
@@ -13,8 +15,11 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddFiscalConfiguration();
 builder.Services.AddApplication();
 builder.Services.AddPersistence(builder.Configuration);
+builder.Services.AddDocumentProtection(builder.Configuration);
+builder.Services.AddEndpointGroup<DocumentEndpoints>();
 builder.Services.AddFiscalAuthentication();
 builder.Services.AddFiscalErrors();
+builder.Services.AddUploadRateLimiting();
 builder.Services.AddFiscalHealth<DatabaseHealthCheck>();
 builder.Services.AddFiscalOpenApi();
 
@@ -28,6 +33,7 @@ app.UseExceptionHandler();
 app.UseStatusCodePages();
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseRateLimiter();
 
 app.MapHealth();
 app.MapFiscalOpenApi();

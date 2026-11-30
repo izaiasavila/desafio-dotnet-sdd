@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NFSe xmlns="http://www.sped.fazenda.gov.br/nfse" versao="1.00">
+  <infNFSe Id="NFS26116062211222333000181000000000012326050000000017">
+    <nNFSe>123</nNFSe>
+    <dhProc>2026-05-11T02:10:00-03:00</dhProc>
+    <emit>
+      <CNPJ>11222333000181</CNPJ>
+      <xNome>Prestador Exemplo</xNome>
+      <enderNac>
+        <UF>PE</UF>
+      </enderNac>
+    </emit>
+    <DPS>
+      <infDPS>
+        <serie>1</serie>
+        <dhEmi>2026-05-10T23:50:00-03:00</dhEmi>
+        <tpEmit>1</tpEmit>
+        <toma>
+          <CPF>98765432100</CPF>
+          <xNome>Tomador Exemplo</xNome>
+        </toma>
+        <valores>
+          <vServPrest>
+            <vServ>800.00</vServ>
+          </vServPrest>
+        </valores>
+      </infDPS>
+    </DPS>
+  </infNFSe>
+</NFSe>

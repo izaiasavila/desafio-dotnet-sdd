@@ -20,6 +20,28 @@ dotnet user-jwts create --project src/FiscalDocuments.Api --scope documents:read
 
 O emissor e a audiência de desenvolvimento já estão em `src/FiscalDocuments.Api/appsettings.Development.json`. A API não sobe sem eles e diz qual chave falta.
 
+### Chaves de cifra e de busca
+
+A API cifra o XML recebido e guarda só valores de busca dos CPFs, então precisa de três chaves, cada uma com 32 bytes em Base64. Elas ficam no `user-secrets`, nunca no repositório:
+
+```bash
+dotnet user-secrets set "Encryption:Keys:k1" "$(openssl rand -base64 32)" --project src/FiscalDocuments.Api
+dotnet user-secrets set "Encryption:ActiveKeyId" "k1" --project src/FiscalDocuments.Api
+dotnet user-secrets set "Encryption:IndexKey" "$(openssl rand -base64 32)" --project src/FiscalDocuments.Api
+```
+
+Sem elas a API não sobe, e a mensagem diz qual falta. **Guarde um backup das chaves**: perdê-las torna ilegíveis os XMLs já gravados com elas. Em produção, as mesmas chaves vêm das variáveis `Encryption__Keys__k1`, `Encryption__ActiveKeyId` e `Encryption__IndexKey`.
+
+### Enviar um documento
+
+Os exemplos fictícios estão em `docs/exemplos/`. Com um token que tenha o escopo `documents:write` (veja acima, e crie com `--scope documents:write`):
+
+```bash
+curl -i -H "Authorization: Bearer $TOKEN" -F "file=@docs/exemplos/nfe.xml" http://localhost:5080/api/documents
+```
+
+A resposta é 201 com o `id` e a chave de acesso. Reenviar o mesmo arquivo responde 200 com o mesmo `id`. O limite é de 100 envios por minuto por cliente (`RateLimiting:UploadsPerMinute`).
+
 ## Com Docker
 
 Suba o PostgreSQL e o RabbitMQ:
@@ -34,7 +56,7 @@ Rode a API:
 dotnet run --project src/FiscalDocuments.Api --launch-profile http
 ```
 
-Ela aplica as migrations na subida e escuta em `http://localhost:5080`. Na primeira subida, o log mostra um `fail` sobre `__EFMigrationsHistory`: é a consulta à tabela de histórico antes de ela existir, e é esperado.
+Ela aplica as migrations na subida (a `Ingestao` cria as tabelas `documents`, `document_contents` e `outbox_messages`) e escuta em `http://localhost:5080`. Na primeira subida, o log mostra um `fail` sobre `__EFMigrationsHistory`: é a consulta à tabela de histórico antes de ela existir, e é esperado.
 
 Confira:
 
@@ -82,14 +104,14 @@ Com essas duas variáveis definidas, os testes não usam o Docker.
 
 ## Situação
 
-Em construção. A fundação (001) está em revisão: a API sobe, autentica por escopo, informa a saúde e documenta-se em desenvolvimento, mas ainda não recebe documentos.
+Em construção. A fundação (001) está no ar e a ingestão (002) está em revisão: a API recebe NF-e, CT-e e NFS-e, guarda o XML cifrado e o CPF protegido e deixa o evento pronto para sair. Ainda não lista nem publica.
 
 | Etapa | Situação |
 |---|---|
 | Plano aprovado ([docs/estudo-de-caso/plano-aprovado.md](docs/estudo-de-caso/plano-aprovado.md)) | feito |
 | Constitution, [arquitetura](docs/arquitetura.md), [roadmap](ROADMAP.md) e [ADRs](docs/adr) | feito |
-| 001 Fundação | em revisão |
-| 002 Ingestão de documentos | a fazer |
+| 001 Fundação | feito |
+| 002 Ingestão de documentos | em revisão |
 | 003 Gerenciamento de documentos | a fazer |
 | 004 Processamento assíncrono | a fazer |
 | 005 Qualidade e performance | a fazer |

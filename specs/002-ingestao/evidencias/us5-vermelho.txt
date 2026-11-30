@@ -1,0 +1,8 @@
+# Vermelho da US5 (T048)    Data: 2026-11-30
+tests/FiscalDocuments.IntegrationTests/Documents/UploadRateLimitTests.cs(2,27): error CS0234: O nome de tipo ou namespace "RateLimiting" não existe no namespace "FiscalDocuments.Api" (você está sem uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Documents/RateLimitSettingsValidatorTests.cs(14,26): error CS0246: O nome do tipo ou do namespace "RateLimitSettingsValidator" não pode ser encontrado (está faltando uma diretiva using ou uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Documents/RateLimitSettingsValidatorTests.cs(14,74): error CS0246: O nome do tipo ou do namespace "RateLimitSettings" não pode ser encontrado (está faltando uma diretiva using ou uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Documents/RateLimitSettingsValidatorTests.cs(25,13): error CS0246: O nome do tipo ou do namespace "RateLimitSettingsValidator" não pode ser encontrado (está faltando uma diretiva using ou uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Documents/RateLimitSettingsValidatorTests.cs(25,61): error CS0246: O nome do tipo ou do namespace "RateLimitSettings" não pode ser encontrado (está faltando uma diretiva using ou uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Documents/RateLimitSettingsValidatorTests.cs(32,62): error CS0246: O nome do tipo ou do namespace "RateLimitSettings" não pode ser encontrado (está faltando uma diretiva using ou uma referência de assembly?)
+    6 Erro(s)

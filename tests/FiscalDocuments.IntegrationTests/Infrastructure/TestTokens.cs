@@ -43,6 +43,14 @@ public static class TestTokens
     public static string BadSignature(params string[] scopes) =>
         Create(scopes.Select(scope => new Claim("scope", scope)), key: OtherKey);
 
+    /// <summary>Token válido de um cliente com o <c>sub</c> dado.</summary>
+    public static string ForClient(string subject, params string[] scopes) =>
+        Create(scopes.Select(scope => new Claim("scope", scope)), subject: subject);
+
+    /// <summary>Token válido sem a claim <c>sub</c>.</summary>
+    public static string WithoutSubject(params string[] scopes) =>
+        Create(scopes.Select(scope => new Claim("scope", scope)), subject: null);
+
     public static string Malformed() => "isto.nao.e-um-token";
 
     private static string Create(
@@ -50,7 +58,8 @@ public static class TestTokens
         string issuer = Issuer,
         string audience = Audience,
         DateTime? expires = null,
-        SecurityKey? key = null)
+        SecurityKey? key = null,
+        string? subject = "cliente-de-teste")
     {
         var now = DateTime.UtcNow;
         var expiration = expires ?? now.AddMinutes(30);
@@ -62,7 +71,7 @@ public static class TestTokens
             NotBefore = expiration < now ? expiration.AddMinutes(-30) : now.AddMinutes(-1),
             IssuedAt = expiration < now ? expiration.AddMinutes(-30) : now.AddMinutes(-1),
             Expires = expiration,
-            Subject = new ClaimsIdentity([new Claim("sub", "cliente-de-teste"), .. claims]),
+            Subject = new ClaimsIdentity(subject is null ? claims : [new Claim("sub", subject), .. claims]),
             SigningCredentials = new SigningCredentials(key ?? SigningKey, SecurityAlgorithms.HmacSha256),
         };
 

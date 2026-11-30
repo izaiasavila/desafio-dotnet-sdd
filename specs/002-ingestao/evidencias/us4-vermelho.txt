@@ -1,0 +1,5 @@
+# Vermelho da US4 (T043)    Data: 2026-11-30
+tests/FiscalDocuments.UnitTests/Documents/DocumentReceivedEventTests.cs(28,105): error CS0117: "DocumentReceivedEvent" não contém uma definição para "JsonOptions"
+tests/FiscalDocuments.UnitTests/Documents/DocumentReceivedEventTests.cs(42,132): error CS0117: "DocumentReceivedEvent" não contém uma definição para "JsonOptions"
+tests/FiscalDocuments.UnitTests/Documents/DocumentReceivedEventTests.cs(65,105): error CS0117: "DocumentReceivedEvent" não contém uma definição para "JsonOptions"
+    3 Erro(s)

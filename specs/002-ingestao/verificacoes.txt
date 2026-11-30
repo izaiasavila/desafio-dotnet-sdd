@@ -1,0 +1,5 @@
+# Verificações declaradas dos requisitos que não cabem num teste automatizado.
+# Formato: requisito | comando. O comando roda na raiz do repositório e passa se sair com código 0.
+
+002/FR-028 | ! git grep -nEi "BEGIN (RSA |EC )?PRIVATE KEY|Encryption:(IndexKey|Keys:[A-Za-z0-9_-]+)\"?[ :=]+\"?[A-Za-z0-9+/]{43}=" -- . ":!tests" ":!specs" ":!docs" ":!*.md" ":!.specify" ":!.claude"
+002/FR-031 | grep -q "^Aceito" docs/adr/0006-tratar-reenvio-de-documentos.md && grep -q "^Aceito" docs/adr/0017-limitar-os-envios-por-cliente.md

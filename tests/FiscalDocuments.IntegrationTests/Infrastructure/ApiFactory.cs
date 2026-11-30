@@ -55,6 +55,10 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
             {
                 ["Authentication:Schemes:Bearer:ValidIssuer"] = TestTokens.Issuer,
                 ["Authentication:Schemes:Bearer:ValidAudiences:0"] = TestTokens.Audience,
+                [$"Encryption:Keys:{TestKeys.ActiveKeyId}"] = Convert.ToBase64String(TestKeys.CipherKey),
+                ["Encryption:ActiveKeyId"] = TestKeys.ActiveKeyId,
+                ["Encryption:IndexKey"] = Convert.ToBase64String(TestKeys.IndexKey),
+                ["RateLimiting:UploadsPerMinute"] = "100000",
             };
 
             if (_connectionString is not null)

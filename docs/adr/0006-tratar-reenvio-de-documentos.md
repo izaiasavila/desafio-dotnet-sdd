@@ -4,7 +4,7 @@ Data: 2026-11-30
 
 ## Status
 
-Proposto. Direção aprovada no passo 000. O plano da 002 pode ajustar o detalhe, e o ADR passa a Aceito no PR dela.
+Aceito na 002, sem mudar a decisão. A linha da chave de documento excluído só passa a valer quando a exclusão existir, na 003: até lá nenhum documento é excluído. O teste com dez envios simultâneos, repetido 20 vezes, confirmou uma linha, um conteúdo e um evento.
 
 ## Contexto
 

@@ -1,0 +1,6 @@
+# US3 (T038 e T040)    Data: 2026-11-30
+# T036 e T037 foram escritos depois do código da proteção (fase 2 e US1), então não há vermelho de produção.
+# Única falha na primeira rodada: erro do meu teste (proibia o nome da restrição do banco também no log do servidor).
+# Corrigido o teste, antes do commit: o nome só é proibido no corpo da resposta.
+# T039: nenhuma alteração de produção necessária.
+Aprovado!  – Com falha:     0, Aprovado:     6, Ignorado:     0, Total:     6, Duração: 593 ms - FiscalDocuments.IntegrationTests.dll (net10.0)

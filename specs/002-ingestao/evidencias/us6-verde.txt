@@ -1,0 +1,4 @@
+# Verde da US6 (T061)    Data: 2026-11-30
+Aprovado!  – Com falha:     0, Aprovado:    18, Ignorado:     0, Total:    18, Duração: 135 ms - FiscalDocuments.ArchitectureTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   216, Ignorado:     0, Total:   216, Duração: 1 s - FiscalDocuments.UnitTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   103, Ignorado:     0, Total:   103, Duração: 34 s - FiscalDocuments.IntegrationTests.dll (net10.0)

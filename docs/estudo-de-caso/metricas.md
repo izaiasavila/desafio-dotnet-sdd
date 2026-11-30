@@ -6,6 +6,7 @@ Registro do estudo de caso. Cada feature acrescenta a sua linha no PR dela. As c
 |---|---|---|---|---|---|---|---|---|---|---|
 | 000 | 10 | 1 | 0 | não se aplica | não se aplica | 21 criados | 8 (1 a 8 em `intervencoes.md`; o merge foi delegado ao agente) | a medir | a medir | a medir |
 | 001 | 22 | 1 | 119 | 3 (T070 a T072, todas de gravidade baixa) | 5 (404 anônimo com a política que nega, 404 de caminho com extensão, `user-secrets` entrando nos testes, controle negativo de camada com premissa falsa, e a premissa do CI, que a conta não suporta) | 4 (ADRs 5, 18 e 20 aceitos; 21 ajustado) e a constitution 1.1.0 | 8 (9 a 16 em `intervencoes.md`; o merge foi delegado ao agente) | a medir | a medir | a medir |
+| 002 | 18 | 1 | 218 | 2 (T073 e T074, ambas de gravidade baixa; depois, "Converged") | 3 (corrida entre instâncias com duas migrations, leitura que descartava o DOCTYPE, multipart quebrado respondendo 500) | 3 (ADRs 6 e 17 aceitos; ADR 5 com 413 e 415) | 2 (17 e 18 em `intervencoes.md`; gates 1 e 2 delegados) | a medir | a medir | a medir |
 
 Definições:
 

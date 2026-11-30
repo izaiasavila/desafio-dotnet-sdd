@@ -15,6 +15,8 @@ public static class ResultHttpMapping
         ErrorType.Unprocessable => StatusCodes.Status422UnprocessableEntity,
         ErrorType.PreconditionRequired => StatusCodes.Status428PreconditionRequired,
         ErrorType.TooManyRequests => StatusCodes.Status429TooManyRequests,
+        ErrorType.PayloadTooLarge => StatusCodes.Status413PayloadTooLarge,
+        ErrorType.UnsupportedMediaType => StatusCodes.Status415UnsupportedMediaType,
         _ => throw new ArgumentOutOfRangeException(nameof(type), type, "Tipo de erro sem status HTTP."),
     };
 

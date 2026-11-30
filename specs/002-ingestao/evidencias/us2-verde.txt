@@ -1,0 +1,5 @@
+# Verde da US2 (T035)    Data: 2026-11-30
+Aprovado!  – Com falha:     0, Aprovado:    18, Ignorado:     0, Total:    18, Duração: 172 ms - FiscalDocuments.ArchitectureTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   199, Ignorado:     0, Total:   199, Duração: 1 s - FiscalDocuments.UnitTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:    71, Ignorado:     0, Total:    71, Duração: 12 s - FiscalDocuments.IntegrationTests.dll (net10.0)
+# O multipart quebrado lança IOException (fim inesperado do fluxo), não só InvalidDataException; os dois viram 400 envio.multipart_invalido.

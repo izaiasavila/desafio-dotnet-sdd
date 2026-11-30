@@ -1,0 +1,4 @@
+# Verde da US5 (T051)    Data: 2026-11-30
+Aprovado!  – Com falha:     0, Aprovado:    18, Ignorado:     0, Total:    18, Duração: 144 ms - FiscalDocuments.ArchitectureTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:   209, Ignorado:     0, Total:   209, Duração: 1 s - FiscalDocuments.UnitTests.dll (net10.0)
+Aprovado!  – Com falha:     0, Aprovado:    86, Ignorado:     0, Total:    86, Duração: 32 s - FiscalDocuments.IntegrationTests.dll (net10.0)

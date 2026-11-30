@@ -81,7 +81,8 @@ O que o sistema guarda e como cada dado é protegido. Tabelas, colunas, tipos e 
 | chave de acesso | documento | HMAC para busca e unicidade; exibição em claro ou mascarada (ADR 8) | 002 |
 | CPF/CNPJ do emitente e do segundo participante | documento | HMAC para busca; CNPJ em claro, CPF mascarado (ADR 8) | 002 |
 | SHA-256 do arquivo recebido | documento | em claro (ADR 6) | 002 |
-| recebido em, alterado em, excluído em, versão | documento | em claro (ADR 14) | 002 |
+| recebido em | documento | em claro (ADR 14) | 002 |
+| alterado em, excluído em, versão | documento | em claro (ADR 14) | 003 |
 | XML recebido | separado do documento | AES-256-GCM com `KeyId` (ADR 7) | 002 |
 | evento a publicar | outbox, na mesma transação do documento | sem dado pessoal (ADR 9, ADR 10) | 002 |
 | resumo por dia, tipo e UF do emitente | resumo | sem dado pessoal (ADR 11) | 004 |
