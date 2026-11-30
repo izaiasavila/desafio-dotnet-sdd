@@ -20,7 +20,7 @@ Itens que o projeto anterior não tinha. A comparação de esforço separa estes
 | Limpeza do outbox | 9 | 004 |
 | Contrato do evento validado, inválido direto para a DLQ | 12 | 004 |
 | Health checks da API e do Worker | 20 | 001, 004 |
-| Teste de licenças e auditoria de vulnerabilidades no CI | 21 | 001 |
+| Teste de política de versões e licenças | 21 | 001 |
 | Teste que exige escopo em todo endpoint de `/api` | 13 | 001 |
 | Prova de integridade depois da carga com 2 APIs e 2 Workers | 11 | 005 |
 

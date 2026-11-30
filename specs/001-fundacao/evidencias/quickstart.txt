@@ -1,0 +1,22 @@
+# Validação do quickstart.md (T063)
+# Data: 2026-11-30
+
+desafio-dotnet-sdd-postgres-1 running healthy
+desafio-dotnet-sdd-rabbitmq-1 running healthy
+## Passos 2 e 3: a API sobe e responde
+/health/live           200 text/plain
+/health/ready          200 text/plain
+/openapi/v1.json       200 application/json;charset=utf-8
+/scalar/v1             200 text/html
+/rota-que-nao-existe   404 application/problem+json
+
+## Passo 3: com o PostgreSQL parado, a prontidão vira 503 e a vida continua 200
+ready=503 em .014482000 s; live=200
+
+## Passo 4: configuração inválida derruba a subida nomeando a chave
+código de saída=134, em .606804000 s (inclui a partida do dotnet run)
+Configuração inválida: ConnectionStrings:FiscalDocuments: ausente
+
+## Medições do passo 6 e do SC-007/SC-008 (clone limpo da branch, com Docker)
+clone 1 s, restore 2 s, build 1 s, testes 17 s; do clone até a suíte passar: 21 s (imagens do Docker já em cache). 118 testes: 18 de arquitetura, 51 de unidade, 49 de integração.
+Sem Docker: 49 testes de integração passaram com FISCAL_TESTS_POSTGRES e FISCAL_TESTS_RABBITMQ e DOCKER_HOST inválido.

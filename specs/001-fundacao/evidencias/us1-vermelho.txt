@@ -1,0 +1,38 @@
+# Vermelho da US1 (T018): testes T011 a T017 antes da implementação
+# Comando: dotnet build --no-restore    Data: 2026-11-30
+# Resultado: a compilação falha porque os tipos de produção ainda não existem.
+
+tests/FiscalDocuments.IntegrationTests/Authentication/AuthenticationTests.cs(2,27): error CS0234: O nome de tipo ou namespace "Authentication" não existe no namespace "FiscalDocuments.Api" (você está sem uma referência de assembly?)
+tests/FiscalDocuments.IntegrationTests/Authorization/EndpointScopeTests.cs(1,27): error CS0234: O nome de tipo ou namespace "Authentication" não existe no namespace "FiscalDocuments.Api" (você está sem uma referência de assembly?)
+tests/FiscalDocuments.IntegrationTests/Errors/ErrorFormatTests.cs(28,15): error CS0103: O nome "ErrorType" não existe no contexto atual
+tests/FiscalDocuments.IntegrationTests/Errors/ErrorFormatTests.cs(29,15): error CS0103: O nome "ErrorType" não existe no contexto atual
+tests/FiscalDocuments.IntegrationTests/Errors/ErrorFormatTests.cs(3,27): error CS0234: O nome de tipo ou namespace "Authentication" não existe no namespace "FiscalDocuments.Api" (você está sem uma referência de assembly?)
+tests/FiscalDocuments.IntegrationTests/Errors/ErrorFormatTests.cs(30,15): error CS0103: O nome "ErrorType" não existe no contexto atual
+tests/FiscalDocuments.IntegrationTests/Errors/ErrorFormatTests.cs(31,15): error CS0103: O nome "ErrorType" não existe no contexto atual
+tests/FiscalDocuments.IntegrationTests/Errors/ErrorFormatTests.cs(32,15): error CS0103: O nome "ErrorType" não existe no contexto atual
+tests/FiscalDocuments.IntegrationTests/Errors/ErrorFormatTests.cs(33,15): error CS0103: O nome "ErrorType" não existe no contexto atual
+tests/FiscalDocuments.IntegrationTests/Errors/ErrorFormatTests.cs(34,15): error CS0103: O nome "ErrorType" não existe no contexto atual
+tests/FiscalDocuments.IntegrationTests/Errors/ErrorFormatTests.cs(35,15): error CS0103: O nome "ErrorType" não existe no contexto atual
+tests/FiscalDocuments.IntegrationTests/Errors/ErrorFormatTests.cs(4,23): error CS0234: O nome de tipo ou namespace "Application" não existe no namespace "FiscalDocuments" (você está sem uma referência de assembly?)
+tests/FiscalDocuments.IntegrationTests/Errors/ErrorFormatTests.cs(40,9): error CS0246: O nome do tipo ou do namespace "ErrorType" não pode ser encontrado (está faltando uma diretiva using ou uma referência de assembly?)
+tests/FiscalDocuments.IntegrationTests/Probes/ProbeCommands.cs(1,23): error CS0234: O nome de tipo ou namespace "Application" não existe no namespace "FiscalDocuments" (você está sem uma referência de assembly?)
+tests/FiscalDocuments.IntegrationTests/Probes/ProbeCommands.cs(11,17): error CS0122: "Result" é inacessível devido ao seu nível de proteção
+tests/FiscalDocuments.IntegrationTests/Probes/ProbeCommands.cs(7,40): error CS0246: O nome do tipo ou do namespace "ErrorType" não pode ser encontrado (está faltando uma diretiva using ou uma referência de assembly?)
+tests/FiscalDocuments.IntegrationTests/Probes/ProbeCommands.cs(7,67): error CS0122: "Result" é inacessível devido ao seu nível de proteção
+tests/FiscalDocuments.IntegrationTests/Probes/ProbeCommands.cs(9,76): error CS0122: "Result" é inacessível devido ao seu nível de proteção
+tests/FiscalDocuments.IntegrationTests/Probes/ProbeEndpoints.cs(1,27): error CS0234: O nome de tipo ou namespace "Authentication" não existe no namespace "FiscalDocuments.Api" (você está sem uma referência de assembly?)
+tests/FiscalDocuments.IntegrationTests/Probes/ProbeEndpoints.cs(3,27): error CS0234: O nome de tipo ou namespace "Errors" não existe no namespace "FiscalDocuments.Api" (você está sem uma referência de assembly?)
+tests/FiscalDocuments.IntegrationTests/Probes/ProbeEndpoints.cs(4,23): error CS0234: O nome de tipo ou namespace "Application" não existe no namespace "FiscalDocuments" (você está sem uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Authentication/ScopeAuthorizationHandlerTests.cs(2,27): error CS0234: O nome de tipo ou namespace "Authentication" não existe no namespace "FiscalDocuments.Api" (você está sem uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Errors/ResultHttpMappingTests.cs(1,27): error CS0234: O nome de tipo ou namespace "Errors" não existe no namespace "FiscalDocuments.Api" (você está sem uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Errors/ResultHttpMappingTests.cs(2,23): error CS0234: O nome de tipo ou namespace "Application" não existe no namespace "FiscalDocuments" (você está sem uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Errors/ResultHttpMappingTests.cs(23,61): error CS0246: O nome do tipo ou do namespace "ErrorType" não pode ser encontrado (está faltando uma diretiva using ou uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Errors/ResultHttpMappingTests.cs(51,32): error CS0246: O nome do tipo ou do namespace "ErrorType" não pode ser encontrado (está faltando uma diretiva using ou uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Errors/ResultHttpMappingTests.cs(9,40): error CS0246: O nome do tipo ou do namespace "ErrorType" não pode ser encontrado (está faltando uma diretiva using ou uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Results/ResultTests.cs(1,23): error CS0234: O nome de tipo ou namespace "Application" não existe no namespace "FiscalDocuments" (você está sem uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Results/ResultTests.cs(7,29): error CS0246: O nome do tipo ou do namespace "Error" não pode ser encontrado (está faltando uma diretiva using ou uma referência de assembly?)
+
+    0 Aviso(s)
+    29 Erro(s)
+
+Tempo Decorrido 00:00:00.54

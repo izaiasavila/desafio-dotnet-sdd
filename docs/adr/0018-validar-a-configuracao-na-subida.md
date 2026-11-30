@@ -4,7 +4,7 @@ Data: 2026-11-30
 
 ## Status
 
-Proposto. Direção aprovada no passo 000. O plano da 001 pode ajustar o detalhe, e o ADR passa a Aceito no PR dela.
+Aceito na 001.
 
 ## Contexto
 
@@ -12,7 +12,9 @@ Alguns valores dependem do ambiente: conexões, chaves, limite de envios, espera
 
 ## Decisão
 
-Os ajustes de ambiente ficam no `appsettings.json` do processo que os usa, com segredos fora do repositório (ADR 7, ADR 8), uma seção por assunto, lida por uma classe de opções com `ValidateOnStart`. O processo não sobe com valor faltando ou inválido: chave de cifra ausente ou com tamanho errado, `ActiveKeyId` fora do dicionário, limite zero, espera negativa.
+Os ajustes de ambiente ficam no `appsettings.json` do processo que os usa, uma seção por assunto, lida por uma classe de opções com um validador. O processo lê e valida as opções no começo da subida, antes de tocar no banco, e não sobe com valor faltando ou inválido. A mensagem cita a chave e a regra, nunca o valor. Cada feature acrescenta as opções que usa; a 001 valida só o banco e o token (emissor, audiência e, fora de desenvolvimento, a autoridade).
+
+Segredos (chaves de cifra e de HMAC, senhas) ficam fora do repositório (ADR 7, ADR 8). A única exceção é a credencial padrão do PostgreSQL e do RabbitMQ dos contêineres locais descartáveis, que pode ficar no `appsettings.Development.json` e no `docker-compose.yml`.
 
 O contrato fica em constantes no código.
 

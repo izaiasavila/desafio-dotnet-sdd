@@ -185,7 +185,7 @@ Exemplos de tarefas fundamentais (ajuste ao projeto):
 - [ ] TXXX Rodar o script de rastreabilidade e confirmar que todo FR da spec tem evidência (constitution, princípio II)
 - [ ] TXXX Rodar `dotnet format --verify-no-changes` e confirmar que não há mudança
 - [ ] TXXX Rodar `dotnet list package --vulnerable --include-transitive` e confirmar que não há pacote vulnerável
-- [ ] TXXX Confirmar que a CI está verde no PR
+- [ ] TXXX Colar na descrição do PR as saídas reais dos comandos acima, marcar o PR como pronto para revisão e avisar a pessoa, que faz o merge
 
 ---
 

@@ -75,3 +75,119 @@ Seguido do texto da terceira revisão do Codex, colado, e de:
 > e faca hj o merge logo, tem auytorizacao
 
 Resultado: intervenção 8.
+
+## 001 Fundação
+
+### P9, 2026-11-30
+
+> pode começar a 001-fundacao com o speckit-specify, pode rodar
+
+Argumento passado ao `/speckit-specify`: o objetivo, os três perfis de usuário, dez comportamentos esperados e as fontes permitidas, sem decisão de implementação. Durante a execução, a pessoa lembrou de usar a skill `/speckit-specify`, que já estava em execução.
+
+Resultado: branch `001-fundacao`, `specs/001-fundacao/spec.md` e `checklists/requirements.md`.
+
+### P10, 2026-11-30
+
+> rode o clarify
+
+Sem argumento. O agente fez 3 perguntas, uma por vez, e a pessoa escolheu a opção recomendada nas três.
+
+Resultado: seção `## Clarifications` na spec e intervenção 9.
+
+### P11, 2026-11-30
+
+> /speckit-clarify
+
+Segunda rodada, sem argumento. O agente releu a spec, achou uma inconsistência entre o FR-006 e o mapeamento provado, e fez 1 pergunta. A pessoa escolheu a opção recomendada.
+
+Resultado: pergunta 4 registrada em `## Clarifications`.
+
+### P12, 2026-11-30
+
+> /speckit-plan
+
+Sem argumento. O agente consultou o NuGet, o Docker Hub e as releases do GitHub para fixar versões e conferiu as licenças nos nuspecs.
+
+Resultado: `plan.md`, `research.md`, `data-model.md`, `contracts/` e `quickstart.md` em `specs/001-fundacao/`; intervenção 10.
+
+### P13, 2026-11-30
+
+> /speckit-tasks
+
+Sem argumento. Ao desenhar as tarefas, o agente corrigiu duas inconsistências do próprio plano e da spec: o behavior de log do ADR 5, que nenhum FR pede, e a premissa sobre quando ligar a regra da `main`, que não fechava com a verificação do FR-023 rodando no CI.
+
+Resultado: `specs/001-fundacao/tasks.md`, 68 tarefas.
+
+### P14, 2026-11-30
+
+> deixa da formsa que crie a branch e commit e cada commando, analise pra ver, agente usou isso no energy, veja se podemos criar ver como estava congfigurado la
+
+Resultado: o checkout do Energy usa checkpoints próprios. Neste repositório, os hooks do Spec Kit criam a branch no `specify` e registram as alterações ao fim das etapas. Intervenção 11.
+
+### P14, 2026-11-30
+
+> /speckit-analyze
+
+Sem argumento. O relatório teve 10 achados (nenhum CRITICAL) e perguntou se aplicava as correções.
+
+> sim
+
+Resultado: `tasks.md` passou de 68 para 74 tarefas, `data-model.md` ganhou nomes de campo citáveis e `research.md` foi alinhado. Intervenção 11.
+
+### P15, 2026-11-30
+
+> analise os hooks do speckit
+
+Em várias mensagens seguidas, a pessoa apontou que o Spec Kit não estava commitando nem criando branches, e pediu para analisar os hooks, o `CLAUDE.md` e os commits.
+
+Resultado: análise dos hooks, cinco commits da 001 e intervenção 12.
+
+### P16, 2026-11-30
+
+> pode começar a implementação das fases 1 e 2 e use o /speckit-implement
+
+Argumento passado ao `/speckit-implement`: só as fases 1 e 2, parar no checkpoint, conferir branch e diff antes do commit automático, mensagens em português com o trailer de IA.
+
+Resultado: T001 a T010 concluídas, `dotnet build` com 0 avisos e 0 erros.
+
+### P17, 2026-11-30
+
+> vamos seguir ate o final da implemtnacano usando tudo o /speckit-implement
+
+Argumento passado ao `/speckit-implement`: fases 3 a 9, testes antes do código com o vermelho registrado, parar na T059 (ruleset da `main`), sem merge, push só na T058.
+
+### P18, 2026-11-30
+
+> voce nao pode usar subagentes para desenvovler em paraolo nao ?
+
+> pode seguir até o PR em rascunho
+
+Resultado: a US5 foi implementada por um subagente em worktree isolado.
+
+### P19, 2026-11-30
+
+> e o docker ? apague os dockes antigos do outro
+
+Resultado: intervenção 14.
+
+### P20, 2026-11-30
+
+> CI ?
+
+> voce nao consegue nao agente tem cli do git aqui
+
+> agente nao tem git actions nao
+
+> pode tirar isso
+
+> de onde tirou isso
+
+> vamos apagar isso entao
+
+Resultado: o agente confirmou que o erro do GitHub era de cobrança, localizou a origem do CI no plano aprovado e, sem tê-lo conferido contra o enunciado, o retirou da spec, do plano, das tarefas, da constitution e do ADR 21. Intervenção 15.
+
+### P21, 2026-11-30
+
+> tem uma pr aberta https://github.com/izaiasavila/desafio-dotnet-sdd/pull/2 analise pra agente fechar ela
+
+Resultado: o agente terminou a validação, rodou o `/speckit-converge` (Converged), atualizou a descrição do PR #2 com as saídas reais, marcou-o como pronto e entregou a análise de merge. O merge ficou com a pessoa.

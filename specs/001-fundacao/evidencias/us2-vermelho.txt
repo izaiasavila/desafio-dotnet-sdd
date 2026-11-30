@@ -1,0 +1,13 @@
+# Vermelho da US2 (T031): testes T026 a T030 antes da implementação
+# Comando: dotnet build --no-restore    Data: 2026-11-30
+# Resultado: a compilação falha porque as configurações validadas, a verificação do banco e as rotas de saúde ainda não existem.
+
+tests/FiscalDocuments.IntegrationTests/Health/HealthTests.cs(3,38): error CS0234: O nome de tipo ou namespace "Health" não existe no namespace "FiscalDocuments.Infrastructure" (você está sem uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Configuration/SettingsValidatorTests.cs(1,27): error CS0234: O nome de tipo ou namespace "Configuration" não existe no namespace "FiscalDocuments.Api" (você está sem uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Configuration/SettingsValidatorTests.cs(14,20): error CS0246: O nome do tipo ou do namespace "BearerSettingsValidator" não pode ser encontrado (está faltando uma diretiva using ou uma referência de assembly?)
+tests/FiscalDocuments.UnitTests/Configuration/SettingsValidatorTests.cs(21,20): error CS0246: O nome do tipo ou do namespace "BearerSettings" não pode ser encontrado (está faltando uma diretiva using ou uma referência de assembly?)
+
+    0 Aviso(s)
+    4 Erro(s)
+
+Tempo Decorrido 00:00:00.49

@@ -15,8 +15,8 @@ Cada feature passa pelo fluxo do [CLAUDE.md](CLAUDE.md): spec, plano, tarefas, i
 
 | Feature | Requisitos | ADRs propostos que ratifica | Checklist extra | Situação |
 |---|---|---|---|---|
-| 000 constitution, arquitetura, roadmap, ADRs e templates | todos, como desenho | | | em revisão |
-| 001-fundacao | R5, R9, O2 | 5, 18, 20 (API) | | a fazer |
+| 000 constitution, arquitetura, roadmap, ADRs e templates | todos, como desenho | | | feito (PR #1) |
+| 001-fundacao | R5, R9, O2 | 5, 18, 20 (API) | | em revisão (PR #2) |
 | 002-ingestao | R1, R2, R6, R7 | 6, 17 | segurança | a fazer |
 | 003-gerenciamento | R4, R6 | 14 | segurança | a fazer |
 | 004-processamento-assincrono | R3, R7, R8 | 11, 12, 20 (Worker) | confiabilidade | a fazer |
@@ -29,7 +29,7 @@ Cada feature abaixo diz o escopo: o que passa a funcionar e onde está o desenho
 
 ### 001-fundacao
 
-A solução sobe, autentica, responde erros no formato certo e tem testes e CI, ainda sem regra de negócio.
+A solução sobe, autentica, responde erros no formato certo e tem testes e verificações do repositório, ainda sem regra de negócio.
 
 - estrutura da solução, sem o Worker (arquitetura: Camadas; ADR 3)
 - versões fixadas, licenças e auditoria, com `docs/dependencias.md` (ADR 21)
@@ -41,7 +41,6 @@ A solução sobe, autentica, responde erros no formato certo e tem testes e CI, 
 - banco com migrations aplicadas na subida, ainda sem tabelas de negócio (ADR 4)
 - ambiente local com Docker e sem Docker
 - harness dos três tipos de teste (arquitetura: Testes) e o script de rastreabilidade (constitution, princípio II)
-- CI exigido no ruleset da `main`
 
 ### 002-ingestao
 
