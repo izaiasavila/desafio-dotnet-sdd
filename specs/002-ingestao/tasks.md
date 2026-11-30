@@ -159,14 +159,14 @@ Os projetos estão em `docs/arquitetura.md`, seção "Camadas", e os arquivos de
 
 ### Testes da User Story 4 (obrigatórios, antes do código)
 
-- [ ] T041 [P] [US4] Teste de unidade do corpo do evento em `tests/FiscalDocuments.UnitTests/Documents/DocumentReceivedEventTests.cs`: os cinco campos exatos, nenhum a mais, `issueDate` em `yyyy-MM-dd` e valor numérico; cobre FR-024
-- [ ] T042 [P] [US4] Teste de integração do evento em `tests/FiscalDocuments.IntegrationTests/Documents/OutboxEventTests.cs`: um evento por documento gravado com `sent_at` nulo, a data local da emissão e não a de UTC, nenhum evento para envio recusado ou reenviado, nenhum dado pessoal no corpo de um documento de pessoa física, e uma restrição `CHECK` que falha em `outbox_messages` não deixa documento nem conteúdo; cobre FR-008, FR-017, FR-024, FR-025, SC-006, SC-009
-- [ ] T043 [US4] Rodar os testes T041 e T042 e confirmar que falham, guardando a saída da falha em `specs/002-ingestao/evidencias/us4-vermelho.txt` (princípio II)
+- [X] T041 [P] [US4] Teste de unidade do corpo do evento em `tests/FiscalDocuments.UnitTests/Documents/DocumentReceivedEventTests.cs`: os cinco campos exatos, nenhum a mais, `issueDate` em `yyyy-MM-dd` e valor numérico; cobre FR-024
+- [X] T042 [P] [US4] Teste de integração do evento em `tests/FiscalDocuments.IntegrationTests/Documents/OutboxEventTests.cs`: um evento por documento gravado com `sent_at` nulo, a data local da emissão e não a de UTC, nenhum evento para envio recusado ou reenviado, nenhum dado pessoal no corpo de um documento de pessoa física, e uma restrição `CHECK` que falha em `outbox_messages` não deixa documento nem conteúdo; cobre FR-008, FR-017, FR-024, FR-025, SC-006, SC-009
+- [X] T043 [US4] Rodar os testes T041 e T042 e confirmar que falham, guardando a saída da falha em `specs/002-ingestao/evidencias/us4-vermelho.txt` (princípio II)
 
 ### Implementação da User Story 4
 
-- [ ] T044 [US4] Criar o corpo do evento e a entrada do outbox no handler `src/FiscalDocuments.Application/Documents/ReceiveDocument/` e gravá-la, com o documento e o conteúdo, no mesmo `SaveChanges` de `src/FiscalDocuments.Infrastructure/Persistence/DocumentStore.cs`, conforme `data-model.md` `Evento a publicar.payload`, `Evento a publicar.type` e `Evento a publicar.created_at`
-- [ ] T045 [US4] Rodar os testes T041 e T042 e confirmar que passam sem alterar nenhum deles
+- [X] T044 [US4] Criar o corpo do evento e a entrada do outbox no handler `src/FiscalDocuments.Application/Documents/ReceiveDocument/` e gravá-la, com o documento e o conteúdo, no mesmo `SaveChanges` de `src/FiscalDocuments.Infrastructure/Persistence/DocumentStore.cs`, conforme `data-model.md` `Evento a publicar.payload`, `Evento a publicar.type` e `Evento a publicar.created_at`
+- [X] T045 [US4] Rodar os testes T041 e T042 e confirmar que passam sem alterar nenhum deles
 
 **Checkpoint**: as User Stories 1 a 4 funcionam, cada uma de forma independente
 

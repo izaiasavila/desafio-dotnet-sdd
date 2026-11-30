@@ -1,3 +1,4 @@
+using System.Text.Json;
 using FiscalDocuments.Application.Documents.Ports;
 using FiscalDocuments.Domain.Documents;
 using FiscalDocuments.Infrastructure.Persistence.Rows;
@@ -55,6 +56,17 @@ public sealed class DocumentStore(FiscalDocumentsDbContext context) : IDocumentS
                 Tag = document.Content.Tag,
             },
         });
+
+        if (document.Event is { } received)
+        {
+            context.OutboxMessages.Add(new OutboxMessageRow
+            {
+                Id = Guid.CreateVersion7(),
+                Type = "DocumentReceived",
+                Payload = JsonSerializer.Serialize(received, DocumentReceivedEvent.JsonOptions),
+                CreatedAt = entity.ReceivedAt,
+            });
+        }
 
         try
         {

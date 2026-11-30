@@ -50,7 +50,7 @@ public sealed class ReceiveDocumentHandler(
             clock.GetUtcNow());
 
         var content = protector.Protect(document.Id, command.Content);
-        var outcome = await store.TryAddAsync(new NewDocument(document, content), cancellationToken);
+        var outcome = await store.TryAddAsync(new NewDocument(document, content, DocumentReceivedEvent.From(document)), cancellationToken);
 
         if (outcome == AddOutcome.Added)
         {

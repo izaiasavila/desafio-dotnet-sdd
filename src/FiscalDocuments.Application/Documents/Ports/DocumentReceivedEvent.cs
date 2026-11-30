@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.Json;
 using FiscalDocuments.Domain.Documents;
 
 namespace FiscalDocuments.Application.Documents.Ports;
@@ -9,6 +10,8 @@ namespace FiscalDocuments.Application.Documents.Ports;
 /// </summary>
 public sealed record DocumentReceivedEvent(Guid DocumentId, string Type, string IssueDate, string IssuerUf, decimal TotalAmount)
 {
+    public static JsonSerializerOptions JsonOptions { get; } = new(JsonSerializerDefaults.Web);
+
     public static DocumentReceivedEvent From(Document document) => new(
         document.Id,
         document.Type.ToString(),
