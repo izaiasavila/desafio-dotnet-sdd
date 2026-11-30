@@ -47,4 +47,6 @@ jobs:
           echo "Nenhuma vulnerabilidade conhecida."
 
       - name: Verificar a rastreabilidade
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: dotnet run tools/rastreabilidade.cs -- --executar-verificacoes
